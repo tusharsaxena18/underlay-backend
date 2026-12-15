@@ -1,0 +1,11 @@
+{
+  "market": "TEST",
+  "sector_aliases": { "test_ai_saas": "test_saas" },
+  "entries": [
+    { "sector": "test_saas", "stage": "seed", "metric": "cac", "value": 500, "low": 300, "high": 800, "currency": "USD", "source": "TEST FIXTURE - not market data", "as_of": "2026-06-01" },
+    { "sector": "test_saas", "stage": "seed", "metric": "ltv", "value": 3000, "currency": "USD", "source": "TEST FIXTURE - not market data", "as_of": "2026-06-01" },
+    { "sector": "test_saas", "stage": "*", "metric": "gross_margin_pct", "value": 70, "source": "TEST FIXTURE - not market data", "as_of": "2026-06-01" },
+    { "sector": "test_saas", "stage": "seed", "metric": "payback_period_months", "value": 12, "source": "REPLACE with a sourced figure", "as_of": "2026-06-01" },
+    { "sector": "test_stale", "stage": "seed", "metric": "cac", "value": 400, "currency": "USD", "source": "TEST FIXTURE - not market data", "as_of": "2020-01-01" }
+  ]
+}

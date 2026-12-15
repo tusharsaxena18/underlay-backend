@@ -7,6 +7,7 @@ The project also uses:
 - Mongoose
 - Typegoose
 - LangChain.js
+- LangGraph
 - dotenv
 - zod - to enforce schema
 The backend contains an AI agent system, API routes, services, shared types, and database configuration.

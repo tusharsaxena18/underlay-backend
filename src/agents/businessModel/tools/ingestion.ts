@@ -1,246 +1,293 @@
-import fs from 'fs/promises';
-import crypto from 'crypto';
-import path from 'path';
-import pdfParse from 'pdf-parse-fork';
-import { getGeminiClient, GeminiClient } from './geminiClient';
-import { NormalizedDoc, ReadFrom, SourcedMetric, SourcedTable, SourcedText, TraceLogger } from './types';
+import crypto from "crypto";
+import fs from "fs/promises";
+import path from "path";
+import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
+import pdfParse from "pdf-parse-fork";
+import {
+    NormalizedDoc,
+    SourcedMetric,
+    SourcedTable,
+    SourcedText,
+    TraceEvent,
+    VisionExtraction,
+    VisionExtractionSchema,
+} from "../../../types/businessModel";
+import { invokeStructured } from "./structuredLlm";
+import { traceEvent } from "./trace";
 
-const CACHE_VERSION = 'v2';
-const MAX_INLINE_PDF_BYTES = 18 * 1024 * 1024;
+// Bump when the NormalizedDoc shape or the vision prompt changes, so stale cache entries are ignored.
+const CACHE_VERSION = "v4";
+// Gemini caps a whole inline request at 20 MB and the PDF travels base64-encoded (about 4/3 of its size),
+// so the encoded size is what is checked, with headroom for the prompt. Larger decks need the Files API.
+const MAX_INLINE_BASE64_BYTES = 19 * 1024 * 1024;
+const MIN_TEXT_LAYER_CHARS = 50;
 
-const slideLabel = (n: any): string | null => {
-  const num = Number(n);
-  return Number.isFinite(num) && num > 0 ? `Slide ${num}` : null;
-};
-const numOrNull = (v: any): number | null => {
-  if (typeof v === 'number' && Number.isFinite(v)) return v;
-  if (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v.replace(/,/g, '')))) {
-    return Number(v.replace(/,/g, ''));
-  }
-  return null;
-};
-
-export class IngestionService {
-  private gemini: GeminiClient;
-  // INGESTION_STRICT=true makes vision-pass failures throw instead of degrading to text only.
-  private strict = process.env.INGESTION_STRICT === 'true';
-  private cacheEnabled = process.env.INGESTION_CACHE !== 'false';
-
-  constructor() {
-    this.gemini = getGeminiClient();
-  }
-
-  private async isFile(p: string): Promise<boolean> {
-    return fs.stat(p).then((s) => s.isFile()).catch(() => false);
-  }
-
-  /** 1. Embedded text, one block per page, tagged with page number. */
-  private async extractPdfText(buffer: Buffer, trace?: TraceLogger): Promise<SourcedText[]> {
-    const pages: string[] = [];
-    try {
-      await pdfParse(buffer, {
-        pagerender: async (pageData: any) => {
-          const content = await pageData.getTextContent({ normalizeWhitespace: true });
-          const text = content.items
-            .map((item: any) => item.str)
-            .join(' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-          pages.push(text);
-          return text;
-        },
-      });
-    } catch (e: any) {
-      trace?.log('ingestion', 'Native text parsing failed', { error: e?.message || String(e) });
-    }
-
-    const texts: SourcedText[] = pages
-      .map((text, i) => ({ id: `pt${i + 1}`, page: i + 1, text, source: 'pdf-text' as const }))
-      .filter((t) => t.text.length > 0);
-
-    const totalChars = texts.reduce((n, t) => n + t.text.length, 0);
-    trace?.log('ingestion', `Embedded text: ${texts.length} pages, ${totalChars} chars`);
-    return totalChars > 50 ? texts : [];
-  }
-
-  /** 2. Vision pass: slide transcription, structured tables, and metrics tagged by where they were read from. */
-  private async visionPass(
-    buffer: Buffer,
-    trace?: TraceLogger
-  ): Promise<{ texts: SourcedText[]; tables: SourcedTable[]; metrics: SourcedMetric[] }> {
-    if (buffer.length > MAX_INLINE_PDF_BYTES) {
-      throw new Error(
-        `PDF is ${(buffer.length / 1024 / 1024).toFixed(1)}MB; use the Gemini Files API for large PDFs.`
-      );
-    }
-
-    const prompt = `
-      You are analyzing a startup pitch deck PDF. Slide numbers are the PDF page numbers (1-based).
-      Do three things:
-      1. "slides": for every slide, transcribe key text and numbers into plain prose.
-      2. "tables": reproduce every literal table as structured data (headers + rows of strings), noting its slide.
-      3. "metrics": list every financial or unit-economics figure visible (e.g. CAC, LTV, payback period, price per unit,
-         gross margin, COGS, revenue, opex, EBITDA, growth rate, churn, ARPU, marketing spend, new customers, cash, burn).
-         For each, set "readFrom" to where the number appears: "text" (written in prose/bullets), "table" (inside a table),
-         or "chart" (read off a graph or infographic). For chart reads, give your best "low" and "high" estimate around "value".
-         For text/table reads, set "low" and "high" to null. Keep the deck's own currency and units; do not convert.
-
-      Return ONLY JSON in this exact shape:
-      {
-        "slides": [{ "slide": 1, "text": "string" }],
-        "tables": [{ "slide": 5, "title": "string", "headers": ["string"], "rows": [["string"]] }],
-        "metrics": [{ "label": "string", "value": 5000, "low": null, "high": null, "unit": "INR or % or months or count",
-                      "slide": 4, "readFrom": "text|table|chart", "context": "string" }]
-      }
-    `;
-
-    const { data, model } = await this.gemini.generateJson<any>(
-      'Ingestion',
-      [{ inlineData: { mimeType: 'application/pdf', data: buffer.toString('base64') } }, { text: prompt }],
-      { temperature: 0.1 }
-    );
-
-    const texts: SourcedText[] = (Array.isArray(data.slides) ? data.slides : [])
-      .filter((s: any) => s && typeof s.text === 'string' && s.text.trim())
-      .map((s: any, i: number) => ({
-        id: `vt${i + 1}`,
-        page: numOrNull(s.slide),
-        text: s.text.trim(),
-        source: 'vision' as const,
-      }));
-
-    const tables: SourcedTable[] = (Array.isArray(data.tables) ? data.tables : []).map((t: any, i: number) => ({
-      id: `tb${i + 1}`,
-      slide: slideLabel(t?.slide),
-      title: String(t?.title || ''),
-      headers: Array.isArray(t?.headers) ? t.headers.map(String) : [],
-      rows: Array.isArray(t?.rows) ? t.rows.map((r: any) => (Array.isArray(r) ? r.map(String) : [String(r)])) : [],
-      source: 'vision' as const,
-    }));
-
-    const readFroms: ReadFrom[] = ['text', 'table', 'chart'];
-    const metrics: SourcedMetric[] = (Array.isArray(data.metrics) ? data.metrics : [])
-      .filter((m: any) => m && m.label)
-      .map((m: any, i: number) => ({
-        id: `m${i + 1}`,
-        label: String(m.label),
-        value: numOrNull(m.value),
-        low: numOrNull(m.low),
-        high: numOrNull(m.high),
-        unit: m.unit ? String(m.unit) : null,
-        slide: slideLabel(m.slide),
-        readFrom: readFroms.includes(m.readFrom) ? m.readFrom : 'text',
-        context: String(m.context || ''),
-        source: 'vision' as const,
-      }));
-
-    trace?.log('ingestion', `Vision pass (${model}): ${texts.length} slides, ${tables.length} tables, ${metrics.length} metrics`, {
-      chartReads: metrics.filter((m) => m.readFrom === 'chart').length,
-    });
-    return { texts, tables, metrics };
-  }
-
-  /** 3. Normalization: merge all sources into one provenance-tagged document. */
-  public async extractAndNormalize(documentInput: string, trace?: TraceLogger): Promise<NormalizedDoc> {
-    // Raw text blob instead of a file path.
-    if (!(await this.isFile(documentInput))) {
-      if (documentInput.toLowerCase().endsWith('.pdf')) {
-        throw new Error(`PDF file not found: ${documentInput}`);
-      }
-      trace?.log('ingestion', 'Input treated as a raw text blob; vision pass skipped');
-      return {
-        texts: [{ id: 'tb0', page: null, text: documentInput, source: 'text-blob' }],
-        tables: [],
-        metrics: [],
-        sourcesUsed: ['text-blob'],
-        visionSucceeded: false,
-      };
-    }
-
-    const buffer = await fs.readFile(documentInput);
-
-    // Cache by content hash so repeat runs skip the paid vision call.
-    let cacheFile: string | null = null;
-    if (this.cacheEnabled) {
-      const hash = crypto.createHash('sha256').update(buffer).digest('hex');
-      const dir = path.join(process.cwd(), '.cache', 'ingestion');
-      await fs.mkdir(dir, { recursive: true });
-      cacheFile = path.join(dir, `${hash}.${CACHE_VERSION}.json`);
-      try {
-        const cached = JSON.parse(await fs.readFile(cacheFile, 'utf-8')) as NormalizedDoc;
-        trace?.log('ingestion', 'Using cached ingestion result');
-        return cached;
-      } catch {
-        // cache miss
-      }
-    }
-
-    const pdfTexts = await this.extractPdfText(buffer, trace);
-
-    let vision: { texts: SourcedText[]; tables: SourcedTable[]; metrics: SourcedMetric[] } = {
-      texts: [],
-      tables: [],
-      metrics: [],
-    };
-    let visionSucceeded = false;
-    try {
-      vision = await this.visionPass(buffer, trace);
-      visionSucceeded = true;
-    } catch (err: any) {
-      console.error('[IngestionService] Vision pass failed:', err);
-      trace?.log('ingestion', 'Vision pass failed', { error: err?.message || String(err) });
-      if (this.strict) throw err;
-    }
-
-    const texts = [...pdfTexts, ...vision.texts];
-    if (texts.length === 0 && vision.tables.length === 0 && vision.metrics.length === 0) {
-      throw new Error('No content could be extracted from the document (no text layer and the vision pass returned nothing).');
-    }
-
-    const sourcesUsed = [
-      ...(pdfTexts.length ? ['pdf-parse-fork'] : []),
-      ...(visionSucceeded ? ['gemini-vision-extraction'] : []),
-    ];
-
-    const doc: NormalizedDoc = { texts, tables: vision.tables, metrics: vision.metrics, sourcesUsed, visionSucceeded };
-
-    // Only cache complete results, never degraded ones.
-    if (cacheFile && visionSucceeded) {
-      await fs.writeFile(cacheFile, JSON.stringify(doc), 'utf-8');
-    }
-    return doc;
-  }
+export interface IngestionOptions {
+    extractVision: (pdfBase64: string) => Promise<VisionExtraction>;
+    /** Directory for the content-hash cache of complete ingestion results; null disables caching. */
+    cacheDir: string | null;
+    /** Identifies the vision setup (e.g. model names), so switching models does not replay another model's extraction. */
+    cacheTag: string;
 }
 
-/** Renders the normalized doc as labelled text for downstream LLM steps. */
-export function renderNormalizedDoc(doc: NormalizedDoc, maxChars = 120000): string {
-  const parts: string[] = [];
+export interface IngestionResult {
+    doc: NormalizedDoc;
+    events: TraceEvent[];
+}
 
-  parts.push('=== TEXT (labelled by source and page/slide) ===');
-  for (const t of doc.texts) {
-    const loc = t.page !== null ? ` p${t.page}` : '';
-    parts.push(`[${t.source}${loc}] ${t.text}`);
-  }
+const errorMessage = (err: unknown): string => (err instanceof Error ? err.message : String(err));
 
-  if (doc.tables.length) {
-    parts.push('\n=== TABLES ===');
-    for (const tb of doc.tables) {
-      parts.push(`[table ${tb.slide ?? 'slide ?'}] ${tb.title}`);
-      parts.push(tb.headers.join(' | '));
-      for (const r of tb.rows) parts.push(r.join(' | '));
+/** Carries the events logged before the failure, so the trace shows why ingestion gave up. */
+export class IngestionError extends Error {
+    constructor(message: string, readonly events: TraceEvent[]) {
+        super(message);
+        this.name = "IngestionError";
     }
-  }
+}
 
-  if (doc.metrics.length) {
-    parts.push('\n=== EXTRACTED METRICS (read-from tagged) ===');
-    for (const m of doc.metrics) {
-      const range = m.low !== null && m.high !== null ? ` (est. range ${m.low} to ${m.high})` : '';
-      parts.push(
-        `[metric ${m.slide ?? 'slide ?'}, read from ${m.readFrom}] ${m.label} = ${m.value ?? 'n/a'} ${m.unit ?? ''}${range}. ${m.context}`
-      );
+async function isFile(p: string): Promise<boolean> {
+    try {
+        return (await fs.stat(p)).isFile();
+    } catch {
+        // A missing path just means the input is not a file path.
+        return false;
     }
-  }
+}
 
-  const out = parts.join('\n');
-  return out.length > maxChars ? out.slice(0, maxChars) + '\n[truncated]' : out;
+const VISION_PROMPT = `You are reading a startup pitch deck PDF. Slide numbers are the PDF page numbers (1-based).
+1. "slides": for every slide, transcribe the key text and numbers as plain prose (multi-column layouts in reading order).
+2. "tables": reproduce every literal table with its slide, title, headers, and one string per row with cells joined by " | ".
+3. "metrics": every financial or unit-economics figure visible (CAC, LTV, payback, price, gross margin, COGS, revenue,
+   churn, ARPU, marketing spend, new customers, ...). "read_from" is where it appears: "text", "table", or "chart"
+   (read off a graph or infographic). For chart reads give your best low/high estimate around the value; otherwise
+   low and high are null. Keep the deck's own currency and units; do not convert.`;
+
+/**
+ * Vision-model pass over the whole PDF: catches tables and numbers that only exist inside charts.
+ * Takes a primary model plus fallbacks, so a stronger model with a small free quota can be tried first.
+ */
+export function createVisionExtractor(models: [BaseChatModel, ...BaseChatModel[]]) {
+    return (pdfBase64: string): Promise<VisionExtraction> =>
+        invokeStructured(
+            models,
+            VisionExtractionSchema,
+            "business_model_vision_extraction",
+            [
+                { type: "file", mimeType: "application/pdf", data: pdfBase64 },
+                { type: "text", text: VISION_PROMPT },
+            ],
+            // Reading a whole deck takes longer, and each retry re-sends the PDF, so keep retries low.
+            // The timeout covers the fallback model too, hence the extra headroom.
+            { timeoutMs: 300_000, attempts: 2 },
+        );
+}
+
+/**
+ * Splits a raw text deck into sections on "Slide N" / "Page N" headings so citations keep
+ * their slide numbers; text with no headings becomes a single unnumbered block.
+ */
+export function parseTextBlob(text: string): SourcedText[] {
+    const sections: { page: number | null; lines: string[] }[] = [{ page: null, lines: [] }];
+    for (const line of text.split(/\r?\n/)) {
+        const heading = line.match(/^\s*(?:slide|page)\s+(\d+)\b/i);
+        if (heading?.[1]) sections.push({ page: Number(heading[1]), lines: [] });
+        sections[sections.length - 1]!.lines.push(line);
+    }
+
+    return sections
+        .map((s) => ({ page: s.page, text: s.lines.join("\n").trim() }))
+        .filter((s) => s.text.length > 0)
+        .map((s, i) => ({ id: `tb${i + 1}`, page: s.page, text: s.text, source: "text-blob" as const }));
+}
+
+async function extractPdfText(buffer: Buffer): Promise<SourcedText[]> {
+    const pages: { page: number; text: string }[] = [];
+    // Small Buffers can be views into Node's shared pool; pdf.js reads the underlying ArrayBuffer and
+    // ignores the view offset ("bad XRef entry"), so it gets a standalone copy of the bytes.
+    await pdfParse(new Uint8Array(buffer), {
+        pagerender: async (pageData) => {
+            const content = await pageData.getTextContent({ normalizeWhitespace: true });
+            const text = content.items.map((item) => item.str).join(" ").replace(/\s+/g, " ").trim();
+            pages.push({ page: pageData.pageNumber, text });
+            return text;
+        },
+    });
+
+    const texts = pages
+        .filter((p) => p.text.length > 0)
+        .map((p) => ({ id: `pt${p.page}`, page: p.page, text: p.text, source: "pdf-text" as const }));
+    const totalChars = texts.reduce((n, t) => n + t.text.length, 0);
+    // Image-only decks often yield a few stray characters; treat that as no text layer.
+    return totalChars >= MIN_TEXT_LAYER_CHARS ? texts : [];
+}
+
+export function normalizeVision(vision: VisionExtraction): Pick<NormalizedDoc, "texts" | "tables" | "metrics"> {
+    const texts: SourcedText[] = vision.slides
+        .filter((s) => s.text.trim().length > 0)
+        .map((s, i) => ({ id: `vt${i + 1}`, page: s.slide, text: s.text.trim(), source: "vision" }));
+
+    const tables: SourcedTable[] = vision.tables.map((t, i) => ({
+        id: `tbl${i + 1}`,
+        page: t.slide,
+        title: t.title,
+        headers: t.headers,
+        rows: t.rows,
+    }));
+
+    const metrics: SourcedMetric[] = vision.metrics.map((m, i) => ({
+        id: `m${i + 1}`,
+        label: m.label,
+        value: m.value,
+        // Only chart reads are estimates; text and table values are exact as written.
+        range: m.read_from === "chart" && m.low !== null && m.high !== null ? { low: m.low, high: m.high } : null,
+        unit: m.unit,
+        page: m.slide,
+        readFrom: m.read_from,
+        context: m.context,
+    }));
+
+    return { texts, tables, metrics };
+}
+
+async function readCache(cacheFile: string): Promise<NormalizedDoc | null> {
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(await fs.readFile(cacheFile, "utf-8"));
+    } catch {
+        // Cache miss or unreadable entry: fall through to a fresh ingestion.
+        return null;
+    }
+    // An entry from an older or corrupted write is ignored rather than fed into the pipeline.
+    const doc = parsed as Partial<NormalizedDoc> | null;
+    const valid = doc !== null && typeof doc === "object"
+        && Array.isArray(doc.texts) && Array.isArray(doc.tables) && Array.isArray(doc.metrics)
+        && Array.isArray(doc.sourcesUsed) && doc.visionSucceeded === true;
+    return valid ? (doc as NormalizedDoc) : null;
+}
+
+/**
+ * Document ingestion + normalization. A PDF path gets a text-layer pass and a vision pass
+ * (slides, tables and chart values); anything else is treated as an already-extracted text blob.
+ */
+export async function ingestDocument(document: string, options: IngestionOptions): Promise<IngestionResult> {
+    const events: TraceEvent[] = [];
+    const looksLikePdf = document.trim().toLowerCase().endsWith(".pdf");
+
+    if (!looksLikePdf) {
+        // A bare path to a non-PDF file would otherwise be analysed as if the path itself were the deck.
+        const candidate = document.trim();
+        if (!/\s/.test(candidate) && (await isFile(path.resolve(candidate)))) {
+            throw new Error(`Unsupported document type: ${path.basename(candidate)} (expected a PDF path or extracted text)`);
+        }
+        const texts = parseTextBlob(document);
+        events.push(traceEvent("ingestion", "Input treated as a text blob; vision pass skipped", {
+            sections: texts.length,
+            chars: document.length,
+        }));
+        return {
+            doc: { texts, tables: [], metrics: [], sourcesUsed: ["text-blob"], visionAttempted: false, visionSucceeded: false },
+            events,
+        };
+    }
+
+    const filePath = path.resolve(document.trim());
+    if (!(await isFile(filePath))) throw new Error(`PDF file not found: ${path.basename(filePath)}`);
+
+    const buffer = await fs.readFile(filePath);
+    if (buffer.subarray(0, 5).toString("latin1") !== "%PDF-") {
+        throw new Error(`File is not a valid PDF: ${path.basename(filePath)}`);
+    }
+
+    let cacheFile: string | null = null;
+    if (options.cacheDir) {
+        const hash = crypto.createHash("sha256").update(buffer).digest("hex");
+        const tag = crypto.createHash("sha256").update(options.cacheTag).digest("hex").slice(0, 12);
+        cacheFile = path.join(options.cacheDir, `${hash}.${CACHE_VERSION}.${tag}.json`);
+        const cached = await readCache(cacheFile);
+        if (cached) {
+            events.push(traceEvent("ingestion", "Using cached ingestion result", { hash }));
+            return { doc: cached, events };
+        }
+    }
+
+    let pdfTexts: SourcedText[] = [];
+    try {
+        pdfTexts = await extractPdfText(buffer);
+        events.push(traceEvent("ingestion", `Text layer: ${pdfTexts.length} pages with text`));
+    } catch (err) {
+        // A broken text layer is recoverable: the vision pass can still read the slides.
+        events.push(traceEvent("ingestion", "Text layer extraction failed", { error: errorMessage(err) }));
+    }
+
+    let vision: Pick<NormalizedDoc, "texts" | "tables" | "metrics"> = { texts: [], tables: [], metrics: [] };
+    let visionSucceeded = false;
+    const base64Bytes = Math.ceil(buffer.length / 3) * 4;
+    if (base64Bytes > MAX_INLINE_BASE64_BYTES) {
+        events.push(traceEvent("ingestion", "Vision pass skipped: PDF exceeds the inline request size limit", {
+            bytes: buffer.length,
+            base64_bytes: base64Bytes,
+        }));
+    } else {
+        try {
+            vision = normalizeVision(VisionExtractionSchema.parse(await options.extractVision(buffer.toString("base64"))));
+            visionSucceeded = true;
+            events.push(traceEvent("ingestion", "Vision pass complete", {
+                slides: vision.texts.length,
+                tables: vision.tables.length,
+                metrics: vision.metrics.length,
+                chart_reads: vision.metrics.filter((m) => m.readFrom === "chart").length,
+            }));
+        } catch (err) {
+            events.push(traceEvent("ingestion", "Vision pass failed", { error: errorMessage(err) }));
+        }
+    }
+
+    if (pdfTexts.length === 0 && !visionSucceeded) {
+        throw new IngestionError("No content could be extracted: the PDF has no text layer and the vision pass did not succeed.", events);
+    }
+
+    const doc: NormalizedDoc = {
+        texts: [...pdfTexts, ...vision.texts],
+        tables: vision.tables,
+        metrics: vision.metrics,
+        sourcesUsed: [
+            ...(pdfTexts.length ? ["pdf-parse-fork"] : []),
+            ...(visionSucceeded ? ["gemini-vision-extraction"] : []),
+        ],
+        visionAttempted: true,
+        visionSucceeded,
+    };
+
+    // Only complete results are cached; a degraded run should be retried, not replayed.
+    if (cacheFile && visionSucceeded) {
+        await fs.mkdir(path.dirname(cacheFile), { recursive: true });
+        await fs.writeFile(cacheFile, JSON.stringify(doc), "utf-8");
+    }
+    return { doc, events };
+}
+
+/** Renders the normalized doc as labelled text for the LLM steps, keeping slide numbers visible. */
+export function renderNormalizedDoc(doc: NormalizedDoc, maxChars = 120_000): string {
+    const parts: string[] = ["=== TEXT (labelled by source and slide) ==="];
+    for (const t of doc.texts) {
+        parts.push(`[${t.source}${t.page !== null ? ` slide ${t.page}` : ""}] ${t.text}`);
+    }
+
+    if (doc.tables.length) {
+        parts.push("\n=== TABLES ===");
+        for (const tb of doc.tables) {
+            parts.push(`[table slide ${tb.page ?? "?"}] ${tb.title}`, tb.headers.join(" | "), ...tb.rows);
+        }
+    }
+
+    if (doc.metrics.length) {
+        parts.push("\n=== FIGURES SEEN BY THE VISION PASS (read-from tagged) ===");
+        for (const m of doc.metrics) {
+            const range = m.range ? ` (estimated range ${m.range.low} to ${m.range.high})` : "";
+            parts.push(`[slide ${m.page ?? "?"}, read from ${m.readFrom}] ${m.label} = ${m.value ?? "n/a"} ${m.unit ?? ""}${range}. ${m.context}`);
+        }
+    }
+
+    const out = parts.join("\n");
+    return out.length > maxChars ? `${out.slice(0, maxChars)}\n[truncated]` : out;
 }

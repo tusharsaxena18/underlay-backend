@@ -50,9 +50,16 @@ function getGeminiKeyManager(): GeminiKeyManager {
 type GeminiStructuredOutputSchema =
     Parameters<ChatGoogleGenerativeAI["withStructuredOutput"]>[0];
 
+export const DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite";
+
 class RotatingGeminiModel extends BaseChatModel {
-    private readonly modelName = "gemini-3.1-flash-lite";
+    private readonly modelName: string;
     private readonly temperature = 0.2;
+
+    constructor(modelName: string = DEFAULT_GEMINI_MODEL) {
+        super({});
+        this.modelName = modelName;
+    }
 
     _llmType(): string {
         return "rotating-gemini";
@@ -145,8 +152,9 @@ class RotatingGeminiModel extends BaseChatModel {
     }
 }
 
-export function createGeminiModel(): BaseChatModel {
-    return new RotatingGeminiModel({});
+/** Omitting modelName keeps the shared default, so existing callers are unaffected. */
+export function createGeminiModel(modelName?: string): BaseChatModel {
+    return new RotatingGeminiModel(modelName);
 }
 
 function coerceText(value: unknown): string {
