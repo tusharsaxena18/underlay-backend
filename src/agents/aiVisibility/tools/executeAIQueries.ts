@@ -1,177 +1,241 @@
 // src\agents\aiVisibility\tools\executeAIQueries.ts
-import { tool } from "@langchain/core/tools";
-import { z } from "zod";
-import { callGeminiProvider } from "../../../services/gemini";
+// Dispatch of the query battery to ONE provider. It never throws: every failure becomes an error or skipped response,
+// so one provider's outage can only shrink that provider's share of the run.
+import type { CallLogEntry, RawResponse, RunError, VisibilityQuery } from "../../../types/aiVisibility";
+import type { VisibilityConfig } from "../config";
+import {
+    BudgetGuard,
+    backoffMs,
+    estimateCostUsd,
+    estimateTokens,
+    expectedCallCostUsd,
+    realSleep,
+    type CachedResponse,
+    type ProviderRuntime,
+    type ResponseCache,
+    type Sleep,
+} from "../providers/runtime";
+import { toProviderError, type ProviderCallResult, type ProviderClient } from "../providers/types";
 
-export const executeAIQueriesInputSchema = z.object({
-    run_id: z.string().trim().min(1),
-    queries: z.array(z.object({
-        query_id: z.string().trim().min(1),
-        query: z.string().trim().min(1),
-        target_startup: z.string().trim().min(1),
-        target_competitor: z.string().trim().optional(),
-    })),
-    providers: z.array(z.literal("gemini")).min(1),
-    tier: z.enum(["1", "2", "3"]),
-    max_concurrency: z.number().int().positive().optional(),
-    timeout_ms: z.number().int().positive().optional(),
-});
+export type DispatchOutcome =
+    | { kind: "ok"; result: ProviderCallResult | CachedResponse; cost_usd: number; requested_at: string; captured_at: string }
+    | { kind: "failed"; code: string; message: string; requested_at: string; captured_at: string }
+    | { kind: "skipped"; code: string; message: string; requested_at: string; captured_at: string };
 
-export type ExecuteAIQueriesInput = z.infer<typeof executeAIQueriesInputSchema>;
-
-export interface ExecuteAIQueriesDeps {
-    geminiProvider?: typeof callGeminiProvider;
+export interface DispatchDeps {
+    runId: string;
+    config: VisibilityConfig;
+    runtime: ProviderRuntime;
+    budget: BudgetGuard;
+    /** Identical queries within one run share a single call. Shared by every provider branch of the run. */
+    runCache: Map<string, Promise<DispatchOutcome>>;
+    /** Optional cross-run cache for neutral (category / problem) answers. */
+    crossRunCache?: ResponseCache | undefined;
+    now?: () => Date;
+    sleep?: Sleep;
+    random?: () => number;
+    log?: (entry: CallLogEntry) => void;
 }
 
-export interface ExecuteAIQueriesResultEntry {
-    response_id: string;
-    run_id: string;
-    query_id: string;
-    provider: string;
-    status: "success" | "error" | "timeout" | "skipped";
-    response_text?: string;
-    citations?: string[];
-    latency_ms?: number;
-    error_code?: string;
-    captured_at: string;
-}
-
-export interface ProviderSummary {
+export interface ProviderStats {
     provider: string;
     attempted: number;
     succeeded: number;
     failed: number;
+    skipped: number;
+    cached: number;
 }
 
-export interface ExecuteAIQueriesOutput {
-    results: ExecuteAIQueriesResultEntry[];
-    provider_summary: ProviderSummary[];
+export interface DispatchResult {
+    provider: string;
+    responses: RawResponse[];
+    errors: RunError[];
+    stats: ProviderStats;
 }
 
-function sanitizeToken(value: string): string {
-    return value.replace(/[^a-zA-Z0-9_-]+/g, "_");
-}
+const NEUTRAL_TYPES = new Set(["category", "problem"]);
+const sanitize = (value: string): string => value.replace(/[^a-zA-Z0-9_-]+/g, "_");
+const normalizeQuery = (text: string): string => text.trim().toLowerCase().replace(/\s+/g, " ");
 
-function buildResponseId(runId: string, provider: string, queryId: string): string {
-    return `resp_${sanitizeToken(runId)}_${sanitizeToken(provider)}_${sanitizeToken(queryId)}`;
-}
+export const buildResponseId = (runId: string, provider: string, queryId: string): string =>
+    `resp_${sanitize(runId)}_${sanitize(provider)}_${sanitize(queryId)}`;
 
-async function runGeminiQuery(
-    query: string,
-    timeoutMs: number,
-    providerFn: typeof callGeminiProvider,
-): Promise<{ text: string; citations?: string[]; latency_ms: number }> {
-    const response = await providerFn(query, { timeoutMs });
-    return {
-        text: response.text,
-        ...(response.citations ? { citations: response.citations } : {}),
-        latency_ms: response.latency_ms,
-    };
-}
-
-export async function executeAIQueries(
-    input: unknown,
-    deps: ExecuteAIQueriesDeps = {},
-): Promise<ExecuteAIQueriesOutput> {
-    const parsed = executeAIQueriesInputSchema.safeParse(input);
-    if (!parsed.success) {
-        return { results: [], provider_summary: [] };
+async function callWithPolicy(client: ProviderClient, text: string, deps: DispatchDeps): Promise<DispatchOutcome> {
+    const { config, runtime, budget } = deps;
+    const providerConfig = config.providers[client.id];
+    const now = deps.now ?? (() => new Date());
+    const sleep = deps.sleep ?? realSleep;
+    const random = deps.random ?? Math.random;
+    if (!providerConfig) {
+        const at = now().toISOString();
+        return { kind: "failed", code: "provider_not_configured", message: `No config for provider ${client.id}`, requested_at: at, captured_at: at };
     }
 
-    const values = parsed.data;
-    const maxConcurrency = Math.max(1, values.max_concurrency ?? 2);
-    const timeoutMs = values.timeout_ms ?? 30000;
-    const providerFn = deps.geminiProvider ?? callGeminiProvider;
-    const entries: ExecuteAIQueriesResultEntry[] = [];
-    const summary = new Map<string, { attempted: number; succeeded: number; failed: number }>();
+    for (let attempt = 0; ; attempt += 1) {
+        const at = now().toISOString();
+        if (!runtime.breaker.canRequest()) {
+            return { kind: "failed", code: "circuit_open", message: `${client.id} circuit breaker is open`, requested_at: at, captured_at: at };
+        }
 
-    for (const provider of values.providers) {
-        summary.set(provider, { attempted: 0, succeeded: 0, failed: 0 });
-    }
+        const estimate = expectedCallCostUsd(providerConfig.pricing_usd_per_1m_tokens, text);
+        if (!budget.reserve(estimate)) {
+            return { kind: "skipped", code: "cost_cap", message: "run cost cap reached before this call", requested_at: at, captured_at: at };
+        }
 
-    const tasks: Array<Promise<void>> = [];
-    const queue: Array<{ provider: string; query: typeof values.queries[number] }> = [];
-
-    for (const provider of values.providers) {
-        for (const query of values.queries) {
-            queue.push({ provider, query });
+        await runtime.limiter.acquire();
+        const requestedAt = now().toISOString();
+        try {
+            const result = await client.call(text, { timeoutMs: providerConfig.timeout_ms });
+            runtime.breaker.recordSuccess();
+            const cost = estimateCostUsd(
+                providerConfig.pricing_usd_per_1m_tokens,
+                result.input_tokens ?? estimateTokens(text),
+                result.output_tokens ?? estimateTokens(result.text),
+            );
+            budget.settle(estimate, cost);
+            return { kind: "ok", result, cost_usd: cost, requested_at: requestedAt, captured_at: now().toISOString() };
+        } catch (error) {
+            const failure = toProviderError(error);
+            runtime.breaker.recordFailure();
+            if (failure.retryable && attempt < providerConfig.max_retries) {
+                await sleep(backoffMs(attempt, providerConfig.backoff_base_ms, random));
+                continue;
+            }
+            return { kind: "failed", code: failure.code, message: failure.message, requested_at: requestedAt, captured_at: now().toISOString() };
         }
     }
+}
 
-    for (let index = 0; index < queue.length; index += maxConcurrency) {
-        const batch = queue.slice(index, index + maxConcurrency);
-        tasks.push(
-            Promise.all(batch.map(async ({ provider, query }) => {
-                const summaryEntry = summary.get(provider)!;
-                summaryEntry.attempted += 1;
-                const responseId = buildResponseId(values.run_id, provider, query.query_id);
-                const baseEntry: ExecuteAIQueriesResultEntry = {
-                    response_id: responseId,
-                    run_id: values.run_id,
-                    query_id: query.query_id,
-                    provider,
-                    status: "skipped",
-                    captured_at: new Date().toISOString(),
-                };
+function toResponse(query: VisibilityQuery, client: ProviderClient, outcome: DispatchOutcome, cached: boolean, deps: DispatchDeps): RawResponse {
+    const base = {
+        response_id: buildResponseId(deps.runId, client.id, query.query_id),
+        run_id: deps.runId,
+        query_id: query.query_id,
+        template_id: query.template_id,
+        query_type: query.query_type,
+        query_text: query.text,
+        provider: client.id,
+        requested_at: outcome.requested_at,
+        captured_at: outcome.captured_at,
+    };
 
-                try {
-                    if (provider === "gemini") {
-                        const result = await runGeminiQuery(query.query, timeoutMs, providerFn);
-                        entries.push({
-                            ...baseEntry,
-                            status: "success",
-                            response_text: result.text,
-                            ...(result.citations ? { citations: result.citations } : {}),
-                            latency_ms: result.latency_ms,
-                        });
-                        summaryEntry.succeeded += 1;
-                        return;
-                    }
-
-                    const reason = "provider_not_implemented";
-                    entries.push({
-                        ...baseEntry,
-                        status: "skipped",
-                        error_code: reason,
-                    });
-                    summaryEntry.failed += 1;
-                } catch (error) {
-                    const message = error instanceof Error ? error.message : "unknown_error";
-                    const status = message === "timeout" ? "timeout" : "error";
-                    entries.push({
-                        ...baseEntry,
-                        status,
-                        error_code: status === "timeout" ? "timeout" : "provider_failed",
-                        ...(status === "error" ? { error_code: "provider_failed" } : {}),
-                    });
-                    summaryEntry.failed += 1;
-                }
-            })).then(() => undefined),
-        );
+    if (outcome.kind === "ok") {
+        return {
+            ...base,
+            model: outcome.result.model,
+            model_version: outcome.result.model_version,
+            status: "success",
+            response_text: outcome.result.text,
+            citations: outcome.result.citations,
+            latency_ms: outcome.result.latency_ms,
+            cost_usd: cached ? 0 : outcome.cost_usd,
+            cached,
+        };
     }
-
-    await Promise.all(tasks);
-
-    const providerSummary = Array.from(summary.entries()).map(([provider, stats]) => ({
-        provider,
-        attempted: stats.attempted,
-        succeeded: stats.succeeded,
-        failed: stats.failed,
-    }));
-
     return {
-        results: entries,
-        provider_summary: providerSummary,
+        ...base,
+        model: "",
+        model_version: "",
+        status: outcome.kind === "skipped" ? "skipped" : "error",
+        citations: [],
+        latency_ms: 0,
+        cost_usd: 0,
+        cached: false,
+        error_code: outcome.code,
+        error_message: outcome.message,
     };
 }
 
-export function createExecuteAIQueriesTool(deps: ExecuteAIQueriesDeps = {}) {
-    return tool(
-        async (input) => executeAIQueries(input, deps),
-        {
-            name: "execute_ai_queries",
-            description: "Run the AI visibility query battery against Gemini and retain partial results per query.",
-            schema: executeAIQueriesInputSchema,
-        },
-    );
+async function mapPool<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+    const results = new Array<R>(items.length);
+    let next = 0;
+    const worker = async (): Promise<void> => {
+        while (next < items.length) {
+            const index = next++;
+            results[index] = await fn(items[index] as T);
+        }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, worker));
+    return results;
+}
+
+export async function dispatchProvider(client: ProviderClient, queries: VisibilityQuery[], deps: DispatchDeps): Promise<DispatchResult> {
+    const concurrency = deps.config.providers[client.id]?.concurrency ?? 1;
+
+    const responses = await mapPool(queries, concurrency, async (query): Promise<RawResponse> => {
+        const key = `${client.id}|${normalizeQuery(query.text)}`;
+
+        // Neutral answers can be reused across startups in the same vertical until the cache entry expires.
+        const fromCache = NEUTRAL_TYPES.has(query.query_type) ? deps.crossRunCache?.get(key) : undefined;
+        if (fromCache) {
+            const at = (deps.now ?? (() => new Date()))().toISOString();
+            return toResponse(query, client, { kind: "ok", result: fromCache, cost_usd: 0, requested_at: at, captured_at: at }, true, deps);
+        }
+
+        const existing = deps.runCache.get(key);
+        // Whatever goes wrong inside a call, the failure stays inside this response.
+        const pending = existing ?? callWithPolicy(client, query.text, deps).catch((error: unknown): DispatchOutcome => {
+            const at = (deps.now ?? (() => new Date()))().toISOString();
+            return { kind: "failed", code: "dispatch_error", message: error instanceof Error ? error.message : String(error), requested_at: at, captured_at: at };
+        });
+        if (!existing) deps.runCache.set(key, pending);
+        const outcome = await pending;
+
+        if (!existing && outcome.kind === "ok" && NEUTRAL_TYPES.has(query.query_type)) {
+            deps.crossRunCache?.set(key, {
+                text: outcome.result.text,
+                citations: outcome.result.citations,
+                model: outcome.result.model,
+                model_version: outcome.result.model_version,
+                latency_ms: outcome.result.latency_ms,
+            });
+        }
+        return toResponse(query, client, outcome, existing !== undefined, deps);
+    });
+
+    const stats: ProviderStats = { provider: client.id, attempted: 0, succeeded: 0, failed: 0, skipped: 0, cached: 0 };
+    const errorCounts = new Map<string, number>();
+    for (const response of responses) {
+        if (response.status === "skipped") {
+            stats.skipped += 1;
+            continue;
+        }
+        stats.attempted += 1;
+        if (response.cached) stats.cached += 1;
+        if (response.status === "success") stats.succeeded += 1;
+        else {
+            stats.failed += 1;
+            const code = response.error_code ?? "unknown";
+            errorCounts.set(code, (errorCounts.get(code) ?? 0) + 1);
+        }
+        deps.log?.({
+            ts: response.captured_at,
+            kind: "query",
+            run_id: deps.runId,
+            detail: {
+                query_id: response.query_id,
+                template_id: response.template_id,
+                provider: response.provider,
+                model: response.model,
+                model_version: response.model_version,
+                requested_at: response.requested_at,
+                captured_at: response.captured_at,
+                status: response.status,
+                latency_ms: response.latency_ms,
+                cost_usd: response.cost_usd,
+                cached: response.cached,
+                error_code: response.error_code ?? null,
+                // The answer itself lives in the stored raw responses; the log points at it instead of duplicating it.
+                response_id: response.response_id,
+                response_chars: response.response_text?.length ?? 0,
+            },
+        });
+    }
+
+    const errors: RunError[] = [...errorCounts].map(([code, count]) => ({
+        node: "dispatch_provider",
+        provider: client.id,
+        message: `${count} call(s) failed with ${code}`,
+    }));
+    return { provider: client.id, responses, errors, stats };
 }

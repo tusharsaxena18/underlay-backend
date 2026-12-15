@@ -9,7 +9,7 @@ import {
     type MappedFields,
 } from "../../../types/businessModel";
 import { round } from "./confidence";
-import { invokeStructured } from "./structuredLlm";
+import { invokeStructured } from "../../../services/structuredLlm";
 
 const FIELD_HELP: Record<FieldName, string> = {
     cac: "customer acquisition cost per customer, as stated",

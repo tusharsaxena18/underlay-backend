@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { toJsonSchema } from "@langchain/core/utils/json_schema";
 import { FakeListChatModel } from "@langchain/core/utils/testing";
-import { invokeStructured, toGeminiSchema } from "../../agents/businessModel/tools/structuredLlm";
+import { invokeStructured, toGeminiSchema } from "../../services/structuredLlm";
 import {
     FieldMapperResponseSchema,
     MoatClassifierResponseSchema,

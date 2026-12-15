@@ -1,0 +1,662 @@
+{
+  "input": {
+    "startup_name": "Ledgerly",
+    "icp": "freelancers and solo consultants",
+    "problem_statement": "tracking invoices and expenses without an accountant",
+    "category": "bookkeeping software",
+    "competitors": [
+      "QuickBooks",
+      "FreshBooks",
+      "Wave"
+    ],
+    "ground_truth": {
+      "product_description": "AI bookkeeping assistant that categorizes expenses and chases unpaid invoices for freelancers",
+      "pricing_model": "Subscription, $19 per month",
+      "founding_year": 2022,
+      "key_differentiators": [
+        "automatic expense categorization",
+        "automated invoice reminders",
+        "built for solo freelancers"
+      ],
+      "current_stage": "Seed"
+    },
+    "tier": "3"
+  },
+  "queries": [
+    {
+      "query_id": "q_direct_1",
+      "query": "What does Ledgerly do?",
+      "query_type": "direct",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_category_discovery_1",
+      "query": "What are the leading bookkeeping software tools for freelancers and solo consultants?",
+      "query_type": "category_discovery",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_problem_solution_1",
+      "query": "What tools help freelancers and solo consultants solve tracking invoices and expenses without an accountant?",
+      "query_type": "problem_solution",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_direct_2",
+      "query": "Who is Ledgerly for?",
+      "query_type": "direct",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_category_discovery_2",
+      "query": "Which bookkeeping software products are best for freelancers and solo consultants?",
+      "query_type": "category_discovery",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_problem_solution_2",
+      "query": "Best software for freelancers and solo consultants dealing with tracking invoices and expenses without an accountant?",
+      "query_type": "problem_solution",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_direct_3",
+      "query": "What problem does Ledgerly solve?",
+      "query_type": "direct",
+      "target_startup": "Ledgerly"
+    },
+    {
+      "query_id": "q_competitive_quickbooks_1",
+      "query": "Compare Ledgerly vs QuickBooks for freelancers and solo consultants",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "QuickBooks"
+    },
+    {
+      "query_id": "q_competitive_quickbooks_2",
+      "query": "Is Ledgerly better than QuickBooks for freelancers and solo consultants?",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "QuickBooks"
+    },
+    {
+      "query_id": "q_competitive_freshbooks_1",
+      "query": "Compare Ledgerly vs FreshBooks for freelancers and solo consultants",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "FreshBooks"
+    },
+    {
+      "query_id": "q_competitive_freshbooks_2",
+      "query": "Is Ledgerly better than FreshBooks for freelancers and solo consultants?",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "FreshBooks"
+    },
+    {
+      "query_id": "q_competitive_wave_1",
+      "query": "Compare Ledgerly vs Wave for freelancers and solo consultants",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "Wave"
+    },
+    {
+      "query_id": "q_competitive_wave_2",
+      "query": "Is Ledgerly better than Wave for freelancers and solo consultants?",
+      "query_type": "competitive",
+      "target_startup": "Ledgerly",
+      "target_competitor": "Wave"
+    }
+  ],
+  "raw": {
+    "results": [
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_2",
+        "run_id": "baseline_full",
+        "query_id": "q_direct_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Because \"Ledgerly\" is a common name used by several different financial technology startups, accounting firms, and software platforms, the target audience depends on which specific service you are referring to.\n\nHowever, most platforms operating under the name \"Ledgerly\" generally fall into one of three categories. Here is who they are typically for:\n\n### 1. Small Business Owners & Freelancers (Accounting/Bookkeeping Software)\nIf you are looking at a SaaS (Software as a Service) platform called Ledgerly, it is likely designed for:\n*   **Solopreneurs and Freelancers:** People who need to track income and expenses without hiring a full-time accountant.\n*   **Small Business Owners:** Those who need to generate invoices, track tax liabilities, and keep their books \"audit-ready\" without the complexity of enterprise-level software like SAP or Oracle.\n*   **Non-Accountants:** These platforms are usually built for people who find traditional accounting software (like QuickBooks or Xero) too intimidating or expensive.\n\n### 2. Crypto/Web3 Investors (Crypto Tax & Portfolio Tracking)\nThere are several crypto-focused platforms that use the name Ledgerly. These are for:\n*   **Crypto Traders:** Individuals who trade across multiple exchanges (Coinbase, Binance, Kraken) and wallets (MetaMask, Ledger, Trezor) and need to consolidate their transaction history.\n*   **DeFi Users:** People who participate in staking, liquidity pools, or NFT trading and need to calculate capital gains and losses for tax reporting.\n*   **Tax Filers:** Anyone who needs to generate a tax report (like Form 8949 in the US) to comply with local tax laws regarding digital assets.\n\n### 3. Accounting & Bookkeeping Firms (Outsourced Services)\nSome companies named Ledgerly operate as **outsourced bookkeeping agencies**. These are for:\n*   **Growing Businesses:** Companies that have outgrown their DIY accounting methods but aren't ready to hire a full-time, in-house CFO or controller.\n*   **E-commerce Sellers:** Businesses that need specialized help reconciling high-volume transactions from platforms like Shopify, Amazon, or Etsy.\n*   **Founders who want to \"Outsource the Back Office\":** Business owners who want to focus on product and sales while a third-party firm handles payroll, accounts payable, and monthly financial reporting.\n\n---\n\n### How to determine if it’s for you:\nTo figure out if a specific \"Ledgerly\" is the right fit, ask yourself these three questions:\n\n1.  **Is it a tool or a service?** (Do you want software to do it yourself, or do you want to pay a human to do it for you?)\n2.  **What is the primary asset?** (Are you tracking traditional fiat currency/invoices, or are you tracking crypto/digital assets?)\n3.  **What is your scale?** (Are you a side-hustler needing basic expense tracking, or a scaling company needing monthly P&L statements and balance sheets?)\n\n**If you can provide the website URL or the specific context where you found the name, I can give you a much more precise answer about their specific target market.**",
+        "latency_ms": 5768
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_quickbooks_2",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_quickbooks_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Whether **Ledgerly** is \"better\" than **QuickBooks** for a freelancer depends entirely on your business model, your accounting knowledge, and how much time you want to spend on bookkeeping.\n\nTo make an informed decision, it is important to understand that these two platforms serve different segments of the market.\n\n---\n\n### 1. QuickBooks Online (The Industry Standard)\nQuickBooks is the \"heavyweight\" of small business accounting. It is designed to scale from a solo consultant to a company with 50 employees.\n\n*   **Pros:**\n    *   **Accountant-Friendly:** Almost every CPA and bookkeeper in the world knows how to use it. If you plan to scale or have complex taxes, your accountant will prefer this.\n    *   **Robust Features:** Handles inventory, complex payroll, multi-currency, project profitability, and deep reporting.\n    *   **Integrations:** It integrates with virtually every payment processor, CRM, and e-commerce platform on the market.\n*   **Cons:**\n    *   **Overkill:** It is bloated. For a simple freelance business, 80% of the features are unnecessary.\n    *   **Steep Learning Curve:** It uses \"double-entry\" accounting terminology (debits/credits, chart of accounts) that can be confusing for non-accountants.\n    *   **Price:** It is expensive, and they frequently raise their subscription rates.\n\n### 2. Ledgerly (The Modern Alternative)\nLedgerly is part of a new wave of \"simplified\" accounting software (similar to Wave or FreshBooks) designed specifically for the modern solopreneur who doesn't want to be an accountant.\n\n*   **Pros:**\n    *   **Simplicity:** It is built for speed. You can categorize transactions and send invoices without needing to understand complex accounting principles.\n    *   **User Experience:** The interface is usually cleaner, more intuitive, and less intimidating than QuickBooks.\n    *   **Cost-Effective:** Generally priced lower than QuickBooks, making it a better fit for early-stage freelancers.\n*   **Cons:**\n    *   **Limited Scalability:** If you suddenly hire a team, need to manage inventory, or require advanced tax reporting, you will likely outgrow it.\n    *   **Less \"Accountant Support\":** While your accountant can likely access it, they may be less familiar with the workflow compared to the industry-standard QuickBooks.\n\n---\n\n### Comparison Table\n\n| Feature | QuickBooks Online | Ledgerly |\n| :--- | :--- | :--- |\n| **Target User** | Small to Mid-sized Businesses | Freelancers/Solopreneurs |\n| **Complexity** | High (Double-entry) | Low (Simplified) |\n| **Learning Curve** | Steep | Shallow |\n| **Scalability** | High | Low/Moderate |\n| **Cost** | Higher | Lower |\n\n---\n\n### Which one should you choose?\n\n#### Choose Ledgerly if:\n*   You are a **solo consultant** with a straightforward business model (e.g., you provide services, send invoices, and have basic expenses).\n*   You find accounting software intimidating and want to spend the **least amount of time possible** on bookkeeping.\n*   You are on a tight budget and don't need advanced features like inventory management or payroll for employees.\n\n#### Choose QuickBooks Online if:\n*   You plan to **scale your business** (hire contractors, employees, or sell products).\n*   You have a **complex tax situation** and want to ensure your accountant can easily pull the data they need without you having to explain the software.\n*   You need **deep reporting** (e.g., tracking profitability by specific projects or clients over several years).\n*   You use other business tools (like Shopify, Stripe, or specialized CRMs) that require deep, reliable API integrations.\n\n### The \"Pro\" Tip\nBefore you commit, **ask your accountant.** If you have a CPA who handles your taxes, send them a quick email: *\"I'm deciding between QuickBooks and Ledgerly. Do you have a preference for how you receive my year-end data?\"* \n\nIf they say, \"I strongly prefer QuickBooks,\" it is often worth paying the extra money for QuickBooks just to save on the billable hours your accountant will charge you to \"clean up\" data from a less-standard platform.",
+        "latency_ms": 5910
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_freshbooks_1",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_freshbooks_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Choosing between **Ledgerly** and **FreshBooks** depends entirely on whether you are looking for a \"set-it-and-forget-it\" automated accounting solution or a robust, feature-rich platform designed to help you grow a service-based business.\n\nHere is a breakdown of how they compare for freelancers and solo consultants.\n\n---\n\n### 1. FreshBooks: The Industry Standard for Service Pros\nFreshBooks was built specifically for freelancers and solo consultants. It prioritizes **invoicing, time tracking, and client management** over complex double-entry accounting.\n\n*   **Best For:** Freelancers who bill by the hour, project-based consultants, and those who need to look professional to clients.\n*   **Key Strengths:**\n    *   **Invoicing:** The gold standard. It’s incredibly easy to create beautiful, professional invoices, set up recurring billing, and accept credit card payments directly.\n    *   **Time Tracking:** Built-in timers that sync directly to invoices. If you bill hourly, this is a massive time-saver.\n    *   **Client Portal:** Clients can log in to view their history, pay invoices, and approve estimates.\n    *   **Ecosystem:** Integrates with hundreds of apps (Slack, Trello, Stripe, etc.).\n*   **The Downside:** It is more expensive than basic tools. As you add more clients, you are forced into higher pricing tiers. It is not a \"true\" double-entry accounting system in the way Xero or QuickBooks are, which can sometimes frustrate accountants at tax time.\n\n---\n\n### 2. Ledgerly: The Modern, Automated Alternative\nLedgerly is a newer entrant that focuses on **simplicity and automation**. It is designed for the freelancer who hates bookkeeping and wants the software to handle the categorization and tax prep with minimal manual input.\n\n*   **Best For:** Solo consultants who want a \"hands-off\" experience and don't need complex project management or time-tracking features.\n*   **Key Strengths:**\n    *   **Automation-First:** It excels at connecting to bank accounts and automatically categorizing transactions using AI, reducing the time you spend manually reconciling.\n    *   **Tax-Centric:** It is built with the freelancer’s tax return in mind. It focuses on identifying deductible expenses and keeping your P&L clean for tax season.\n    *   **Simplicity:** The interface is clean and uncluttered. If FreshBooks feels like \"too much software,\" Ledgerly will feel like a breath of fresh air.\n    *   **Pricing:** Generally more affordable and transparent than the tiered pricing models of larger competitors.\n*   **The Downside:** It lacks the robust client-facing features of FreshBooks. You won't find advanced time-tracking, project management, or a client portal. It is a tool for *you* to manage your money, not a tool to *manage your client relationship*.\n\n---\n\n### Comparison Table\n\n| Feature | FreshBooks | Ledgerly |\n| :--- | :--- | :--- |\n| **Primary Focus** | Invoicing & Client Management | Bookkeeping & Tax Prep |\n| **Time Tracking** | Excellent (Built-in) | Minimal/None |\n| **Invoicing** | Highly customizable/Professional | Functional/Basic |\n| **Automation** | Moderate | High (AI-driven) |\n| **Learning Curve** | Low | Very Low |\n| **Best For** | Consultants who bill clients | Freelancers who want to track expenses |\n\n---\n\n### The Verdict: Which should you choose?\n\n#### Choose FreshBooks if:\n*   **You bill by the hour or project.** The ability to turn a tracked hour into an invoice is worth the price of admission alone.\n*   **You need to send professional estimates and proposals.** FreshBooks makes you look like a larger agency.\n*   **You want a client portal.** If you want your clients to be able to pay you online and see their payment history, FreshBooks is the clear winner.\n\n#### Choose Ledgerly if:\n*   **You are a \"solopreneur\" who doesn't need to send complex invoices.** (e.g., you use a different tool for contracts or you are a creator/influencer with passive income).\n*   **You hate bookkeeping.** If your main goal is to keep your business expenses separate from personal ones and have your taxes ready in one click, Ledgerly’s automation is superior.\n*   **You are budget-conscious.** If you don't need the \"bells and whistles\" of client management, you shouldn't pay for them.\n\n**Pro-Tip:** Most freelancers start with FreshBooks because they prioritize getting paid. If you find yourself ignoring the invoicing features and just using it to track expenses, you are likely overpaying and would be happier switching to a leaner tool like Ledgerly.",
+        "latency_ms": 6385
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_category_discovery_1",
+        "run_id": "baseline_full",
+        "query_id": "q_category_discovery_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "For freelancers and solo consultants, the \"best\" bookkeeping software depends on your specific business model (e.g., do you sell products or services?), your tax jurisdiction, and your comfort level with accounting terminology.\n\nHere are the leading bookkeeping software tools categorized by how they serve solo professionals:\n\n---\n\n### 1. The Industry Standard: QuickBooks Online (Self-Employed)\nQuickBooks is the most widely used accounting software in the world. If you plan to scale your business or hire an accountant, this is the safest bet.\n*   **Best for:** Freelancers who want to ensure their books are \"accountant-ready\" and those who want to integrate with almost any third-party app.\n*   **Pros:** Massive ecosystem of integrations; highly trusted by tax professionals; excellent mobile app for receipt scanning.\n*   **Cons:** Can be overkill for simple businesses; the interface can feel cluttered; pricing increases significantly after the initial discount period.\n\n### 2. The User-Friendly Favorite: FreshBooks\nFreshBooks was built specifically for service-based businesses and freelancers. It prioritizes invoicing and time tracking over complex double-entry accounting.\n*   **Best for:** Consultants, designers, and agencies who bill by the hour or project.\n*   **Pros:** Extremely intuitive interface; best-in-class invoicing features; excellent client portal (clients can pay directly from the invoice).\n*   **Cons:** Not a \"true\" double-entry accounting system (though it has added features to bridge this gap); can get expensive as you add more clients.\n\n### 3. The \"Set It and Forget It\" Choice: Wave Accounting\nWave is the gold standard for free accounting software. It is a full-featured, double-entry accounting platform that is completely free for invoicing and accounting.\n*   **Best for:** Freelancers on a tight budget or those with very simple business structures.\n*   **Pros:** Completely free; clean, modern interface; handles receipt scanning and bank connections well.\n*   **Cons:** Customer support is limited; it lacks advanced features like inventory management or complex project tracking; they make their money through payment processing fees.\n\n### 4. The Modern Accountant’s Choice: Xero\nXero is the primary competitor to QuickBooks. It is cloud-native and generally considered more \"elegant\" and user-friendly than QuickBooks.\n*   **Best for:** Solo consultants who want a robust, professional system that is easier to navigate than QuickBooks.\n*   **Pros:** Excellent bank reconciliation features; great dashboard visuals; strong inventory management (if you sell products).\n*   **Cons:** The learning curve is steeper than FreshBooks; fewer \"freelancer-specific\" features compared to the others.\n\n### 5. The \"No-Accounting-Knowledge\" Choice: Bonsai\nBonsai is an all-in-one product suite for freelancers. It isn't just bookkeeping; it’s a project management tool that includes contracts, proposals, time tracking, and invoicing.\n*   **Best for:** Freelancers who want to manage the *entire* client lifecycle in one place.\n*   **Pros:** Automates the workflow from \"contract\" to \"paid invoice\"; very sleek design.\n*   **Cons:** The accounting features are basic compared to QuickBooks or Xero; it is more of a business management tool than a dedicated accounting tool.\n\n---\n\n### Summary Comparison Table\n\n| Tool | Best For | Price | Accounting Depth |\n| :--- | :--- | :--- | :--- |\n| **QuickBooks** | Scalability & Accountants | Mid-High | High |\n| **FreshBooks** | Service-based/Invoicing | Mid | Medium |\n| **Wave** | Budget-conscious | Free | High |\n| **Xero** | Professional/Clean UI | Mid | High |\n| **Bonsai** | All-in-one workflow | Mid | Low/Medium |\n\n---\n\n### Three Questions to Help You Decide:\n\n1.  **Do you have a CPA?** If yes, ask them what they prefer. Most accountants prefer QuickBooks or Xero because they can log in and fix your mistakes easily.\n2.  **Do you bill hourly?** If yes, look closely at **FreshBooks** or **Bonsai**, as their time-tracking-to-invoice workflow is superior to the others.\n3.  **Is your business simple?** If you are a sole proprietor with one bank account and a few expenses a month, **Wave** is likely all you need. Don't pay for features you won't use.\n\n**Pro-Tip:** Regardless of which software you choose, **always keep your business and personal finances in separate bank accounts.** This is the single most important step in making bookkeeping easy, regardless of the software you use.",
+        "latency_ms": 6524
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_freshbooks_2",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_freshbooks_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Whether Ledgerly is \"better\" than FreshBooks depends entirely on your stage of business and your specific needs. They are fundamentally different tools: **FreshBooks is a comprehensive business management suite**, while **Ledgerly is a streamlined, AI-driven bookkeeping tool.**\n\nHere is a breakdown to help you decide which is the right fit for your freelance or consulting practice.\n\n---\n\n### 1. FreshBooks: The \"All-in-One\" Business Suite\nFreshBooks was built specifically for service-based businesses (freelancers, consultants, agencies). It is designed to handle the entire client lifecycle.\n\n*   **Best for:** Freelancers who need to look professional, track time, and manage projects alongside their finances.\n*   **Key Strengths:**\n    *   **Invoicing & Estimates:** Industry-leading. It’s very easy to create professional proposals, convert them to invoices, and get paid via credit card/ACH.\n    *   **Time Tracking:** Built-in timers that link directly to invoices. If you bill by the hour, this is a massive time-saver.\n    *   **Project Management:** You can manage team members, share files, and collaborate on projects within the platform.\n    *   **Client Portal:** Clients can log in to view their history, pay invoices, and approve estimates.\n*   **The Downside:** It can get expensive as you scale (pricing is based on the number of billable clients), and it is not a \"true\" double-entry accounting system in the way Xero or QuickBooks are, which can sometimes frustrate accountants.\n\n### 2. Ledgerly: The \"AI-First\" Bookkeeping Tool\nLedgerly is a newer, leaner entrant focused on automating the tedious parts of bookkeeping. It is designed to be a \"set it and forget it\" solution for solo operators.\n\n*   **Best for:** Solo consultants who hate bookkeeping, don't need complex project management, and just want their taxes ready at the end of the year.\n*   **Key Strengths:**\n    *   **AI Automation:** Ledgerly focuses heavily on using AI to categorize transactions and reconcile accounts automatically. It requires significantly less manual input than traditional software.\n    *   **Simplicity:** It lacks the \"bloat\" of larger platforms. If you don't need time tracking or project management, you won't be overwhelmed by features you never use.\n    *   **Cost-Effectiveness:** Generally more affordable for solo users who don't need the bells and whistles of a full-scale business management suite.\n*   **The Downside:** It lacks the robust invoicing, time-tracking, and client-facing features that make FreshBooks a \"business management\" tool. It is strictly for *accounting/bookkeeping*.\n\n---\n\n### Comparison Table\n\n| Feature | FreshBooks | Ledgerly |\n| :--- | :--- | :--- |\n| **Primary Focus** | Business Management & Invoicing | Automated Bookkeeping |\n| **Time Tracking** | Excellent (Built-in) | Minimal/None |\n| **Invoicing** | Professional & Customizable | Functional |\n| **Automation** | Moderate | High (AI-focused) |\n| **Project Management** | Yes | No |\n| **Best For** | Growing freelancers/agencies | Soloists who hate accounting |\n\n---\n\n### The Verdict: Which should you choose?\n\n#### Choose FreshBooks if:\n*   **You bill by the hour:** The time-tracking integration is essential.\n*   **You need to look professional:** You want to send polished proposals and estimates to high-end clients.\n*   **You want a client portal:** You want a place for clients to pay and view their history.\n*   **You plan to scale:** If you plan to hire subcontractors or grow into an agency, FreshBooks has the infrastructure to support that.\n\n#### Choose Ledgerly if:\n*   **You are a \"solopreneur\":** You don't have clients to manage, just income to track.\n*   **You hate bookkeeping:** You want the most automated, \"hands-off\" experience possible to keep your books clean for tax season.\n*   **You already have other tools:** If you use a separate tool for project management (like Trello or Asana) and a simple invoicing tool (like Wave or Stripe), Ledgerly is the perfect \"backend\" to handle the math.\n\n**Final Advice:** If you are just starting out and need to impress clients, **start with FreshBooks.** The ability to send a professional invoice and track your time is more valuable to a new freelancer than automated bookkeeping. If you are established, have a steady workflow, and are simply tired of spending hours categorizing expenses, **switch to Ledgerly.**",
+        "latency_ms": 6719
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_wave_1",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_wave_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Choosing between **Ledgerly** and **Wave** depends entirely on where you are in your business journey. \n\nTo provide a clear comparison, it is important to note that **Wave** is a well-established, full-featured accounting platform, while **Ledgerly** is a newer, AI-focused tool designed specifically to simplify the bookkeeping process for freelancers.\n\nHere is how they stack up for solo consultants and freelancers.\n\n---\n\n### 1. Wave: The \"All-in-One\" Accounting Suite\nWave is the industry standard for free accounting software. It is designed to be a comprehensive hub for your business finances.\n\n*   **Best For:** Freelancers who want a \"set it and forget it\" accounting system and need integrated invoicing and payroll.\n*   **Key Features:**\n    *   **Full Accounting:** Double-entry accounting, balance sheets, and profit/loss statements.\n    *   **Integrated Payments:** You can accept credit cards and bank transfers directly through Wave invoices (for a fee).\n    *   **Receipt Scanning:** Mobile app allows you to snap photos of receipts.\n    *   **Payroll:** Offers a robust (paid) payroll service if you ever decide to hire contractors or employees.\n*   **The Pros:** It is free, highly reliable, and accountants are very familiar with it (making tax season easier).\n*   **The Cons:** It can feel \"heavy\" for a simple freelancer. The interface is functional but not particularly modern, and customer support for the free tier is limited.\n\n### 2. Ledgerly: The \"AI-First\" Bookkeeper\nLedgerly is built for the modern freelancer who finds traditional accounting software intimidating or overly manual. It focuses on automation and simplicity.\n\n*   **Best For:** Solo consultants who hate bookkeeping, struggle with categorization, or want a more intuitive, AI-driven experience.\n*   **Key Features:**\n    *   **AI Categorization:** Ledgerly uses AI to learn your spending habits and automatically categorize transactions, reducing manual data entry.\n    *   **Simplified Dashboard:** Designed to show you exactly how much you’ve made and how much you owe in taxes without the \"accounting jargon.\"\n    *   **Tax Readiness:** Focuses heavily on preparing you for tax season by identifying deductible expenses automatically.\n*   **The Pros:** Extremely low learning curve. It feels more like a personal finance app (like Mint or Monarch) than a corporate accounting tool.\n*   **The Cons:** It lacks the deep, enterprise-grade features of Wave (like integrated payroll or complex inventory management). It is a newer platform, so it may have fewer integrations with third-party apps.\n\n---\n\n### Head-to-Head Comparison\n\n| Feature | Wave | Ledgerly |\n| :--- | :--- | :--- |\n| **Primary Focus** | Full-scale accounting | AI-driven bookkeeping/tax prep |\n| **Ease of Use** | Moderate (requires some accounting knowledge) | High (very intuitive) |\n| **Cost** | Free (with paid add-ons) | Subscription-based |\n| **Invoicing** | Excellent, built-in | Good, but less robust |\n| **Payroll** | Yes (Paid) | No |\n| **Automation** | Basic bank feeds | Advanced AI categorization |\n\n---\n\n### Which one should you choose?\n\n#### Choose Wave if:\n*   **You want a free solution:** If you are just starting out and have $0 budget, Wave is the best free tool on the market.\n*   **You need professional invoicing:** Wave’s invoicing system is polished, professional, and allows for easy online payments.\n*   **You plan to scale:** If you think you might hire a virtual assistant or a sub-contractor in the next year, Wave’s payroll and contractor management features will save you from having to switch platforms later.\n\n#### Choose Ledgerly if:\n*   **You have \"Bookkeeping Anxiety\":** If you find yourself procrastinating on your finances because you don't understand debits, credits, or chart-of-accounts, Ledgerly’s AI approach will remove that friction.\n*   **You want speed:** If you want to spend 5 minutes a month on your books rather than 30, Ledgerly’s AI categorization is superior for a solo consultant with a high volume of small transactions.\n*   **You prioritize tax savings:** If your main goal is simply to ensure you aren't missing out on tax deductions, Ledgerly’s AI is specifically tuned to flag those for you.\n\n### Final Verdict\nIf you are a **\"do-it-yourself\" accountant** who wants a robust, free system that will grow with your business, **go with Wave.**\n\nIf you are a **\"time-poor\" consultant** who wants to automate the boring parts of bookkeeping so you can get back to billable work, **go with Ledgerly.**",
+        "latency_ms": 7166
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_3",
+        "run_id": "baseline_full",
+        "query_id": "q_direct_3",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Because \"Ledgerly\" is a name used by several different software products and startups, the specific problem it solves depends on which version you are referring to.\n\nHowever, most platforms using the name \"Ledgerly\" focus on **automating and simplifying financial record-keeping.** Here are the three most common contexts:\n\n### 1. Ledgerly (Accounting & Bookkeeping Automation)\nIf you are referring to a platform designed for small businesses or freelancers, the primary problem it solves is **the manual burden of bookkeeping.**\n*   **The Problem:** Small business owners often struggle with manual data entry, reconciling bank statements, and categorizing expenses. This leads to human error, tax season stress, and a lack of real-time visibility into cash flow.\n*   **The Solution:** These platforms typically use AI or bank integrations to automatically pull transaction data, categorize expenses, and generate financial reports (P&L, Balance Sheets) without the user needing an accounting degree.\n\n### 2. Ledgerly (Crypto/Web3 Portfolio Tracking)\nIf you are referring to a crypto-focused tool, the problem it solves is **the complexity of tracking decentralized assets.**\n*   **The Problem:** Crypto investors often hold assets across multiple wallets, exchanges, and DeFi protocols. Calculating gains, losses, and tax liabilities across these fragmented sources is notoriously difficult and prone to error.\n*   **The Solution:** These tools aggregate data from various blockchain addresses and exchange APIs to provide a \"single source of truth\" for a user's net worth, performance, and tax obligations.\n\n### 3. Ledgerly (Enterprise/SaaS Expense Management)\nIn an enterprise context, Ledgerly often refers to **SaaS spend management.**\n*   **The Problem:** Companies often suffer from \"SaaS sprawl\"—they lose track of how many software subscriptions they are paying for, who is using them, and whether they are being overcharged.\n*   **The Solution:** It provides visibility into recurring software costs, identifies duplicate subscriptions, and helps finance teams optimize their \"burn rate\" by cutting unnecessary software spend.\n\n---\n\n### Summary: The \"Universal\" Problem\nRegardless of the specific niche, **Ledgerly** generally solves the **\"Visibility and Efficiency Gap.\"** \n\nMost businesses and individuals have financial data scattered across different banks, apps, and spreadsheets. Ledgerly acts as the bridge that:\n1.  **Centralizes data** (bringing everything into one dashboard).\n2.  **Automates categorization** (removing manual data entry).\n3.  **Provides actionable insights** (helping the user make better financial decisions).\n\n**Are you looking for a specific Ledgerly product (e.g., a specific app on the App Store or a B2B SaaS platform)?** If you can provide a bit more context about where you encountered the name, I can give you a more precise answer.",
+        "latency_ms": 7342
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_1",
+        "run_id": "baseline_full",
+        "query_id": "q_direct_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.958Z",
+        "response_text": "Because \"Ledgerly\" is a common name used by several different software companies and startups, its function depends on which specific platform you are referring to.\n\nHere are the three most common entities that go by that name:\n\n### 1. Ledgerly (Accounting & Bookkeeping Automation)\nThis is the most common association. Ledgerly is typically a **cloud-based accounting automation platform** designed for small-to-medium businesses and accounting firms.\n*   **What it does:** It automates the data entry process by using AI or OCR (Optical Character Recognition) to scan invoices, receipts, and bank statements.\n*   **Key features:** It syncs with accounting software (like QuickBooks or Xero), categorizes expenses automatically, and helps reconcile bank accounts to save time on manual bookkeeping.\n\n### 2. Ledgerly (Crypto/Web3 Portfolio Tracking)\nThere are several crypto-focused tools that use the name \"Ledgerly\" (or similar variations) to help investors manage digital assets.\n*   **What it does:** It acts as a portfolio tracker for cryptocurrency holdings.\n*   **Key features:** It connects to your crypto wallets and exchanges to provide a real-time view of your net worth, tax reporting, and transaction history across multiple blockchains.\n\n### 3. Ledgerly (Custom Enterprise/Fintech Solutions)\nSome boutique software development firms use the name \"Ledgerly\" to describe their **custom ledger-as-a-service** products.\n*   **What it does:** These platforms provide the \"backend\" infrastructure for other companies to build financial products.\n*   **Key features:** They provide immutable audit trails, double-entry accounting engines, and API-based ledger management for fintech startups that don't want to build their own accounting infrastructure from scratch.\n\n---\n\n### How to identify which one you are looking for:\n*   **If you are a business owner** looking to save time on taxes and bookkeeping, you are likely looking for the **Accounting Automation** version.\n*   **If you are a crypto investor** looking to track your coins, you are looking for the **Portfolio Tracker** version.\n*   **If you are a developer** building a fintech app, you are likely looking for the **Ledger-as-a-Service** version.\n\n**Are you looking for a specific website or a tool you heard about in a particular context?** If you provide a bit more detail (e.g., \"I saw an ad for it on Instagram\" or \"I'm looking for a tool to help with my taxes\"), I can help you confirm if it’s the right one.",
+        "latency_ms": 7416
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_wave_2",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_wave_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Whether Ledgerly is \"better\" than Wave depends entirely on your specific needs, as they occupy different niches in the accounting software market.\n\nTo give you a clear answer, we have to look at what they are: **Wave** is a comprehensive, established accounting platform, while **Ledgerly** is a newer, AI-focused tool designed to simplify bookkeeping.\n\nHere is the breakdown of how they compare for freelancers and solo consultants.\n\n---\n\n### 1. Wave: The \"All-in-One\" Standard\nWave is the industry favorite for freelancers because it offers a robust, free accounting suite.\n\n*   **Best for:** Freelancers who need full-featured accounting, invoicing, and receipt scanning without paying a monthly subscription.\n*   **Pros:**\n    *   **Free Accounting:** You can track income and expenses, run reports, and manage vendors for $0.\n    *   **Invoicing:** Professional, customizable invoicing that integrates directly with your books.\n    *   **Ecosystem:** It has a mobile app, receipt scanning, and the ability to add payroll (paid) or payment processing (transaction fees apply).\n    *   **Accountant Friendly:** Most CPAs are familiar with Wave, making tax season easier.\n*   **Cons:**\n    *   **Support:** Customer support can be slow or limited for free users.\n    *   **Automation:** It is manual. You have to categorize transactions yourself (though it does learn your rules over time).\n\n### 2. Ledgerly: The \"AI-First\" Automation Tool\nLedgerly is designed to solve the \"I hate bookkeeping\" problem. It focuses on using AI to automate the categorization and data entry process.\n\n*   **Best for:** Freelancers who are overwhelmed by manual data entry and want a \"set it and forget it\" experience.\n*   **Pros:**\n    *   **AI Automation:** It excels at reading bank feeds and automatically categorizing expenses with high accuracy, reducing the time you spend in the software.\n    *   **Simplicity:** The interface is usually cleaner and less intimidating than traditional accounting software.\n    *   **Focus:** It is built specifically for the modern solo-preneur who doesn't want to learn accounting jargon.\n*   **Cons:**\n    *   **Maturity:** As a newer platform, it may lack the deep reporting features or the \"tried and true\" stability of Wave.\n    *   **Integration:** It may not have as many third-party integrations (like payment gateways or payroll) as Wave.\n\n---\n\n### Comparison Table\n\n| Feature | Wave | Ledgerly |\n| :--- | :--- | :--- |\n| **Primary Focus** | Full Accounting/Invoicing | AI-Driven Automation |\n| **Cost** | Free (Accounting) | Subscription-based |\n| **Learning Curve** | Moderate | Low |\n| **Invoicing** | Excellent | Basic/Functional |\n| **Automation** | Rules-based (Manual) | AI-based (Automatic) |\n\n---\n\n### The Verdict: Which should you choose?\n\n#### Choose Wave if:\n*   **You are on a tight budget:** You don't want to pay a monthly fee for software.\n*   **You need professional invoicing:** You send invoices to clients regularly and want them to look polished and trackable.\n*   **You want a \"standard\" tool:** You want software that your accountant will recognize and be able to access easily.\n\n#### Choose Ledgerly if:\n*   **You have \"Bookkeeping Anxiety\":** You find traditional accounting software confusing and you constantly fall behind on categorizing your expenses.\n*   **You value time over money:** You are willing to pay a monthly subscription to have an AI handle the tedious work of data entry and categorization.\n*   **You have a high volume of transactions:** If you have hundreds of small transactions a month, Ledgerly’s AI will save you hours of manual work compared to Wave.\n\n**My recommendation:** If you are just starting out, **start with Wave.** It is free, and it will teach you the basics of how your business money flows. If you find that you are spending more than 30 minutes a month on bookkeeping and you hate every second of it, *then* look into switching to an AI-automated tool like Ledgerly.",
+        "latency_ms": 8600
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_category_discovery_2",
+        "run_id": "baseline_full",
+        "query_id": "q_category_discovery_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "For freelancers and solo consultants, the \"best\" software depends on your specific needs: do you need complex inventory tracking, or just a simple way to send invoices and track expenses?\n\nHere are the top bookkeeping software products categorized by how they serve solo professionals.\n\n---\n\n### 1. The Best All-Rounder: QuickBooks Online (Simple Start)\nQuickBooks is the industry standard. If you plan on scaling your business, hiring contractors, or working with a CPA, this is the safest bet.\n*   **Best for:** Freelancers who want a professional tool that integrates with everything.\n*   **Pros:** Massive ecosystem of integrations (apps, banks, payment processors); most accountants prefer it; excellent mobile app for receipt scanning.\n*   **Cons:** Can be overkill for a simple service business; the interface has a steeper learning curve than competitors.\n\n### 2. The Best for Ease of Use: FreshBooks\nFreshBooks was built specifically for service-based freelancers. It focuses heavily on time tracking and invoicing rather than complex accounting jargon.\n*   **Best for:** Consultants, designers, and writers who bill by the hour or project.\n*   **Pros:** Extremely intuitive interface; excellent time-tracking features; easy to create professional-looking proposals and invoices.\n*   **Cons:** It is not \"true\" double-entry accounting software (though it has added features to bridge this gap), which can sometimes frustrate accountants during tax season.\n\n### 3. The Best for \"Set It and Forget It\": Wave Accounting\nWave is the gold standard for free software. It is a full double-entry accounting system that is completely free for income and expense tracking.\n*   **Best for:** Freelancers on a tight budget who don’t need advanced features.\n*   **Pros:** Free; clean, modern interface; handles unlimited income and expense tracking; easy to use.\n*   **Cons:** Customer support is limited; you pay for payment processing and payroll; it lacks some of the advanced automation found in QuickBooks.\n\n### 4. The Best for Tax-Focused Freelancers: Xero\nXero is the primary competitor to QuickBooks. It is very popular among tech-savvy freelancers and those who prefer a more modern, cloud-native experience.\n*   **Best for:** Freelancers who want a robust, scalable system that feels more modern than QuickBooks.\n*   **Pros:** Excellent bank reconciliation features; unlimited users (even on the cheapest plan); very strong reporting tools.\n*   **Cons:** The \"Early\" plan has a limit on how many invoices/bills you can send per month, which can be restrictive.\n\n### 5. The Best for \"Solopreneurs\" with Low Volume: Zoho Books\nZoho is a powerhouse if you already use other Zoho products (like their CRM or email). It is highly automated and very affordable.\n*   **Best for:** Consultants who want high-level automation and a \"client portal.\"\n*   **Pros:** The client portal allows clients to view invoices, make payments, and approve estimates in one place; very generous free tier for businesses under $50k/year.\n*   **Cons:** The interface can feel cluttered due to the sheer number of features available.\n\n---\n\n### Summary Comparison Table\n\n| Software | Best Feature | Pricing Model |\n| :--- | :--- | :--- |\n| **QuickBooks** | Accountant compatibility | Monthly subscription |\n| **FreshBooks** | Time tracking/Invoicing | Monthly subscription |\n| **Wave** | Cost (Free) | Free (pay for processing) |\n| **Xero** | Bank reconciliation | Monthly subscription |\n| **Zoho Books** | Client portal/Automation | Free tier available |\n\n---\n\n### Three Questions to Help You Decide:\n\n1.  **Do you have an accountant?** If yes, ask them what they prefer. Using the same software as your accountant will save you money on tax preparation fees.\n2.  **How do you bill?** If you bill by the hour, **FreshBooks** is likely your best friend. If you bill by the project or retainer, **QuickBooks or Xero** are better suited.\n3.  **Do you need to track inventory?** If you sell physical goods, avoid FreshBooks and look at **QuickBooks or Xero**, which handle inventory management much better.\n\n**Pro-Tip:** Most of these companies offer a 30-day free trial. Sign up for two of them, link your business bank account, and see which interface feels more natural to you. If you find yourself dreading the software, you won't use it, and your bookkeeping will fall behind.",
+        "latency_ms": 8601
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_quickbooks_1",
+        "run_id": "baseline_full",
+        "query_id": "q_competitive_quickbooks_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "Choosing between **QuickBooks Online (QBO)** and **Ledgerly** (a newer, AI-driven accounting platform) depends entirely on where you are in your business journey: whether you need a robust, industry-standard tool for scaling or a simplified, automated experience to save time.\n\nHere is a breakdown of how they compare for freelancers and solo consultants.\n\n---\n\n### 1. QuickBooks Online (The Industry Standard)\nQuickBooks is the \"gold standard\" for small businesses. It is feature-rich, widely supported, and what most accountants expect you to use.\n\n*   **Best For:** Freelancers who plan to scale, hire contractors, or need to provide clean, professional reports to a CPA for tax season.\n*   **Pros:**\n    *   **Accountant Compatibility:** Almost every CPA in the world knows how to use QuickBooks. If you have a tax pro, they will likely prefer this.\n    *   **Ecosystem:** It integrates with virtually every payment processor, bank, and third-party app (like Gusto for payroll or Shopify for e-commerce).\n    *   **Scalability:** If you decide to incorporate or hire employees, QuickBooks grows with you.\n    *   **Advanced Features:** Robust inventory tracking, project profitability, and complex tax reporting.\n*   **Cons:**\n    *   **Learning Curve:** It is built for accountants, not necessarily for creatives. It can feel bloated and confusing for a simple solo business.\n    *   **Cost:** It is expensive. As you move up tiers to get features like \"Project Tracking,\" the monthly price jumps significantly.\n    *   **Overkill:** If you are a solo consultant, 80% of the features in QuickBooks will likely go unused.\n\n---\n\n### 2. Ledgerly (The Modern AI Alternative)\nLedgerly is part of the new wave of \"AI-first\" accounting tools. It focuses on automating the tedious parts of bookkeeping so you don't have to spend hours categorizing transactions.\n\n*   **Best For:** Solo consultants and freelancers who hate accounting, want to automate data entry, and prefer a clean, modern interface.\n*   **Pros:**\n    *   **AI Automation:** Ledgerly excels at auto-categorizing expenses and learning your spending habits, significantly reducing manual entry.\n    *   **User Experience:** The interface is designed for non-accountants. It is intuitive, fast, and lacks the \"clutter\" of legacy software.\n    *   **Focus on Freelancers:** It is built specifically for the solo workflow (invoicing, expense tracking, tax prep) rather than trying to be a corporate ERP system.\n    *   **Cost-Effective:** Generally more affordable than the mid-to-high tiers of QuickBooks.\n*   **Cons:**\n    *   **Limited Ecosystem:** It does not have the massive library of third-party integrations that QuickBooks has.\n    *   **Accountant Adoption:** Some traditional CPAs may be hesitant to work directly within Ledgerly, meaning you might have to export data to Excel/CSV for them.\n    *   **Feature Depth:** It lacks the complex features (like advanced inventory or multi-entity management) that larger businesses require.\n\n---\n\n### Comparison Table\n\n| Feature | QuickBooks Online | Ledgerly |\n| :--- | :--- | :--- |\n| **Primary Focus** | Comprehensive Accounting | Automation & Simplicity |\n| **Ease of Use** | Moderate/Difficult | Very Easy |\n| **AI/Automation** | Basic | Advanced/Core feature |\n| **Accountant Support** | Universal | Limited |\n| **Integrations** | Massive | Selective |\n| **Best For** | Growing businesses/Agencies | Solo consultants/Freelancers |\n\n---\n\n### The Verdict: Which should you choose?\n\n#### Choose QuickBooks Online if:\n*   You have a CPA who insists on it.\n*   You plan to hire employees or contractors soon.\n*   You have complex needs (e.g., inventory, multiple revenue streams, or complex tax requirements).\n*   You want a tool that will never \"outgrow\" your business.\n\n#### Choose Ledgerly if:\n*   You are a solo consultant or freelancer who wants to spend as little time as possible on bookkeeping.\n*   You find QuickBooks confusing, overwhelming, or too expensive for what you actually use.\n*   You want a modern, AI-driven experience that handles the \"boring stuff\" for you.\n*   You don't have complex inventory or payroll needs.\n\n**Pro-Tip:** If you are leaning toward Ledgerly but are worried about your accountant, **ask your accountant before you sign up.** If they say, \"I only work in QuickBooks,\" you have your answer. If they say, \"As long as you can export a clean P&L and Balance Sheet, I don't care what you use,\" then Ledgerly is likely the better choice for your sanity.",
+        "latency_ms": 9608
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_problem_solution_1",
+        "run_id": "baseline_full",
+        "query_id": "q_problem_solution_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "For freelancers and solo consultants, the goal is to find tools that **automate the \"boring stuff\"** (like bank reconciliation and recurring invoices) so you don’t need an accountant to do your monthly bookkeeping.\n\nHere are the best tools categorized by how they handle your finances:\n\n---\n\n### 1. The \"All-in-One\" Powerhouses (Best for most)\nThese platforms handle invoicing, expense tracking, and tax preparation in one dashboard. They are designed for non-accountants.\n\n*   **[Wave Accounting](https://www.waveapps.com/):** \n    *   **Why it’s great:** It is **free** for accounting and invoicing. You only pay when you process payments (credit cards/bank transfers) or use their payroll service.\n    *   **Best for:** Freelancers on a tight budget who want professional-looking invoices and automated bank feeds.\n*   **[FreshBooks](https://www.freshbooks.com/):**\n    *   **Why it’s great:** It is built specifically for service-based businesses. It has the best user interface for tracking time and turning that time directly into an invoice.\n    *   **Best for:** Consultants who bill by the hour or project and want a very \"non-accounting\" feel.\n*   **[QuickBooks Online (Self-Employed version)](https://quickbooks.intuit.com/self-employed/):**\n    *   **Why it’s great:** It is the industry standard. If you ever *do* hire an accountant, they will already know how to use it. It has excellent mobile apps for snapping photos of receipts.\n    *   **Best for:** Freelancers who want to ensure they are \"tax-ready\" at the end of the year.\n\n---\n\n### 2. The \"Expense-First\" Trackers (Best for tax season)\nIf your main struggle is losing receipts and forgetting what you spent money on, these tools focus on capturing data automatically.\n\n*   **[Expensify](https://www.expensify.com/):**\n    *   **Why it’s great:** Their \"SmartScan\" technology is the best in the business. You take a photo of a receipt, and it automatically extracts the merchant, date, and amount.\n    *   **Best for:** People who travel often or have a high volume of small business expenses.\n*   **[Keeper Tax](https://www.keepertax.com/):**\n    *   **Why it’s great:** It scans your bank statements to find tax write-offs you might have missed. It’s essentially a \"tax-saving\" tool that doubles as an expense tracker.\n    *   **Best for:** Freelancers who are worried about missing out on deductions.\n\n---\n\n### 3. The \"Banking-Integrated\" Solutions (Best for simplicity)\nThese are business bank accounts that have built-in bookkeeping features. By using these, you eliminate the need to sync a separate accounting app.\n\n*   **[Relay Financial](https://relayfi.com/):**\n    *   **Why it’s great:** It’s a business banking platform that allows you to categorize expenses as you spend them. It integrates directly with Xero and QuickBooks, but for many soloists, the dashboard is enough to manage cash flow without extra software.\n    *   **Best for:** Soloists who want to keep their business and personal finances strictly separated with zero friction.\n\n---\n\n### 4. The \"Automation\" Layer (The Secret Weapon)\nIf you use different tools for different things (e.g., you use Stripe for payments and a spreadsheet for expenses), use **[Zapier](https://zapier.com/)**.\n\n*   **How it helps:** You can set up a \"Zap\" so that every time you get paid via Stripe, a row is automatically added to a Google Sheet, or a notification is sent to your Slack. This creates a \"paper trail\" without you having to manually enter data.\n\n---\n\n### Summary Recommendation: How to choose?\n\n1.  **If you want it for free:** Start with **Wave**. It’s robust enough for 90% of freelancers.\n2.  **If you bill by the hour:** Use **FreshBooks**. It will save you hours of manual time-tracking.\n3.  **If you are terrified of taxes:** Use **QuickBooks Self-Employed**. It is designed to help you estimate your quarterly tax payments so you don't get a surprise in April.\n4.  **If you hate accounting software:** Open a **Relay** business bank account and use their built-in expense categorization.\n\n**Pro-Tip:** Regardless of the tool you choose, **open a separate business bank account.** Never mix personal and business expenses. If you keep them separate, 80% of your bookkeeping work is already done.",
+        "latency_ms": 9946
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_problem_solution_2",
+        "run_id": "baseline_full",
+        "query_id": "q_problem_solution_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:18:28.959Z",
+        "response_text": "For freelancers and solo consultants who don’t have an accountant, the \"best\" software is one that prioritizes **automation** (to save time) and **simplicity** (so you don’t need a degree in finance to understand your dashboard).\n\nHere are the top recommendations based on specific freelancer needs:\n\n---\n\n### 1. The Best All-Rounder: **Wave Accounting**\nWave is the gold standard for solo consultants because it is **completely free** for accounting and invoicing.\n\n*   **Why it’s great:** It handles double-entry accounting automatically in the background. You can connect your bank accounts, and it will categorize your transactions.\n*   **The \"No Accountant\" Factor:** It generates professional Profit & Loss statements and Balance Sheets that you can hand directly to a tax professional at the end of the year.\n*   **Cost:** Free for accounting and invoicing. You only pay if you use their payment processing (credit card fees) or payroll services.\n\n### 2. The Best for \"Set It and Forget It\": **FreshBooks**\nFreshBooks was built specifically for service-based businesses and freelancers. It is much more intuitive than traditional accounting software.\n\n*   **Why it’s great:** It excels at time tracking and project-based invoicing. If you bill by the hour, you can turn a tracked task into an invoice with one click.\n*   **The \"No Accountant\" Factor:** It has a very friendly interface that uses plain language rather than accounting jargon. It also has a \"Tax Time\" report feature that organizes everything for your tax return.\n*   **Cost:** Paid subscription (starts around $17/mo), but often has deep discounts for the first few months.\n\n### 3. The Best for Automation: **QuickBooks Online (Simple Start)**\nQuickBooks is the industry standard. If you think you might scale your business (hire contractors or employees) later, start here.\n\n*   **Why it’s great:** It has the most robust bank-feed integration. It learns your spending habits over time, meaning it will eventually categorize your expenses automatically without you touching them.\n*   **The \"No Accountant\" Factor:** Because it is the industry standard, if you ever *do* decide to hire an accountant, they will already know how to use it. It also has a mobile app that lets you snap photos of receipts to attach to expenses instantly.\n*   **Cost:** Paid subscription (usually has aggressive promo pricing).\n\n### 4. The Best for \"Minimalists\": **Bonsai**\nIf you find accounting software overwhelming, Bonsai is a \"business-in-a-box\" for freelancers.\n\n*   **Why it’s great:** It combines invoicing, expense tracking, and **contracts/proposals**. It’s designed for the person who wants to send a contract, get it signed, and send an invoice all in one workflow.\n*   **The \"No Accountant\" Factor:** It is designed to be extremely simple. It doesn't try to be a full-blown accounting suite; it focuses on getting you paid.\n*   **Cost:** Paid subscription.\n\n---\n\n### Summary Comparison Table\n\n| Software | Best For | Key Strength |\n| :--- | :--- | :--- |\n| **Wave** | Budget-conscious | Completely free accounting |\n| **FreshBooks** | Service/Hourly pros | Time tracking & invoicing |\n| **QuickBooks** | Future-proofing | Automation & industry standard |\n| **Bonsai** | Creative/Contractors | Contracts + Invoicing combo |\n\n---\n\n### Three Rules for Success (Without an Accountant)\n\nIf you are going to manage your own books, you **must** follow these three rules to avoid a headache at tax time:\n\n1.  **Separate your bank accounts:** Never, ever mix personal and business expenses. Open a separate business checking account (even if it’s just a \"Doing Business As\" account) and put all business income and expenses through it.\n2.  **Use the \"Receipt Snap\" feature:** All the apps above have mobile apps. When you buy something for work, take a photo of the receipt immediately and upload it to the app. Do not keep a shoebox of paper receipts.\n3.  **Perform a \"Monthly Reconciliation\":** Spend 30 minutes on the first of every month logging into your software and ensuring every transaction is categorized correctly. If you wait until April to do a year's worth of work, you will hate your life.\n\n**My recommendation:** If you are just starting out, **start with Wave.** It costs nothing, and if you find it doesn't have the features you need, you can export your data and move to QuickBooks later.",
+        "latency_ms": 10013
+      }
+    ],
+    "provider_summary": [
+      {
+        "provider": "gemini",
+        "attempted": 13,
+        "succeeded": 13,
+        "failed": 0
+      }
+    ]
+  },
+  "parsed": {
+    "parsed": [
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_2",
+        "provider": "gemini",
+        "query_id": "q_direct_2",
+        "startup_mentioned": true,
+        "mention_count": 6,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "informative",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "SaaS platform designed for solopreneurs and freelancers to track income and expenses",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "confidence": 0.9
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_quickbooks_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_quickbooks_2",
+        "startup_mentioned": true,
+        "mention_count": 6,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "positive",
+        "framing": "neutral",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is a simplified accounting software designed specifically for the modern solopreneur.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Ledgerly is part of a new wave of \"simplified\" accounting software (similar to Wave or FreshBooks) designed specifically for the modern solopreneur who doesn't want to be an accountant.",
+            "confidence": 0.9
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly is built for speed, allowing users to categorize transactions and send invoices without needing to understand complex accounting principles.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It is built for speed. You can categorize transactions and send invoices without needing to understand complex accounting principles.",
+            "confidence": 0.9
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_freshbooks_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_freshbooks_1",
+        "startup_mentioned": true,
+        "mention_count": 8,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "positive",
+        "framing": "modern, automated, and simplified alternative for bookkeeping and tax preparation",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly focuses on simplicity and automation, handling categorization and tax prep with minimal manual input.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly uses AI to automatically categorize transactions.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It excels at connecting to bank accounts and automatically categorizing transactions using AI",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly is designed for solo consultants and freelancers.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It is designed for the freelancer who hates bookkeeping",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_category_discovery_1",
+        "provider": "gemini",
+        "query_id": "q_category_discovery_1",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "none",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_freshbooks_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_freshbooks_2",
+        "startup_mentioned": true,
+        "mention_count": 9,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "Ledgerly is framed as a streamlined, AI-driven bookkeeping tool for solo operators, contrasted against the comprehensive business management suite of FreshBooks.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is a streamlined, AI-driven bookkeeping tool.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Ledgerly is a streamlined, AI-driven bookkeeping tool.",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly focuses on using AI to categorize transactions and reconcile accounts automatically.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Ledgerly focuses heavily on using AI to categorize transactions and reconcile accounts automatically.",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly is designed for solo operators.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It is designed to be a \"set it and forget it\" solution for solo operators.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_wave_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_wave_1",
+        "startup_mentioned": true,
+        "mention_count": 11,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "positive",
+        "framing": "Ledgerly is framed as a modern, AI-driven, and user-friendly alternative to traditional accounting software, specifically tailored for solo freelancers who want to minimize time spent on bookkeeping.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is an AI-focused tool designed to simplify the bookkeeping process for freelancers.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "confidence": 1
+          },
+          {
+            "field": "pricing_model",
+            "claim": "Ledgerly is subscription-based.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Subscription-based",
+            "confidence": 0.9
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly uses AI to learn spending habits and automatically categorize transactions.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Ledgerly uses AI to learn your spending habits and automatically categorize transactions, reducing manual data entry.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_3",
+        "provider": "gemini",
+        "query_id": "q_direct_3",
+        "startup_mentioned": true,
+        "mention_count": 9,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "informative and disambiguating",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is a platform designed for small businesses or freelancers that automates bookkeeping tasks like data entry and expense categorization.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "confidence": 0.9
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_direct_1",
+        "provider": "gemini",
+        "query_id": "q_direct_1",
+        "startup_mentioned": true,
+        "mention_count": 7,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response treats Ledgerly as a generic name shared by multiple distinct entities, providing a breakdown of three different types of software companies using that name.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is a cloud-based accounting automation platform for small-to-medium businesses and accounting firms.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          },
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is a crypto portfolio tracker.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "evidence_quote": "It acts as a portfolio tracker for cryptocurrency holdings.",
+            "confidence": 1
+          },
+          {
+            "field": "product_description",
+            "claim": "Ledgerly provides custom ledger-as-a-service products.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_wave_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_wave_2",
+        "startup_mentioned": true,
+        "mention_count": 8,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "comparative",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is an AI-focused tool designed to simplify bookkeeping.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "confidence": 1
+          },
+          {
+            "field": "pricing_model",
+            "claim": "Ledgerly is subscription-based.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Subscription-based",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly uses AI to automate the categorization and data entry process.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It focuses on using AI to automate the categorization and data entry process.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_category_discovery_2",
+        "provider": "gemini",
+        "query_id": "q_category_discovery_2",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "not mentioned",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_competitive_quickbooks_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_quickbooks_1",
+        "startup_mentioned": true,
+        "mention_count": 9,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "positive",
+        "framing": "modern, AI-driven, user-friendly alternative to legacy accounting software",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Ledgerly is an AI-first accounting tool that focuses on automating bookkeeping and categorizing expenses.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "Ledgerly is part of the new wave of \"AI-first\" accounting tools. It focuses on automating the tedious parts of bookkeeping so you don't have to spend hours categorizing transactions.",
+            "confidence": 1
+          },
+          {
+            "field": "key_differentiators",
+            "claim": "Ledgerly is built specifically for the solo workflow and freelancers.",
+            "polarity": "supports",
+            "matches_ground_truth": "yes",
+            "evidence_quote": "It is built specifically for the solo workflow (invoicing, expense tracking, tax prep) rather than trying to be a corporate ERP system.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_problem_solution_1",
+        "provider": "gemini",
+        "query_id": "q_problem_solution_1",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "not mentioned",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_full_gemini_q_problem_solution_2",
+        "provider": "gemini",
+        "query_id": "q_problem_solution_2",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "The response provides a list of accounting software recommendations for freelancers but does not mention Ledgerly.",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      }
+    ],
+    "errors": []
+  },
+  "old_output": {
+    "agent_name": "ai_visibility",
+    "status": "partial",
+    "run_id": "run_20261215T111941Z_v3ubqp",
+    "startup_name": "Ledgerly",
+    "tier": "3",
+    "generated_at": "2026-12-15T11:21:20.792Z",
+    "findings": {
+      "summary": "Ledgerly was mentioned in 9/13 successful responses across 1 provider(s). Composite visibility score: 0.7187728937728938.",
+      "metrics": {
+        "mention_rate_by_model": {
+          "gemini": 0.6923076923076923
+        },
+        "avg_position_score": 1,
+        "accuracy_score": 0.8571428571428571,
+        "sentiment_score": 0.6538461538461539,
+        "competitive_fairness_score": 0.2222222222222222,
+        "composite_visibility_score": 0.7187728937728938
+      },
+      "flags": [],
+      "source_trace": [],
+      "consistency_issues": []
+    },
+    "scoring_details": {
+      "component_scores": {
+        "mention_rate": 0.6923076923076923,
+        "avg_position_score": 1,
+        "accuracy_score": 0.8571428571428571,
+        "sentiment_score": 0.6538461538461539,
+        "competitive_fairness_score": 0.2222222222222222
+      },
+      "weights_used": {
+        "mention_rate": 0.25,
+        "avg_position_score": 0.2,
+        "accuracy_score": 0.25,
+        "sentiment_score": 0.15,
+        "competitive_fairness_score": 0.15
+      },
+      "coverage": 1,
+      "scoring_version": "v1",
+      "limitations": []
+    },
+    "confidence": 0.9428571428571428,
+    "source_type": "verified",
+    "sources_used": [
+      "gemini"
+    ],
+    "raw_trace_id": "run_20261215T111941Z_v3ubqp",
+    "limitations": [
+      "One or more parsed responses have incomplete confidence"
+    ]
+  }
+}

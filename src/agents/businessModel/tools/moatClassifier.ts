@@ -9,7 +9,7 @@ import {
     type Provenance,
 } from "../../../types/businessModel";
 import { scoreConfidence } from "./confidence";
-import { invokeStructured } from "./structuredLlm";
+import { invokeStructured } from "../../../services/structuredLlm";
 
 const MAX_MOATS = 3;
 

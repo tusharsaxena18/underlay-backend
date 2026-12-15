@@ -7,7 +7,7 @@ import {
     type NarrativeResponse,
     type ResolvedMetrics,
 } from "../../../types/businessModel";
-import { invokeStructured } from "./structuredLlm";
+import { invokeStructured } from "../../../services/structuredLlm";
 
 const MAX_EXTRA_FLAGS = 3;
 // Topics computed and flagged in code. The LLM never flags these, so it cannot contradict a computed value.

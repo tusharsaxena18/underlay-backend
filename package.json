@@ -6,9 +6,10 @@
   "scripts": {
     "test:business-model": "node --require dotenv/config --require ts-node/register src/tests/test_agent.ts",
     "test:business-model-unit": "node --require ts-node/register --test src/tests/businessModel/*.test.ts",
-    "test:ai-visibility-tools": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.test.ts src/tests/aiVisibility/tools/generateQueries.test.ts src/tests/aiVisibility/tools/calculateVisibilityScore.test.ts src/tests/aiVisibility/tools/assembleReport.test.ts src/tests/aiVisibility/tools/benchmarkCompetitors.test.ts src/tests/aiVisibility/tools/compareLongitudinalRuns.test.ts src/tests/aiVisibility/tools/executeAIQueries.test.ts src/tests/aiVisibility/tools/parseAIResponse.test.ts src/tests/aiVisibility/tools/persistVisibilityRun.test.ts src/services/persistence/visibilityRunRepository.test.ts",
-    "test:ai-visibility-agent": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.test.ts",
-    "test:ai-visibility-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.live.test.ts",
+    "test:ai-visibility-tools": "node --require ts-node/register --test src/tests/aiVisibility/*.test.ts",
+    "test:ai-visibility-agent": "node --require ts-node/register --test src/tests/aiVisibility/graph.test.ts",
+    "test:ai-visibility-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/live/aiVisibilityAgent.live.test.ts",
+    "audit:ai-visibility": "node --require ts-node/register src/agents/aiVisibility/standalone.ts",
     "test:gemini-connection": "node --require dotenv/config --require ts-node/register src/tests/geminiConnection.ts",
     "typecheck": "tsc --noEmit"
   },
