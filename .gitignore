@@ -3,6 +3,7 @@
 .npm
 /dist
 /build
+/.claude
 
 # Environment Variables
 .env

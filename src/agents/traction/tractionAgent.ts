@@ -18,7 +18,7 @@ import {
 import { extractRevenue } from "./tools/revenue";
 import { checkTraffic } from "./tools/traffic";
 import { checkAppRanking } from "./tools/appRanking";
-import { validateLinkedInInput } from "./tools/linkedin";
+import { getLinkedInInsights } from "./tools/linkedin";
 import { checkInternetArchive } from "./tools/internetArchive";
 import { checkSearXng } from "./tools/searxng";
 
@@ -137,7 +137,6 @@ const runAppRanking = async (state: State): Promise<Update> => {
     try {
         const result = await checkAppRanking({
             keyword: input.keyword,
-            playPackage: input.playPackage,
             country: input.country,
         });
 
@@ -154,26 +153,24 @@ const runAppRanking = async (state: State): Promise<Update> => {
 const runLinkedIn = async (state: State): Promise<Update> => {
     const input = required(state.input, "input");
 
-    if (!input.claimed?.linkedin) {
-        return {
-            linkedinInsights: null,
-            errors: [{ tool: "linkedinInsights", reason: "no linkedin data" }],
-        };
-    }
+    // Use claimed LinkedIn data as fallback input for scraping
+    const claimedFollowers = input.claimed?.linkedin?.followers ?? 0;
+    const claimedEmployees = input.claimed?.linkedin?.employees ?? "";
 
-    const validation = validateLinkedInInput({
-        followers: input.claimed.linkedin.followers,
-        employees: input.claimed.linkedin.employees,
+    const result = await getLinkedInInsights({
+        domain: input.domain,
+        followers: claimedFollowers,
+        employees: claimedEmployees,
     });
 
-    if (!validation.valid) {
+    if (!result.valid) {
         return {
             linkedinInsights: null,
-            errors: [{ tool: "linkedinInsights", reason: validation.error }],
+            errors: [{ tool: "linkedinInsights", reason: result.error }],
         };
     }
 
-    return { linkedinInsights: validation.data };
+    return { linkedinInsights: result.data };
 };
 
 const runInternetArchive = async (state: State): Promise<Update> => {

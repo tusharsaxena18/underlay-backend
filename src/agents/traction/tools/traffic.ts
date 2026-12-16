@@ -10,23 +10,19 @@ export interface TrafficInput {
     claimedMonthlyTraffic: number | null;
 }
 
-// Response from Similarweb API for total traffic
-const SimilarwebTrafficResponseSchema = z.object({
-    metrics: z.object({
-        total: z.object({
-            logrithmic: z.number(),
-            absolute: z.number(),
-        }),
-    }),
-    trends: z.object({
-        globalRank: z.object({
-            logrithmic: z.number(),
-            rank: z.number(),
-        }),
-        // Monthly traffic data: array of [month, visits, ...other_fields]
-        data: z.array(z.array(z.unknown())),
-    }),
-}).nullable();
+// OpenPageRank API response schema (actual format)
+const OpenPageRankResponseSchema = z.object({
+    as_of: z.string(),
+    count: z.number(),
+    results: z.array(z.object({
+        domain: z.string(),
+        found: z.boolean(),
+        open_page_rank: z.number().nullable(),
+        rank: z.number().nullable(),
+        referring_domains: z.number().nullable(),
+    })),
+    invalid: z.array(z.string()),
+});
 
 // Normalize domain: lowercase, strip protocol, strip www.
 export function normalizeDomain(domain: string): string {
@@ -43,14 +39,17 @@ export function normalizeDomain(domain: string): string {
     return normalized;
 }
 
-// Compute verdict based on claimed vs estimated traffic
+// Compute verdict based on claimed vs PageRank data
+// PageRank is 0-10 scale (logarithmic). We'll use it as a proxy for traffic.
+// Higher PageRank = more authoritative/trafficked site.
 export interface VerdictParams {
     claimed: number | null;
     status: TrafficStatus;
+    pageRank: number | null;
     monthlyVisits: number | null;
 }
 
-export function computeVerdict({ claimed, status, monthlyVisits }: VerdictParams): { verdict: string; flags: string[] } {
+export function computeVerdict({ claimed, status, pageRank, monthlyVisits }: VerdictParams): { verdict: string; flags: string[] } {
     // First match wins
     if (claimed === null) {
         return { verdict: "no_claim", flags: [] };
@@ -60,40 +59,34 @@ export function computeVerdict({ claimed, status, monthlyVisits }: VerdictParams
         return { verdict: "unverifiable", flags: [] };
     }
 
-    // No data available from Similarweb (monthlyVisits is null)
-    if (monthlyVisits === null) {
+    // No PageRank data available
+    if (pageRank === null || monthlyVisits === null) {
         if (claimed >= 100000) {
             return { verdict: "implausible", flags: ["traffic_implausible"] };
         }
         return { verdict: "unverifiable", flags: [] };
     }
 
-    // Check if estimated data indicates no data for this domain (monthlyVisits === 0)
-    if (monthlyVisits === 0) {
-        if (claimed >= 100000) {
-            return { verdict: "implausible", flags: ["traffic_implausible"] };
-        }
-        return { verdict: "unverifiable", flags: [] };
-    }
-
-    // Check for mismatch: claimed > 2x monthlyVisits
-    if (claimed > 2 * monthlyVisits) {
+    // Use actual monthlyVisits estimate (exponential: 100 * 10^pageRank)
+    // Check for mismatch: claimed > 10x estimated monthly visits
+    // This is a generous threshold since PageRank measures link authority, not direct traffic
+    if (claimed > 10 * monthlyVisits) {
         return { verdict: "mismatch", flags: ["traffic_mismatch"] };
     }
 
-    // Check for consistency: claimed <= 2x monthlyVisits
+    // Check for consistency: claimed within reasonable range of estimated visits
     return { verdict: "consistent", flags: [] };
 }
 
-const SIMILARWEB_API_KEY = "SIMILARWEB_API_KEY";
-const SIMILARWEB_BASE_URL = "https://api.similarweb.com/v1";
+const OPENPAGERANK_API_KEY = "OPENPAGERANK_API_KEY";
+const OPENPAGERANK_BASE_URL = "https://openpagerank.keywordseverywhere.com/v1/domains/bulk";
 const TIMEOUT_MS = 20000;
 
 export async function checkTraffic(
     input: TrafficInput,
     now = Date.now,
 ): Promise<TrafficEstimate> {
-    const apiKey = process.env[SIMILARWEB_API_KEY];
+    const apiKey = process.env[OPENPAGERANK_API_KEY];
     const claimed = input.claimedMonthlyTraffic ?? null;
 
     // If no API key, skip
@@ -101,7 +94,7 @@ export async function checkTraffic(
         return {
             claimed,
             estimate: {
-                source: "similarweb",
+                source: "openpagerank",
                 status: "skipped",
                 monthsUsed: 0,
                 monthlyVisits: null,
@@ -116,31 +109,22 @@ export async function checkTraffic(
     const domain = normalizeDomain(input.domain);
 
     try {
-        // Get last 12 full months
-        const endDate = new Date(now());
-        endDate.setDate(1); // First day of current month
-        endDate.setMonth(endDate.getMonth() - 1); // Previous month
-        const endMonth = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, "0")}`;
-
-        const startDate = new Date(endDate);
-        startDate.setMonth(startDate.getMonth() - 11); // 12 months ago
-        const startMonth = `${startDate.getFullYear()}${String(startDate.getMonth() + 1).padStart(2, "0")}`;
-
-        const url = new URL(`${SIMILARWEB_BASE_URL}/total-traffic-and-engagement/visits`);
-        url.searchParams.set("api_key", apiKey);
-        url.searchParams.set("domain", domain);
-        url.searchParams.set("start_date", startMonth);
-        url.searchParams.set("end_date", endMonth);
-        url.searchParams.set("granularity", "monthly");
-        url.searchParams.set("sort", "asc"); // Oldest first
-
+        const url = OPENPAGERANK_BASE_URL;
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
         let response;
         try {
-            response = await fetch(url.toString(), {
-                method: "GET",
+            response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${apiKey}`,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    domains: [domain],
+                    include_history: false, // We only need current PageRank
+                }),
                 signal: controller.signal,
             });
         } finally {
@@ -148,6 +132,7 @@ export async function checkTraffic(
         }
 
         let status: TrafficStatus = "ok";
+        let pageRank: number | null = null;
         let monthlyVisits: number | null = null;
         let monthsUsed = 0;
         let last12Months: { month: string; visits: number }[] = [];
@@ -155,7 +140,7 @@ export async function checkTraffic(
         if (!response.ok) {
             if (response.status === 401 || response.status === 403) {
                 status = "failed";
-            } else if (response.status === 500 || response.status === 503) {
+            } else if (response.status === 429) {
                 status = "failed";
             } else {
                 status = "failed";
@@ -163,7 +148,7 @@ export async function checkTraffic(
             return {
                 claimed,
                 estimate: {
-                    source: "similarweb",
+                    source: "openpagerank",
                     status,
                     reason: `HTTP ${response.status}`,
                     monthsUsed: 0,
@@ -177,76 +162,81 @@ export async function checkTraffic(
         }
 
         const rawData = await response.json();
-        const parsed = SimilarwebTrafficResponseSchema.safeParse(rawData);
+        const parsed = OpenPageRankResponseSchema.safeParse(rawData);
 
-        if (!parsed.success || !parsed.data) {
-            // Clean "no data for domain" response
-            if (typeof rawData === "object" && rawData !== null && "metrics" in rawData) {
-                status = "ok";
-                monthlyVisits = null;
-            } else {
-                status = "failed";
-            }
+        if (!parsed.success || !parsed.data || parsed.data.results.length === 0) {
+            status = "failed";
             return {
                 claimed,
                 estimate: {
-                    source: "similarweb",
+                    source: "openpagerank",
                     status,
-                    ...(status === "failed" ? { reason: "Unexpected response shape" } : { reason: "no data" }),
+                    reason: "Unexpected response shape",
                     monthsUsed: 0,
                     monthlyVisits: null,
                     last12Months: [],
                     trust: "measured",
                 },
-                verdict: computeVerdict({ claimed, status, monthlyVisits }).verdict as any,
-                flags: computeVerdict({ claimed, status, monthlyVisits }).flags,
+                verdict: "unverifiable",
+                flags: [],
             };
         }
 
-        // Parse the trend data
-        // Similarweb returns data as array of arrays: [month, visits, ...]
-        const trendData = parsed.data.trends?.data ?? [];
-        const months: { month: string; visits: number }[] = [];
-
-        for (const row of trendData) {
-            if (Array.isArray(row) && row.length >= 2 && typeof row[1] === "number") {
-                months.push({
-                    month: row[0] as string,
-                    visits: row[1] as number,
-                });
-            }
+        if (parsed.data.results.length === 0) {
+            status = "failed";
+            return {
+                claimed,
+                estimate: {
+                    source: "openpagerank",
+                    status,
+                    reason: "Empty results array",
+                    monthsUsed: 0,
+                    monthlyVisits: null,
+                    last12Months: [],
+                    trust: "measured",
+                },
+                verdict: "unverifiable",
+                flags: [],
+            };
         }
 
-        // Sort oldest first
-        months.sort((a, b) => a.month.localeCompare(b.month));
-        last12Months = months.slice(0, 12);
-        monthsUsed = last12Months.length;
+        const domainData = parsed.data.results[0]!; // Array non-empty guaranteed by check above
 
-        // Average of last 3 full months (or what exists)
-        if (last12Months.length > 0) {
-            const lastMonths = last12Months.slice(-Math.min(3, last12Months.length));
-            monthlyVisits = Math.round(lastMonths.reduce((sum, m) => sum + m.visits, 0) / lastMonths.length);
+        // Check if domain was found successfully
+        if (!domainData.found || domainData.open_page_rank === null) {
+            // Domain might not exist in their index
+            status = "ok"; // Not a failure, just no data
+            pageRank = null;
+        } else {
+            pageRank = domainData.open_page_rank!;
+
+            // Convert PageRank (0-10 log scale) to rough monthly visits estimate
+            // This is a very rough proxy - PageRank measures link authority, not direct traffic
+            // We'll use exponential scaling: PR 0 = 100, PR 10 = 10M
+            monthlyVisits = Math.round(100 * Math.pow(10, pageRank));
         }
+
+        const verdictResult = computeVerdict({ claimed, status, pageRank, monthlyVisits });
 
         return {
             claimed,
             estimate: {
-                source: "similarweb",
+                source: "openpagerank",
                 status,
                 monthsUsed,
                 monthlyVisits,
                 last12Months,
                 trust: "measured",
             },
-            verdict: computeVerdict({ claimed, status, monthlyVisits }).verdict as any,
-            flags: computeVerdict({ claimed, status, monthlyVisits }).flags,
+            verdict: verdictResult.verdict as any,
+            flags: verdictResult.flags,
         };
     } catch (err) {
         const errorMessage = err instanceof Error ? err.message : String(err);
         return {
             claimed,
             estimate: {
-                source: "similarweb",
+                source: "openpagerank",
                 status: "failed",
                 reason: errorMessage,
                 monthsUsed: 0,

@@ -11,7 +11,6 @@ export type TrustLevel = (typeof TRUST_LEVELS)[number];
 export const TractionInputSchema = z.object({
     company: z.string().trim().min(1),
     domain: z.string().trim().min(3),
-    playPackage: z.string().trim().min(1),
     keyword: z.string().trim().min(1),
     country: z.string().trim().min(2),
     claimed: z.object({
@@ -46,7 +45,7 @@ export interface RevenueResult {
 export interface TrafficEstimate {
     claimed: number | null;
     estimate: {
-        source: "similarweb";
+        source: "openpagerank";
         status: TrafficStatus;
         reason?: string;
         monthsUsed: number;
@@ -73,7 +72,7 @@ export interface AppRanking {
 export interface LinkedInResult {
     followers: number;
     employees: string;
-    trust: "claimed";
+    trust: TrustLevel;
 }
 
 // ==================== Internet Archive ====================
@@ -118,7 +117,7 @@ export const TractionOutputSchema = z.object({
     traffic: z.object({
         claimed: z.number().nullable(),
         estimate: z.object({
-            source: z.literal("similarweb"),
+            source: z.literal("openpagerank"),
             status: TrafficStatusSchema,
             reason: z.string().optional(),
             monthsUsed: z.number(),
@@ -139,7 +138,7 @@ export const TractionOutputSchema = z.object({
     linkedinInsights: z.object({
         followers: z.number(),
         employees: z.string(),
-        trust: z.literal("claimed"),
+        trust: z.enum(TRUST_LEVELS),
     }).nullable(),
     internetArchive: z.object({
         firstSnapshot: z.string().nullable(),

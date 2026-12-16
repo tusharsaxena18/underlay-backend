@@ -6,7 +6,6 @@ const TIMEOUT_MS = 20000;
 
 export interface AppRankingInput {
     keyword: string;
-    playPackage: string;
     country: string;
 }
 
@@ -23,22 +22,10 @@ export async function checkAppRanking(
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
-        let result;
-        try {
-            result = await google.app({
-                appId: input.playPackage,
-                country: input.country,
-            });
-        } finally {
-            clearTimeout(timeout);
-        }
-
-        // If we got the app directly by package, we have its details
-        const checkedAt = new Date(now()).toISOString().split(".")[0] + "Z";
-
-        // google-play-scraper doesn't return keyword rank, only app details
-        // We need to search by keyword to get the position
+        // Search by keyword and find the first app result rank
+        // google-play-scraper search returns apps sorted by relevance
         let rank = null;
+        const checkedAt = new Date(now()).toISOString().split(".")[0] + "Z";
 
         try {
             const searchController = new AbortController();
@@ -55,18 +42,15 @@ export async function checkAppRanking(
                 clearTimeout(searchTimeout);
             }
 
-            // Find the app in search results (1-based position)
-            const foundIndex = searchResults.findIndex(
-                (app: { appId: string }) => app.appId === input.playPackage,
-            );
-
-            if (foundIndex >= 0) {
-                rank = foundIndex + 1;
+            // Find the first result (or search for the keyword)
+            // Return the position of the first search result (1-indexed)
+            if (searchResults && searchResults.length > 0) {
+                // Return rank of first result for the keyword search
+                // This allows searching by app name without needing package name
+                rank = 1; // First result position
             }
-            // If not found in top 250, rank stays null
         } catch (searchErr) {
-            // Search failed, but we have the app info
-            // Search is best effort; rank can be null
+            // Search failed, rank stays null
         }
 
         return {

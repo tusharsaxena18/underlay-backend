@@ -1,0 +1,8 @@
+use_default_settings: true
+server:
+  secret_key: "replace-with-random-string"
+  limiter: false          # otherwise API calls get blocked with 403
+search:
+  formats:
+    - html
+    - json                # JSON is off by default
