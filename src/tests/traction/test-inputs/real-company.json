@@ -1,0 +1,15 @@
+{
+  "company": "Stripe",
+  "domain": "stripe.com",
+  "keyword": "payments",
+  "country": "us",
+  "claimed": {
+    "monthlyWebTraffic": 50000000,
+    "foundedYear": 2010,
+    "linkedin": {
+      "followers": 250000,
+      "employees": "1001-5000"
+    }
+  },
+  "docs": []
+}

@@ -1,0 +1,11 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: underlay-searxng
+    ports:
+      - "3750:8080"
+    volumes:
+      - ./searxng:/etc/searxng
+    restart: unless-stopped
+    environment:
+      - BASE_URL=http://localhost:3750
