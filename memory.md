@@ -1,0 +1,1 @@
+- [Update LinkedIn scraping](memory/update-linkedin-scraping.md) — Fixed LinkedIn scraping by switching Apify Actors and updating input format
