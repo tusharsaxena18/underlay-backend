@@ -12,7 +12,7 @@ import {
     VisionExtraction,
     VisionExtractionSchema,
 } from "../../../types/businessModel";
-import { invokeStructured } from "./structuredLlm";
+import { invokeStructured } from "../../../services/structuredLlm";
 import { traceEvent } from "./trace";
 
 // Bump when the NormalizedDoc shape or the vision prompt changes, so stale cache entries are ignored.

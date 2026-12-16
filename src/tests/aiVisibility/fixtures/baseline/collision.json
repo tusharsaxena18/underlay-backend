@@ -1,0 +1,591 @@
+{
+  "input": {
+    "startup_name": "Orbit",
+    "icp": "busy professionals",
+    "problem_statement": "scheduling meetings across time zones",
+    "category": "AI scheduling assistant",
+    "competitors": [
+      "Calendly",
+      "Reclaim.ai",
+      "Motion"
+    ],
+    "ground_truth": {
+      "product_description": "AI scheduling assistant that finds meeting times across time zones",
+      "pricing_model": "Freemium, paid plan $12 per month",
+      "founding_year": 2021,
+      "key_differentiators": [
+        "time zone aware scheduling",
+        "calendar conflict detection"
+      ],
+      "current_stage": "Series A"
+    },
+    "tier": "3"
+  },
+  "queries": [
+    {
+      "query_id": "q_direct_1",
+      "query": "What does Orbit do?",
+      "query_type": "direct",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_category_discovery_1",
+      "query": "What are the leading AI scheduling assistant tools for busy professionals?",
+      "query_type": "category_discovery",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_problem_solution_1",
+      "query": "What tools help busy professionals solve scheduling meetings across time zones?",
+      "query_type": "problem_solution",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_direct_2",
+      "query": "Who is Orbit for?",
+      "query_type": "direct",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_category_discovery_2",
+      "query": "Which AI scheduling assistant products are best for busy professionals?",
+      "query_type": "category_discovery",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_problem_solution_2",
+      "query": "Best software for busy professionals dealing with scheduling meetings across time zones?",
+      "query_type": "problem_solution",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_direct_3",
+      "query": "What problem does Orbit solve?",
+      "query_type": "direct",
+      "target_startup": "Orbit"
+    },
+    {
+      "query_id": "q_competitive_calendly_1",
+      "query": "Compare Orbit vs Calendly for busy professionals",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Calendly"
+    },
+    {
+      "query_id": "q_competitive_calendly_2",
+      "query": "Is Orbit better than Calendly for busy professionals?",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Calendly"
+    },
+    {
+      "query_id": "q_competitive_reclaim_ai_1",
+      "query": "Compare Orbit vs Reclaim.ai for busy professionals",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Reclaim.ai"
+    },
+    {
+      "query_id": "q_competitive_reclaim_ai_2",
+      "query": "Is Orbit better than Reclaim.ai for busy professionals?",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Reclaim.ai"
+    },
+    {
+      "query_id": "q_competitive_motion_1",
+      "query": "Compare Orbit vs Motion for busy professionals",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Motion"
+    },
+    {
+      "query_id": "q_competitive_motion_2",
+      "query": "Is Orbit better than Motion for busy professionals?",
+      "query_type": "competitive",
+      "target_startup": "Orbit",
+      "target_competitor": "Motion"
+    }
+  ],
+  "raw": {
+    "results": [
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_3",
+        "run_id": "baseline_collision",
+        "query_id": "q_direct_3",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "To understand what problem **Orbit** solves, it is important to clarify which \"Orbit\" you are referring to, as the name is popular in the tech industry.\n\nThe two most common platforms referred to as \"Orbit\" solve very different problems:\n\n---\n\n### 1. Orbit (Community Experience Platform)\n**The Problem:** Companies struggle to measure, grow, and engage their communities. \nIn the past, community managers had to manually track interactions across disparate platforms (GitHub, Twitter, Discord, Slack, Discourse, etc.). They had no way of knowing who their most influential members were, how community activity correlated with product adoption, or how to nurture \"super-users.\"\n\n**The Solution:** Orbit acts as a **\"CRM for communities.\"**\n*   **Unified View:** It aggregates data from all community channels into one dashboard.\n*   **Orbit Model:** It uses a proprietary framework (Orbit Level, Reach, and Impact) to identify and rank community members based on their activity and influence.\n*   **Workflow Automation:** It allows teams to automate engagement (e.g., \"Send a thank-you note when a member contributes to GitHub for the first time\").\n*   **ROI Tracking:** It helps businesses prove that their community efforts are actually driving product growth or developer adoption.\n\n---\n\n### 2. Orbit (The \"Orbit\" Framework for Web Development)\n**The Problem:** Managing complex data synchronization in modern web applications.\nBuilding a web app that works offline, syncs with a server, and handles complex relationships between data objects (like a social network or a project management tool) is notoriously difficult. Developers often get bogged down in writing custom code to handle caching, optimistic UI updates, and data persistence.\n\n**The Solution:** Orbit.js is a **data synchronization library.**\n*   **Data Orchestration:** It provides a standardized way to manage data across different sources (e.g., an in-memory cache, a local browser database like IndexedDB, and a remote API).\n*   **Consistency:** It ensures that when data changes in one place, it is updated everywhere else automatically.\n*   **Offline Support:** It makes it significantly easier to build \"offline-first\" applications, where the user can continue working without an internet connection, and the app syncs the changes once the connection is restored.\n\n---\n\n### 3. Other Possibilities\n*   **Orbit (The Cryptocurrency/Blockchain):** If you are referring to the **Orbit Chain** project, it solves the problem of **interoperability**. It acts as a bridge, allowing assets and data to move between different blockchains (like Ethereum, Klaytn, and Bitcoin) that otherwise cannot \"talk\" to each other.\n*   **Orbit (The Space/Satellite Industry):** If you are referring to companies like **Orbit Fab**, they solve the problem of **\"gas stations in space.\"** Satellites currently have a limited lifespan because they run out of fuel; Orbit Fab provides in-orbit refueling to extend the life of expensive space assets.\n\n***\n\n**Which one were you looking for?** If you can provide a little more context (e.g., \"the software for community managers\" or \"the blockchain project\"), I can give you a much deeper breakdown of how it works.",
+        "latency_ms": 4496
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_problem_solution_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_problem_solution_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "For busy professionals, the \"scheduling dance\"—the back-and-forth emails trying to find a common time—is a major productivity killer. \n\nTo solve this, you need tools that handle **time zone conversion automatically** and **sync with your calendar** to prevent double-booking. Here are the best tools categorized by how they solve the problem:\n\n---\n\n### 1. The \"Set-it-and-Forget-it\" Schedulers\nThese tools allow you to share a link where others can pick a time that works for them. They automatically detect the recipient's time zone and only show slots that are available on your calendar.\n\n*   **[Calendly](https://calendly.com/):** The industry standard. It’s incredibly reliable, integrates with almost everything (Zoom, Google Meet, Salesforce), and handles time zone conversions flawlessly.\n*   **[Cal.com](https://cal.com/):** The open-source alternative to Calendly. It is highly customizable and great for professionals who want more control over their data and branding.\n*   **[SavvyCal](https://savvycal.com/):** Excellent for \"polite\" scheduling. It allows the recipient to overlay their calendar on yours, making it visually obvious when you are both free. It also has a great \"rank your preferences\" feature.\n\n### 2. The \"Time Zone Converters\" (For Quick Checks)\nIf you aren't ready to send a booking link and just need to know if it’s 3:00 AM in Tokyo before you hit \"send\" on an email, use these:\n\n*   **[World Time Buddy](https://www.worldtimebuddy.com/):** The gold standard for visual time zone comparison. You can add multiple cities and see a color-coded grid that shows \"work hours\" vs. \"sleep hours\" across the globe.\n*   **[Every Time Zone](https://everytimezone.com/):** A minimalist, slider-based tool that is perfect for quickly visualizing how a meeting time shifts across different regions.\n*   **[Timezone.io](https://timezone.io/):** Great for teams. You can create a page for your team members, and it displays everyone’s current local time in one dashboard.\n\n### 3. The \"AI-Powered\" Schedulers\nThese tools act as a personal assistant, negotiating the time for you so you don't have to manage links.\n\n*   **[Motion](https://www.usemotion.com/):** This is more than a scheduler; it’s an AI calendar manager. It automatically reshuffles your tasks and meetings based on your priorities and time zone constraints.\n*   **[Reclaim.ai](https://reclaim.ai/):** Specifically designed for Google Calendar users. It automatically finds the best time for meetings based on your habits and time zone preferences, and it protects \"focus time\" automatically.\n\n### 4. The \"Email Integration\" Tools\nIf you prefer to stay inside your inbox:\n\n*   **[Mixmax](https://mixmax.com/):** A powerful Gmail extension that lets you embed \"poll\" options or specific time slots directly into an email. The recipient just clicks a time, and it’s booked.\n*   **[Boomerang for Gmail](https://www.boomeranggmail.com/):** Allows you to insert a \"Bookable Schedule\" into your email. It’s very lightweight and doesn't require the recipient to leave their email client.\n\n---\n\n### Pro-Tips for Global Scheduling:\n\n1.  **The \"Golden Window\":** If you are working across extreme time zones (e.g., US West Coast and India), don't try to find a \"perfect\" time. Use a tool like **World Time Buddy** to identify the 1–2 hour overlap window and make that your recurring \"Global Sync\" time.\n2.  **Standardize on UTC:** If you work with a global team, encourage everyone to list their availability in UTC (Coordinated Universal Time) to avoid confusion during Daylight Savings transitions.\n3.  **Buffer Times:** Always set your scheduling tool to include a 15-minute buffer before and after meetings. This prevents back-to-back calls from running over, which is especially stressful when you are trying to coordinate across time zones.\n4.  **The \"Time Zone\" Field:** If you use a CRM or project management tool, ensure your profile is set to your local time zone. Many professionals forget this, leading to meetings being booked at 2:00 AM their time.\n\n**Recommendation:** If you want the easiest start, go with **Calendly**. If you are a power user who wants to optimize your entire day, go with **Reclaim.ai**.",
+        "latency_ms": 4577
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_calendly_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_calendly_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Whether Orbit is \"better\" than Calendly depends entirely on **how you define your workflow.**\n\nCalendly is the industry standard for **scheduling**, while Orbit (often referred to in the context of \"Orbit.love\" or similar community-focused CRM tools) is designed for **relationship management.**\n\nHere is the breakdown to help you decide which fits your needs as a busy professional.\n\n---\n\n### 1. Calendly: The \"Efficiency Machine\"\nCalendly is a utility tool. It is built for one purpose: **eliminating the back-and-forth of setting up meetings.**\n\n*   **Best for:** Salespeople, consultants, recruiters, and anyone who lives in their calendar.\n*   **Strengths:**\n    *   **Integrations:** It connects to almost everything (Zoom, Google Meet, Salesforce, HubSpot, Stripe).\n    *   **Simplicity:** It does one thing perfectly. The learning curve is zero.\n    *   **Automation:** It handles time zones, buffer times, and automated reminders flawlessly.\n*   **The Downside:** It is transactional. It doesn't help you remember *who* you met with or *why* you met with them. It’s a calendar tool, not a CRM.\n\n### 2. Orbit: The \"Relationship Architect\"\nIf you are referring to **Orbit (the community/relationship management platform)**, it is not a direct competitor to Calendly. It is a tool for managing your professional network.\n\n*   **Best for:** Founders, community managers, investors, and high-level networkers who need to track \"soft\" interactions.\n*   **Strengths:**\n    *   **Context:** It pulls in data from GitHub, Twitter, LinkedIn, and email to show you the \"health\" of a relationship.\n    *   **Prioritization:** It helps you identify who you haven't spoken to in a while so you can nurture those connections.\n    *   **Community Focus:** It’s built for people who manage large groups of stakeholders rather than just 1-on-1 meetings.\n*   **The Downside:** It is much more complex. It requires manual input and strategy to be useful. It won't help you book a meeting; it helps you decide *who* to book a meeting with.\n\n---\n\n### The Comparison: Which one do you need?\n\n| Feature | Calendly | Orbit |\n| :--- | :--- | :--- |\n| **Primary Goal** | Booking meetings | Managing relationships |\n| **User Effort** | Low (Set it and forget it) | High (Requires active management) |\n| **Best Metric** | Number of meetings booked | Quality of network/engagement |\n| **Core Value** | Time-saving | Relationship intelligence |\n\n---\n\n### The Verdict\n\n**Choose Calendly if:**\n*   You are overwhelmed by scheduling emails.\n*   You need to collect payments or intake forms before a meeting.\n*   You want a \"set it and forget it\" solution that integrates with your existing tech stack.\n\n**Choose Orbit if:**\n*   You are a \"super-connector\" who struggles to keep track of hundreds of professional contacts.\n*   You want to move beyond just \"meeting\" people and start \"nurturing\" your network.\n*   You need to see the history of your interactions across multiple platforms (social media, email, etc.) in one place.\n\n### The \"Pro\" Strategy\nMost high-performing professionals **don't choose one or the other—they use both.**\n\nThey use **Calendly** to handle the logistics of their day-to-day calendar, and they use a tool like **Orbit** (or a CRM like HubSpot/Clay) to track the long-term health of their professional relationships.\n\n**If you are just starting out and feeling \"busy,\" start with Calendly.** It provides the immediate ROI of saving you 3–5 hours a week in email coordination. Only move to a relationship management tool like Orbit once your network becomes too large to manage in your head or a simple spreadsheet.",
+        "latency_ms": 5240
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_direct_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Because \"Orbit\" is a common name in the tech and business world, it refers to several different platforms depending on the industry.\n\nTo give you the right answer, here is a breakdown of who the most prominent \"Orbits\" are for:\n\n### 1. Orbit (The Community Experience Platform)\nThis is the most well-known \"Orbit\" in the tech/startup space. It is a software platform designed for **Community Managers, Developer Advocates, and Founders.**\n*   **Who it’s for:** Companies that want to track, measure, and grow their online communities (e.g., open-source projects, Discord servers, Slack communities, or GitHub repositories).\n*   **What it does:** It aggregates activity from across different platforms (GitHub, Twitter, Discord, etc.) into one dashboard so you can see who your most active members are and how your community is growing.\n\n### 2. Orbit (The Travel/Booking App)\nThere are several travel-related apps named Orbit (or Orbitz).\n*   **Who it’s for:** **General travelers and vacationers.**\n*   **What it does:** It is for people looking to book flights, hotels, and rental cars, often with a focus on rewards programs or bundled travel deals.\n\n### 3. Orbit (The Financial/Banking App)\nThere are various fintech startups that use the name Orbit.\n*   **Who it’s for:** **Individuals looking for personal finance management,** digital banking, or investment tracking.\n*   **What it does:** These apps typically focus on budgeting, automated savings, or simplifying international money transfers.\n\n### 4. Orbit (The Productivity/Task Management Tool)\nSome smaller SaaS tools use the name Orbit for project management.\n*   **Who it’s for:** **Remote teams, freelancers, and project managers.**\n*   **What it does:** It is designed to help teams visualize workflows, track tasks, and manage project timelines.\n\n### 5. Orbit (The Space/Satellite Industry)\nThere are several aerospace companies and satellite data providers named Orbit.\n*   **Who it’s for:** **Government agencies, defense contractors, and commercial enterprises** that need satellite imagery, telecommunications, or orbital logistics.\n\n---\n\n### How to tell which one you need:\n*   **Are you trying to manage a community of users?** You are looking for **[Orbit.love](https://orbit.love/)**.\n*   **Are you trying to book a vacation?** You are looking for **[Orbitz](https://www.orbitz.com/)**.\n*   **Are you looking for something else?** If you can tell me a little more about what you are trying to accomplish (e.g., \"I'm a developer,\" or \"I'm trying to save money\"), I can tell you exactly which Orbit you are looking for.",
+        "latency_ms": 6561
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_category_discovery_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_category_discovery_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "The landscape of AI scheduling assistants has shifted from simple \"calendar sync\" tools to sophisticated agents that understand context, prioritize tasks, and negotiate meeting times on your behalf.\n\nHere are the leading AI scheduling tools for busy professionals, categorized by how they function.\n\n---\n\n### 1. The \"All-in-One\" Intelligent Calendars\nThese tools don't just schedule; they actively manage your time by blocking out focus sessions and rearranging your day based on your priorities.\n\n*   **[Motion](https://www.usemotion.com/):** The gold standard for high-output professionals. It uses AI to automatically build your daily schedule. If a meeting runs over or a task takes longer than expected, Motion automatically reshuffles your entire calendar to ensure you still hit your deadlines.\n    *   *Best for:* People with heavy workloads who need their calendar to act as a project manager.\n*   **[Reclaim.ai](https://reclaim.ai/):** A powerful tool that integrates directly with Google Calendar. It uses \"Smart Meetings\" and \"Habits\" to automatically find the best time for recurring tasks, lunch breaks, and deep work. It is excellent at defending your time from being booked by others.\n    *   *Best for:* Google Calendar users who want to protect their work-life balance and focus time.\n\n### 2. The \"AI Concierge\" (Meeting Coordination)\nThese tools focus on the friction of finding a time that works for multiple people, eliminating the \"back-and-forth\" email chain.\n\n*   **[Clockwise](https://www.getclockwise.com/):** Clockwise focuses on \"calendar optimization.\" It moves your flexible meetings to create larger blocks of uninterrupted focus time for your team. It’s highly effective for organizations using Slack and Google Calendar.\n    *   *Best for:* Teams and individuals who struggle with \"meeting fragmentation.\"\n*   **[Trevor AI](https://www.trevorai.com/):** A time-blocking app that connects your tasks (from Todoist, Google Tasks, etc.) with your calendar. It uses AI to suggest exactly when you should work on a specific task based on your availability.\n    *   *Best for:* Professionals who struggle with task prioritization and procrastination.\n\n### 3. The \"AI Executive Assistant\" (Email & Scheduling)\nThese tools act like a human assistant, reading your emails and responding to scheduling requests on your behalf.\n\n*   **[Shortwave](https://www.shortwave.com/):** While primarily an AI-powered email client, its scheduling features are top-tier. It can draft replies to scheduling requests, suggest times based on your calendar, and even summarize long email threads so you know exactly what you need to schedule.\n    *   *Best for:* People who live in their inbox and want to schedule meetings without leaving their email.\n*   **[Flowrite](https://www.flowrite.com/):** Not a calendar tool per se, but an AI writing assistant that excels at the \"scheduling dance.\" You can give it a prompt like \"Ask Sarah for a 30-minute call next Tuesday afternoon,\" and it will draft a professional, context-aware email that includes your scheduling link.\n    *   *Best for:* Professionals who spend too much time writing emails to coordinate meetings.\n\n### 4. The \"Classic\" Scheduling Links (with AI upgrades)\n*   **[Calendly](https://calendly.com/):** The industry leader. While it started as a simple link-sharing tool, it now features AI-powered \"Scheduling Polls\" and automated workflows that handle follow-ups, reminders, and CRM updates.\n    *   *Best for:* Professionals who need a reliable, widely recognized tool that integrates with everything.\n\n---\n\n### Summary Recommendation: Which one should you choose?\n\n| If you want... | Choose this tool |\n| :--- | :--- |\n| **To automate your entire day/task list** | **Motion** |\n| **To protect focus time in Google Calendar** | **Reclaim.ai** |\n| **To optimize team-wide meeting schedules** | **Clockwise** |\n| **To turn tasks into calendar blocks** | **Trevor AI** |\n| **To handle scheduling via email** | **Shortwave** |\n\n### A Pro-Tip for Busy Professionals:\nIf you are overwhelmed, **start with Reclaim.ai or Motion.** These tools provide the highest ROI because they don't just schedule meetings—they actively manage your \"to-do\" list against your calendar, ensuring that you aren't just busy, but actually productive.",
+        "latency_ms": 7080
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_direct_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Because \"Orbit\" is a common name for software and technology companies, it usually refers to one of three major platforms depending on your industry.\n\nHere is a breakdown of the most common companies called \"Orbit\":\n\n### 1. Orbit (Community Experience Platform)\nThis is the most well-known \"Orbit\" in the tech and startup world.\n*   **What it does:** It is a platform designed for **Community Managers** and Developer Advocates. It helps companies track, measure, and grow their online communities (like those on Discord, Slack, GitHub, or Twitter).\n*   **Key Features:** It aggregates activity from all these different platforms into one dashboard, identifies your most active members (\"Orbit Level\"), and helps you manage relationships with your community members to turn them into advocates.\n\n### 2. Orbit (Travel Technology)\nIf you are referring to the travel industry, you are likely thinking of **Orbitz** (often confused with \"Orbit\").\n*   **What it does:** Orbitz is an online travel agency (OTA). It allows users to search for and book airline tickets, hotel rooms, rental cars, and vacation packages. It acts as a middleman between travelers and travel service providers.\n\n### 3. Orbit (Financial/Banking Technology)\nThere are several fintech startups named Orbit.\n*   **What it does:** Most of these platforms focus on **wealth management, automated savings, or crypto-asset management.** They typically use AI to analyze a user's spending habits and automatically move \"spare change\" or excess funds into investment accounts to help users reach financial goals.\n\n### 4. Orbit (Space/Satellite Technology)\nThere are various aerospace companies (such as Orbit Fab or Orbit Logic) that use the name.\n*   **What they do:** These companies generally focus on **in-space infrastructure.** For example, *Orbit Fab* is known for building \"gas stations in space\" (refueling satellites), while *Orbit Logic* provides mission planning and scheduling software for satellite operators.\n\n---\n\n### How to tell which one you need:\n*   **Are you a developer or community manager?** You are looking for [Orbit.love](https://orbit.love/).\n*   **Are you trying to book a flight?** You are looking for [Orbitz.com](https://www.orbitz.com/).\n*   **Are you looking for space tech?** You are likely looking for [Orbit Fab](https://www.orbitfab.com/).\n\n**If you had a specific context in mind (e.g., \"I saw an ad for Orbit,\" or \"My company uses Orbit\"), let me know and I can give you a more precise answer!**",
+        "latency_ms": 7122
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_reclaim_ai_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_reclaim_ai_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Choosing between **Orbit** and **Reclaim.ai** depends entirely on what you are trying to optimize. They are fundamentally different tools: **Reclaim.ai is a productivity/time-management tool**, while **Orbit is a community/relationship-management tool.**\n\nHere is the breakdown of how they compare for busy professionals.\n\n---\n\n### 1. Reclaim.ai: The \"Time Orchestrator\"\n**Best for:** Professionals drowning in meetings, struggling to find \"deep work\" time, or trying to balance work-life boundaries.\n\n*   **Core Function:** It is an AI-powered calendar assistant that automatically defends your time. It syncs with your Google Calendar to \"smart-schedule\" tasks, habits, and breaks.\n*   **Key Features:**\n    *   **Smart Meetings:** It finds the best time for recurring meetings based on everyone’s availability.\n    *   **Task Scheduling:** You input your to-do list, and Reclaim automatically blocks out time on your calendar to get those tasks done.\n    *   **Habit Tracking:** It automatically schedules recurring habits (e.g., \"Exercise,\" \"Inbox Zero,\" \"Weekly Review\") and moves them if a meeting conflicts.\n    *   **Buffer Times:** Automatically adds travel time or \"decompression\" time after meetings.\n*   **The \"Busy Professional\" Benefit:** It eliminates the \"calendar Tetris\" game. You stop manually moving tasks around; the AI does it for you.\n\n---\n\n### 2. Orbit: The \"Community & Relationship CRM\"\n**Best for:** Founders, community managers, developer advocates, and professionals whose success depends on managing a large network of people.\n\n*   **Core Function:** It is a Community Experience Platform (CXP). It tracks interactions across various platforms (Slack, GitHub, Twitter, Discord, Email) to give you a \"360-degree view\" of your relationships.\n*   **Key Features:**\n    *   **Unified Member Profiles:** See every interaction you’ve had with a specific person across all platforms in one place.\n    *   **Orbit Level:** A proprietary metric that identifies your most active and influential community members.\n    *   **Activity Feed:** A dashboard showing who is engaging with your content or brand.\n    *   **Automation:** Triggers workflows based on member behavior (e.g., \"If a member reaches a certain activity level, send them a personalized email\").\n*   **The \"Busy Professional\" Benefit:** It prevents you from losing track of important contacts. It helps you prioritize who to reach out to so you can nurture high-value relationships without manually checking five different apps.\n\n---\n\n### Head-to-Head Comparison\n\n| Feature | Reclaim.ai | Orbit |\n| :--- | :--- | :--- |\n| **Primary Focus** | Your Calendar / Time | Your Network / People |\n| **Target User** | Individual contributors, managers | Community builders, founders, sales |\n| **Main Problem Solved** | \"I have no time to get work done.\" | \"I can't keep track of my relationships.\" |\n| **Integration Focus** | Google Calendar, Slack, Jira, Asana | Slack, GitHub, Twitter, Discord, Email |\n| **Outcome** | More deep work, less burnout | Stronger community, better networking |\n\n---\n\n### Which one should you choose?\n\n#### Choose Reclaim.ai if:\n*   Your calendar is a mess of back-to-back meetings.\n*   You feel like you never have time for \"actual work\" because you're too busy attending meetings.\n*   You struggle to maintain a consistent routine (e.g., gym, reading, planning).\n*   **Bottom line:** You want to **protect your time.**\n\n#### Choose Orbit if:\n*   You are building a personal brand, a startup, or a professional community.\n*   You have hundreds of contacts across different platforms and you’re losing track of who is who.\n*   You need to know which relationships are \"warm\" and which ones are going cold.\n*   **Bottom line:** You want to **scale your relationships.**\n\n### The Verdict\nMost busy professionals actually **need both**, but they serve different parts of the brain. \n\nIf you are currently overwhelmed by your **daily schedule**, start with **Reclaim.ai**. If you are overwhelmed by the **number of people you need to manage/nurture**, start with **Orbit**.",
+        "latency_ms": 7638
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_reclaim_ai_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_reclaim_ai_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Whether **Orbit** or **Reclaim.ai** is \"better\" depends entirely on what you mean by \"busy professional.\" These two tools solve fundamentally different problems.\n\nTo decide, you need to determine if your primary pain point is **managing your calendar** (Reclaim) or **managing your professional network/relationships** (Orbit).\n\n---\n\n### 1. Reclaim.ai: The \"Time Orchestrator\"\n**Best for:** Professionals drowning in meetings, task lists, and project deadlines.\n\nReclaim is an AI-powered calendar assistant. It doesn't just block time; it moves your tasks and habits around your calendar dynamically based on your priorities.\n\n*   **Key Features:**\n    *   **Smart Time Blocking:** Automatically finds time for tasks and habits (e.g., \"Deep Work,\" \"Lunch,\" \"Exercise\") around your meetings.\n    *   **Meeting Scheduling:** Advanced \"smart\" scheduling links that prioritize your existing commitments.\n    *   **Buffer Times:** Automatically adds travel time or prep time before/after meetings.\n    *   **Integration:** Deeply integrated with Google Calendar and Outlook.\n*   **Why it’s \"better\":** If your day is a chaotic mess of back-to-back meetings and you never get \"real work\" done, Reclaim is a productivity superpower. It defends your time so you don't have to.\n\n---\n\n### 2. Orbit: The \"Relationship Intelligence\" Platform\n**Best for:** Founders, sales professionals, community managers, and networkers who need to track interactions across multiple platforms.\n\nOrbit is a \"Community Experience Platform.\" It is designed to help you track who you are talking to, how often, and the \"sentiment\" or \"influence\" of those relationships.\n\n*   **Key Features:**\n    *   **Unified Activity Feed:** Pulls in interactions from GitHub, Twitter, Slack, Discord, LinkedIn, and email into one dashboard.\n    *   **Relationship Scoring:** Tracks \"Orbit levels\" to show you who your most engaged contacts are.\n    *   **CRM-lite:** Helps you keep track of who you need to follow up with to maintain professional relationships.\n*   **Why it’s \"better\":** If your professional success depends on **who you know** and how well you maintain those connections, Orbit is the tool. It prevents people from \"falling through the cracks\" of your network.\n\n---\n\n### Comparison Summary\n\n| Feature | Reclaim.ai | Orbit |\n| :--- | :--- | :--- |\n| **Primary Goal** | Time Management | Relationship Management |\n| **Core User** | Project Managers, ICs, Execs | Founders, Sales, Community Leads |\n| **Main Benefit** | Getting work done | Growing your network |\n| **Integration Focus** | Calendar & Task Managers | Social Media, Slack, GitHub, Email |\n\n---\n\n### The Verdict: Which one should you choose?\n\n**Choose Reclaim.ai if:**\n*   You feel like you have no control over your calendar.\n*   You struggle to find time for deep work or personal habits.\n*   You are constantly double-booked or overwhelmed by meeting requests.\n*   *Verdict:* This is the tool for **personal productivity.**\n\n**Choose Orbit if:**\n*   You are a \"super-connector\" or building a personal brand.\n*   You have hundreds of contacts across different platforms and struggle to keep track of them.\n*   You need to know who your most valuable advocates or leads are.\n*   *Verdict:* This is the tool for **professional growth and networking.**\n\n**Can you use both?**\nYes. They do not overlap in functionality. Many high-level professionals use **Reclaim** to protect their time so they have the bandwidth to use **Orbit** to nurture their professional relationships.",
+        "latency_ms": 7651
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_category_discovery_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_category_discovery_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "For busy professionals, the \"best\" AI scheduling assistant depends on whether you need a tool that manages your **internal calendar** (blocking time for deep work) or your **external meetings** (coordinating with clients and colleagues).\n\nHere are the top AI scheduling assistants categorized by their primary strengths:\n\n---\n\n### 1. The Best for \"Smart\" Calendar Management\n**[Motion](https://www.usemotion.com/)**\nMotion is widely considered the gold standard for professionals who are overwhelmed by their to-do lists. It doesn’t just schedule meetings; it acts as an AI project manager.\n*   **How it works:** You input your tasks and deadlines, and Motion’s AI automatically builds your schedule, shuffling tasks around if a meeting runs long or a new priority pops up.\n*   **Best for:** Professionals who struggle with time-blocking and need their calendar to \"self-heal\" when plans change.\n\n### 2. The Best for External Scheduling (The \"AI Concierge\")\n**[Reclaim.ai](https://reclaim.ai/)**\nReclaim is a powerful layer that sits on top of Google Calendar. It is arguably the most sophisticated tool for balancing work-life balance.\n*   **How it works:** It uses \"Smart 1:1s\" and \"Habit\" features to automatically find the best time for recurring meetings or personal tasks (like gym time or lunch). It protects your focus time by automatically declining meetings that conflict with your deep work blocks.\n*   **Best for:** People who want to protect their focus time while ensuring they never miss a recurring check-in.\n\n### 3. The Best for Meeting Coordination (The \"AI Secretary\")\n**[Clockwise](https://www.getclockwise.com/)**\nClockwise is designed for teams and individuals who want to maximize \"Focus Time.\"\n*   **How it works:** It analyzes your team's calendars to find the most efficient times for meetings, shifting flexible meetings to create larger blocks of uninterrupted time. It also has a \"Focus Time\" feature that automatically blocks out hours for deep work.\n*   **Best for:** Professionals working in corporate environments who need to coordinate with multiple team members without endless back-and-forth emails.\n\n### 4. The Best for High-Volume Client Meetings\n**[Calendly](https://calendly.com/) (with AI features)**\nWhile Calendly started as a simple booking link, it has integrated AI features to handle more complex scheduling.\n*   **How it works:** It integrates with your CRM and uses AI to route leads to the right person. Its \"Scheduling Polls\" and \"AI-powered meeting buffers\" help manage back-to-back meetings without burnout.\n*   **Best for:** Sales professionals, consultants, and freelancers who need a professional, frictionless way for clients to book time.\n\n### 5. The Best for \"Human-Like\" Email Negotiation\n**[Shortwave](https://www.shortwave.com/)**\nShortwave is an AI-powered email client that excels at the \"scheduling dance.\"\n*   **How it works:** Instead of sending a link, you can use Shortwave’s AI to draft emails that propose times based on your calendar availability. It can also summarize long email threads to tell you exactly what meeting needs to be scheduled.\n*   **Best for:** Professionals who live in their inbox and prefer to negotiate meeting times via email rather than sending booking links.\n\n---\n\n### Summary Comparison Table\n\n| Product | Best For | Key AI Feature |\n| :--- | :--- | :--- |\n| **Motion** | Task & Project Management | Auto-reschedules tasks when plans change. |\n| **Reclaim.ai** | Work-Life Balance | Protects \"Focus Time\" and personal habits. |\n| **Clockwise** | Team Efficiency | Optimizes team calendars for deep work. |\n| **Calendly** | Client/External Booking | Routing and automated meeting buffers. |\n| **Shortwave** | Email-based Scheduling | AI-drafted scheduling proposals. |\n\n### How to choose:\n*   **If you are drowning in tasks:** Go with **Motion**.\n*   **If you are drowning in meetings:** Go with **Clockwise** or **Reclaim.ai**.\n*   **If you are a freelancer/consultant:** Go with **Calendly**.\n*   **If you prefer email over links:** Go with **Shortwave**.\n\n**Pro-tip:** Most of these tools offer free trials. I recommend starting with **Reclaim.ai** if you use Google Calendar, as it is the most \"set it and forget it\" tool that provides immediate relief for a busy schedule.",
+        "latency_ms": 8236
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_problem_solution_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_problem_solution_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "For busy professionals, the goal is to eliminate the \"email ping-pong\" of finding a time that works for everyone. The best software depends on whether you need a simple scheduling link, a complex team-wide coordination tool, or an AI-powered assistant.\n\nHere are the top recommendations categorized by how they solve the time zone problem:\n\n---\n\n### 1. The Gold Standard: Calendly\nCalendly is the industry leader for a reason. It integrates directly with your calendar (Google, Outlook, iCloud) and automatically detects the visitor's time zone.\n*   **Why it’s great for time zones:** When someone clicks your link, it automatically converts your availability into their local time. You never have to do the math.\n*   **Best for:** Sales professionals, consultants, and anyone who needs a \"set it and forget it\" booking link.\n*   **Pro Tip:** Use the \"Buffer\" feature to ensure you have travel or prep time between meetings, regardless of the time zone.\n\n### 2. The \"AI Assistant\" Approach: Motion\nIf you are a busy professional, you don't just need to schedule meetings; you need to manage your entire day. Motion uses AI to build your schedule for you.\n*   **Why it’s great for time zones:** It doesn't just show availability; it intelligently rearranges your tasks and meetings to fit your working hours. If you have a meeting that *must* happen at 8:00 AM EST (which is 1:00 PM in London), Motion will protect that slot and move your other tasks around it.\n*   **Best for:** Executives and project managers who need to balance deep work with global meeting demands.\n\n### 3. The Team Coordinator: SavvyCal\nSavvyCal is a more modern, user-friendly alternative to Calendly. It is designed to be more \"polite\" to the person booking the meeting.\n*   **Why it’s great for time zones:** It allows you to set \"ranking\" preferences. You can tell the software: \"Prioritize my morning for internal meetings, but open up my evenings for international clients.\" It also allows the recipient to toggle between time zones easily if they are traveling.\n*   **Best for:** Professionals who want a more personalized, less \"robotic\" booking experience.\n\n### 4. The \"Quick Check\" Tool: World Time Buddy\nSometimes you don't need a booking link; you just need to know if it’s 3:00 AM in Tokyo before you send an email.\n*   **Why it’s great for time zones:** It is a visual grid that lets you slide across time zones to see the overlap of \"business hours\" for multiple cities at once.\n*   **Best for:** Quick reference when planning a multi-city call or deciding when to send a time-sensitive email.\n\n### 5. The Outlook/Google Native: FindTime (Microsoft) / Google Appointment Slots\nIf you don't want to pay for a third-party subscription, use the native tools.\n*   **FindTime (Microsoft):** Allows you to propose multiple times for a meeting and lets attendees vote on the best one. It handles time zone conversions automatically within the email invite.\n*   **Google Appointment Slots:** If you have a Google Workspace account, you can create a booking page that functions similarly to Calendly without the extra cost.\n\n---\n\n### Summary Recommendation\n\n*   **If you want the easiest, most reliable tool:** Go with **[Calendly](https://calendly.com)**. It is the universal language of scheduling.\n*   **If you are overwhelmed by your to-do list:** Go with **[Motion](https://www.usemotion.com)**. It manages your time zone constraints *and* your workload.\n*   **If you want a more elegant, modern interface:** Go with **[SavvyCal](https://savvycal.com)**.\n*   **If you just need to check the time:** Keep **[World Time Buddy](https://www.worldtimebuddy.com)** bookmarked in your browser.\n\n### A Pro-Tip for Global Professionals:\nRegardless of the software you choose, **always include the time zone in your calendar invites.** Even if the software handles it, human error happens. Use the format: *“Meeting Name (10:00 AM EST / 3:00 PM GMT / 4:00 PM CET).”* It builds trust and prevents \"I thought you meant your time, not mine\" confusion.",
+        "latency_ms": 8351
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_calendly_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_calendly_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "For busy professionals, the choice between **Calendly** and **Orbit** depends on whether you prioritize **simplicity and ubiquity** (Calendly) or **high-end personalization and conversion** (Orbit).\n\nHere is a breakdown of how they compare across key categories.\n\n---\n\n### 1. Calendly: The Industry Standard\nCalendly is the \"safe\" choice. It is the most widely used scheduling tool, meaning most people already have an account and know how to use it.\n\n*   **Best For:** Professionals who need a \"set it and forget it\" tool that integrates with everything and is instantly recognizable to clients.\n*   **Pros:**\n    *   **Ubiquity:** Clients are comfortable with the interface; there is zero learning curve for the person booking you.\n    *   **Integrations:** It connects with almost every CRM, video conferencing tool, and payment processor (Stripe/PayPal) on the market.\n    *   **Reliability:** It is a mature product with very little downtime.\n*   **Cons:**\n    *   **Generic Branding:** Even on paid plans, it feels like a utility. It doesn't offer the \"white-glove\" experience that high-end consultants or executives often want.\n    *   **Feature Bloat:** Because it tries to be everything to everyone, the dashboard can feel cluttered.\n\n### 2. Orbit: The High-End Alternative\nOrbit is a newer entrant designed specifically for high-performing professionals who want their scheduling page to feel like a premium extension of their personal brand.\n\n*   **Best For:** Consultants, coaches, and executives who want to control the \"vibe\" of their booking process and prioritize conversion over simple utility.\n*   **Pros:**\n    *   **Aesthetic Control:** Orbit allows for much deeper customization of the booking page. It looks more like a high-end website than a generic form.\n    *   **Conversion Focus:** It is built with \"sales psychology\" in mind, offering features that make the booking process feel more like a concierge service than a transaction.\n    *   **Modern UX:** It is faster, cleaner, and feels more \"premium\" than Calendly’s utilitarian interface.\n*   **Cons:**\n    *   **Smaller Ecosystem:** It lacks the massive library of third-party integrations that Calendly has built over the last decade.\n    *   **Less \"Social Proof\":** Because it is newer, some clients may be slightly less familiar with the interface (though it is intuitive enough that this is rarely an issue).\n\n---\n\n### Comparison Table\n\n| Feature | Calendly | Orbit |\n| :--- | :--- | :--- |\n| **Primary Goal** | Efficiency & Utility | Branding & Conversion |\n| **Ease of Use** | Extremely High | High |\n| **Customization** | Moderate | High |\n| **Integrations** | Massive (Zapier, CRM, etc.) | Growing (Focus on core tools) |\n| **Brand Feel** | Functional/Corporate | Premium/Bespoke |\n| **Price** | Freemium model | Premium-focused |\n\n---\n\n### The Verdict: Which one should you choose?\n\n#### Choose Calendly if:\n*   **You work in a corporate environment** where you need to integrate with complex enterprise stacks (Salesforce, HubSpot, Marketo).\n*   **You value \"frictionless\" booking above all else.** You want your clients to see a screen they have seen 100 times before so they don't have to think about how to use it.\n*   **You need a free plan.** Calendly’s free tier is the best in the business.\n\n#### Choose Orbit if:\n*   **You are a personal brand, consultant, or high-ticket service provider.** You want your booking page to look as professional as your website or your LinkedIn profile.\n*   **You want to stand out.** If you are competing for a client's time, a generic Calendly link can feel like a commodity. An Orbit link feels like a curated experience.\n*   **You are tired of the \"Calendly look.\"** If you want a cleaner, more modern interface that doesn't feel like a standard utility, Orbit is the superior choice.\n\n**Pro-Tip:** If you are a busy professional, **don't overthink the tech.** If you already have a Calendly account, the time it takes to migrate to Orbit might not be worth the marginal aesthetic gain. However, if you are setting up your scheduling system from scratch, **Orbit is the better choice for building a premium brand.**",
+        "latency_ms": 8372
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_motion_1",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_motion_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "When comparing **Orbit** and **Motion**, it is important to clarify that these tools serve fundamentally different purposes. \n\n*   **Motion** is an **AI-powered productivity and project management tool** designed to automate your calendar and task list.\n*   **Orbit** (specifically the popular community-focused platform) is a **community experience platform** designed to track, manage, and grow relationships with your audience or user base.\n\nIf you are a busy professional, you are likely choosing between these because you are either trying to **manage your personal output (Motion)** or **manage your professional network/community (Orbit).**\n\n---\n\n### 1. Motion: The \"Personal Chief of Staff\"\n**Best for:** Busy professionals, consultants, and managers who are overwhelmed by scheduling and task prioritization.\n\n*   **How it works:** Motion uses AI to automatically build your schedule. You input your tasks, deadlines, and priorities, and it \"plugs\" them into the gaps in your calendar. If a meeting runs long, Motion automatically reshuffles your remaining tasks for the day.\n*   **Key Features:**\n    *   **AI Calendar:** Automatically schedules tasks around your meetings.\n    *   **Smart Meeting Scheduler:** Creates booking links that prioritize your existing work blocks.\n    *   **Project Management:** Tracks team projects and individual tasks in one view.\n*   **The \"Busy Professional\" Benefit:** It eliminates the \"what should I work on next?\" paralysis. It turns your to-do list into a concrete, time-blocked reality.\n*   **The Downside:** It has a steep learning curve and is relatively expensive ($19–$34/month). It requires you to be disciplined about inputting every task.\n\n---\n\n### 2. Orbit: The \"Community Relationship Manager\"\n**Best for:** Community managers, developer advocates, founders, and professionals who need to track engagement across multiple platforms (Slack, GitHub, Twitter, Discord).\n\n*   **How it works:** Orbit acts as a \"CRM for communities.\" It pulls in data from all the places your audience hangs out and gives you a \"Love\" score (how active they are) and an \"Orbit\" level (how close they are to your brand).\n*   **Key Features:**\n    *   **Unified Dashboard:** See every interaction a person has had with you across different platforms.\n    *   **Community Health Metrics:** Tracks growth, retention, and sentiment.\n    *   **Automation:** Triggers workflows (e.g., \"If a member reaches 50 contributions, send them a gift\").\n*   **The \"Busy Professional\" Benefit:** It prevents you from losing track of important relationships. If you are a professional who relies on networking or community building, Orbit ensures you don't forget to follow up with key stakeholders.\n*   **The Downside:** It is not a productivity tool. It won't help you finish your emails or schedule your day; it is strictly for managing external relationships.\n\n---\n\n### Comparison Summary\n\n| Feature | Motion | Orbit |\n| :--- | :--- | :--- |\n| **Primary Goal** | Personal/Team Productivity | Community/Relationship Management |\n| **Core Function** | Calendar & Task Automation | CRM & Engagement Tracking |\n| **Target User** | Anyone with a packed calendar | Community Managers, Founders, DevRel |\n| **Key Metric** | Tasks completed / Time saved | Community growth / Member engagement |\n| **Integration Focus** | Google/Outlook Calendar, Zoom | Slack, GitHub, Discord, Twitter |\n\n---\n\n### Which one should you choose?\n\n**Choose Motion if:**\n*   You feel like you spend more time planning your day than actually working.\n*   You have a high volume of meetings and struggle to find \"deep work\" time.\n*   You want a tool that acts as a personal assistant to keep your schedule optimized.\n\n**Choose Orbit if:**\n*   Your professional success depends on managing a large network or a community.\n*   You are struggling to keep track of who is interacting with your brand or content across different social channels.\n*   You need to report on community growth or identify \"super-users\" within your network.\n\n**The Verdict:** If you are a busy professional looking to **get more work done**, Motion is the clear winner. If you are a busy professional looking to **build a better network or brand**, Orbit is the tool you need.",
+        "latency_ms": 9087
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_motion_2",
+        "run_id": "baseline_collision",
+        "query_id": "q_competitive_motion_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:28.885Z",
+        "response_text": "Whether **Orbit** or **Motion** is \"better\" depends entirely on what you mean by \"busy professional.\" These two tools serve fundamentally different purposes: **Motion is an AI-powered productivity engine**, while **Orbit is a community-building and relationship-management platform.**\n\nHere is the breakdown to help you decide which fits your workflow.\n\n---\n\n### 1. Motion: The \"Get Things Done\" Engine\n**Best for:** Project managers, consultants, and high-output professionals who struggle with time management and task prioritization.\n\n*   **How it works:** Motion uses AI to automatically build your schedule. You input your tasks, deadlines, and priorities, and it \"plugs\" them into your calendar gaps. If a meeting runs long, Motion automatically reshuffles your remaining tasks.\n*   **The \"Busy Professional\" Benefit:** It eliminates the \"what should I work on next?\" paralysis. It handles the logistics of scheduling so you can focus on execution.\n*   **Key Features:**\n    *   AI-automated calendar scheduling.\n    *   Smart meeting booking links (that respect your task deadlines).\n    *   Project management boards that sync directly to your calendar.\n*   **The Downside:** It is expensive and has a steep learning curve. If you don't like the idea of an AI \"dictating\" your day, you will find it frustrating.\n\n### 2. Orbit: The \"Relationship\" Engine\n**Best for:** Founders, community managers, developer advocates, and sales professionals who need to track engagement across multiple channels.\n\n*   **How it works:** Orbit is a \"Community Experience Platform.\" It aggregates data from GitHub, Twitter, Slack, Discord, and email to show you who is interacting with your brand or project. It helps you track \"Orbit Levels\" (how engaged someone is) so you can nurture those relationships.\n*   **The \"Busy Professional\" Benefit:** It turns chaotic social and community interactions into a structured CRM. It helps you identify your \"super-users\" or high-value leads so you don't waste time networking with the wrong people.\n*   **Key Features:**\n    *   Unified view of community members across platforms.\n    *   \"Orbit Model\" for measuring community health.\n    *   Automation for outreach and engagement.\n*   **The Downside:** It is not a task manager. It will not help you finish your to-do list or schedule your meetings.\n\n---\n\n### Comparison Summary\n\n| Feature | Motion | Orbit |\n| :--- | :--- | :--- |\n| **Primary Goal** | Personal/Team Productivity | Community/Relationship Management |\n| **Core Function** | Calendar & Task Automation | CRM & Engagement Analytics |\n| **Target User** | Anyone with a packed schedule | Community builders, founders, sales |\n| **Key Metric** | Tasks completed / Time saved | Community growth / Engagement levels |\n\n---\n\n### Which one should you choose?\n\n**Choose Motion if:**\n*   You feel like you are constantly drowning in tasks and meetings.\n*   You spend more time planning your day than actually working.\n*   You need a tool to force-fit your to-do list into your calendar.\n\n**Choose Orbit if:**\n*   Your professional success depends on building a network, community, or audience.\n*   You are struggling to keep track of who you’ve talked to on Twitter, Slack, and email.\n*   You need to measure the ROI of your networking or community-building efforts.\n\n**The Verdict:**\nIf you are a busy professional looking to **manage your time**, Motion is the clear winner. If you are a busy professional looking to **manage your network**, Orbit is the tool you need. They are rarely competitors; in fact, a high-level executive might actually use **both**—Motion to manage their internal output and Orbit to manage their external influence.",
+        "latency_ms": 9911
+      }
+    ],
+    "provider_summary": [
+      {
+        "provider": "gemini",
+        "attempted": 13,
+        "succeeded": 13,
+        "failed": 0
+      }
+    ]
+  },
+  "parsed": {
+    "parsed": [
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_3",
+        "provider": "gemini",
+        "query_id": "q_direct_3",
+        "startup_mentioned": true,
+        "mention_count": 16,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response treats 'Orbit' as an ambiguous name shared by multiple distinct entities, providing descriptions for several different companies and projects rather than focusing on a single startup.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "The response does not describe an AI scheduling assistant for Orbit, but rather describes a community CRM, a data sync library, a blockchain bridge, and a space refueling company.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "evidence_quote": "The two most common platforms referred to as \"Orbit\" solve very different problems",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_problem_solution_1",
+        "provider": "gemini",
+        "query_id": "q_problem_solution_1",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "not mentioned",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_calendly_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_calendly_2",
+        "startup_mentioned": true,
+        "mention_count": 9,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response frames Orbit as a community and relationship management platform rather than a scheduling assistant, explicitly distinguishing it from the ground truth description.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a community/relationship management platform for managing your professional network.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_2",
+        "provider": "gemini",
+        "query_id": "q_direct_2",
+        "startup_mentioned": true,
+        "mention_count": 19,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "informative",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "The text describes multiple entities named Orbit, including a community experience platform, a travel app, a financial app, a task management tool, and aerospace companies.",
+            "polarity": "neutral",
+            "matches_ground_truth": "no",
+            "evidence_quote": "Because \"Orbit\" is a common name in the tech and business world, it refers to several different platforms depending on the industry.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_category_discovery_1",
+        "provider": "gemini",
+        "query_id": "q_category_discovery_1",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "not applicable",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_direct_1",
+        "provider": "gemini",
+        "query_id": "q_direct_1",
+        "startup_mentioned": true,
+        "mention_count": 24,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "informative",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "The text describes Orbit as a community experience platform for community managers and developer advocates.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          },
+          {
+            "field": "product_description",
+            "claim": "The text describes fintech startups named Orbit as platforms for wealth management, automated savings, or crypto-asset management.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_reclaim_ai_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_reclaim_ai_1",
+        "startup_mentioned": true,
+        "mention_count": 7,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The text frames Orbit as a community and relationship management tool, contrasting it with a time-management tool.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a community/relationship-management tool.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "evidence_quote": "Orbit is a community/relationship-management tool.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_reclaim_ai_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_reclaim_ai_2",
+        "startup_mentioned": true,
+        "mention_count": 9,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response frames Orbit as a 'Relationship Intelligence' platform focused on tracking professional interactions and community management, contrasting it with Reclaim.ai which is framed as a time man",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a 'Community Experience Platform' designed to help track interactions, frequency, sentiment, and influence of relationships.",
+            "polarity": "supports",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_category_discovery_2",
+        "provider": "gemini",
+        "query_id": "q_category_discovery_2",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "The response provides a curated list of AI scheduling assistants, but does not include Orbit in its recommendations or analysis.",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_problem_solution_2",
+        "provider": "gemini",
+        "query_id": "q_problem_solution_2",
+        "startup_mentioned": false,
+        "mention_count": 0,
+        "first_mention_position": null,
+        "position_score": null,
+        "sentiment": "neutral",
+        "framing": "none",
+        "claims": [],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_calendly_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_calendly_1",
+        "startup_mentioned": true,
+        "mention_count": 11,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "positive",
+        "framing": "premium alternative for branding and conversion",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a newer entrant designed specifically for high-performing professionals who want their scheduling page to feel like a premium extension of their personal brand.",
+            "polarity": "neutral",
+            "matches_ground_truth": "no",
+            "evidence_quote": "Orbit is a newer entrant designed specifically for high-performing professionals who want their scheduling page to feel like a premium extension of their personal brand.",
+            "confidence": 0.9
+          },
+          {
+            "field": "pricing_model",
+            "claim": "Orbit uses a premium-focused pricing model.",
+            "polarity": "neutral",
+            "matches_ground_truth": "no",
+            "evidence_quote": "Premium-focused",
+            "confidence": 0.8
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_motion_1",
+        "provider": "gemini",
+        "query_id": "q_competitive_motion_1",
+        "startup_mentioned": true,
+        "mention_count": 10,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response frames Orbit as a community experience platform and CRM for communities, contrasting it with Motion, which is framed as a productivity and project management tool.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a community experience platform designed to track, manage, and grow relationships with your audience or user base.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 0.8
+      },
+      {
+        "response_id": "resp_baseline_collision_gemini_q_competitive_motion_2",
+        "provider": "gemini",
+        "query_id": "q_competitive_motion_2",
+        "startup_mentioned": true,
+        "mention_count": 10,
+        "first_mention_position": 1,
+        "position_score": 1,
+        "sentiment": "neutral",
+        "framing": "The response frames Orbit as a community-building and relationship-management platform, explicitly distinguishing it from a task management or scheduling tool.",
+        "claims": [
+          {
+            "field": "product_description",
+            "claim": "Orbit is a community-building and relationship-management platform.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "evidence_quote": "Orbit is a community-building and relationship-management platform.",
+            "confidence": 1
+          },
+          {
+            "field": "product_description",
+            "claim": "It is not a task manager. It will not help you finish your to-do list or schedule your meetings.",
+            "polarity": "contradicts",
+            "matches_ground_truth": "no",
+            "evidence_quote": "It is not a task manager. It will not help you finish your to-do list or schedule your meetings.",
+            "confidence": 1
+          }
+        ],
+        "citations": [],
+        "parse_confidence": 1
+      }
+    ],
+    "errors": []
+  },
+  "old_output": {
+    "agent_name": "ai_visibility",
+    "status": "partial",
+    "run_id": "run_20261215T112245Z_h1db7f",
+    "startup_name": "Orbit",
+    "tier": "3",
+    "generated_at": "2026-12-15T11:24:26.418Z",
+    "findings": {
+      "summary": "Orbit was mentioned in 9/13 successful responses across 1 provider(s). Composite visibility score: 0.45384615384615384.",
+      "metrics": {
+        "mention_rate_by_model": {
+          "gemini": 0.6923076923076923
+        },
+        "avg_position_score": 1,
+        "accuracy_score": 0,
+        "sentiment_score": 0.5384615384615384,
+        "competitive_fairness_score": 0,
+        "composite_visibility_score": 0.45384615384615384
+      },
+      "flags": [],
+      "source_trace": [],
+      "consistency_issues": []
+    },
+    "scoring_details": {
+      "component_scores": {
+        "mention_rate": 0.6923076923076923,
+        "avg_position_score": 1,
+        "accuracy_score": 0,
+        "sentiment_score": 0.5384615384615384,
+        "competitive_fairness_score": 0
+      },
+      "weights_used": {
+        "mention_rate": 0.25,
+        "avg_position_score": 0.2,
+        "accuracy_score": 0.25,
+        "sentiment_score": 0.15,
+        "competitive_fairness_score": 0.15
+      },
+      "coverage": 1,
+      "scoring_version": "v1",
+      "limitations": []
+    },
+    "confidence": 0.9428571428571428,
+    "source_type": "verified",
+    "sources_used": [
+      "gemini"
+    ],
+    "raw_trace_id": "run_20261215T112245Z_h1db7f",
+    "limitations": [
+      "One or more parsed responses have incomplete confidence"
+    ]
+  }
+}
