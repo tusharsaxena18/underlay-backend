@@ -3,7 +3,7 @@
 // quote); deciding whether a claim is right is the accuracy diff's job, in code, against the ground truth.
 import type { ExtractedClaims, QueryType } from "../../../../types/aiVisibility";
 import { extractPricing, normalizeStage } from "../facts";
-import { splitSentences, tokenize, type Sentence } from "../text";
+import { escapeRegExp, splitSentences, tokenize, type Sentence } from "../text";
 import { findNameMatches, type Occurrence } from "./mentions";
 import { candidateSentences, LIST_ITEM, regionsFor, stripMarkup, type Region } from "./regions";
 
@@ -14,6 +14,23 @@ const DIFFERENTIATOR_CUE = /(key (features?|differentiators?|strengths?)|stands?
 const DEFINITIONAL_AFTER = /^\s*(?:\*\*|__|\*|")?\s*[,:\-—]?\s*(?:is|are|was|offers|provides|helps|lets|allows|enables|builds|makes|uses|focuses|specializes|(?:a|an|the)\b)/i;
 
 const MIN_DESCRIPTION_TOKENS = 3;
+
+/**
+ * Whether a sentence can be the product description. Pricing, founding and funding sentences have their own fields and
+ * say nothing about what the product is (Canva's "offers a tiered pricing structure" and "was founded in 2013" were both
+ * judged as wrong descriptions), and a "Name: The Title-Case Label" section heading is a label, not a description.
+ */
+function describesProduct(text: string, names: string[]): boolean {
+    if (PRICING_CUE.test(text) || FOUNDING.test(text) || FUNDING_CUE.test(text)) return false;
+    for (const name of names) {
+        const label = new RegExp(`^\\W*${escapeRegExp(name)}\\W*[:：]\\s*(.+)$`, "i").exec(text.trim());
+        if (!label) continue;
+        const words = (label[1] ?? "").replace(/["“”*_]/g, "").split(/[\s-]+/).filter((w) => w.length >= 4);
+        if (words.length > 0 && words.every((w) => /^\p{Lu}/u.test(w))) return false;
+    }
+    return true;
+}
+
 const MAX_ITEMS = 8;
 const MAX_ITEM_CHARS = 80;
 
@@ -70,7 +87,8 @@ function extractFromRegion(region: Region, names: string[], claims: ExtractedCla
     }
 
     if (!claims.product_description) {
-        const defining = sentences.find((s) => {
+        const candidates = sentences.filter((s) => describesProduct(s.text, names));
+        const defining = candidates.find((s) => {
             const match = findNameMatches(s.text, names).find((m) => m.exact);
             return match !== undefined && DEFINITIONAL_AFTER.test(s.text.slice(match.index + match.length, match.index + match.length + 40));
         });
@@ -82,7 +100,7 @@ function extractFromRegion(region: Region, names: string[], claims: ExtractedCla
             const rest = matches.reduceRight((text, m) => `${text.slice(0, m.index)} ${text.slice(m.index + m.length)}`, sentence.text);
             return tokenize(stripMarkup(rest)).length >= MIN_DESCRIPTION_TOKENS;
         };
-        const chosen = defining ?? (region.mode === "all" ? sentences.find(substantive) : undefined);
+        const chosen = defining ?? (region.mode === "all" ? candidates.find(substantive) : undefined);
         if (chosen) claims.product_description = { value: stripMarkup(chosen.text), quote: chosen.text };
     }
 

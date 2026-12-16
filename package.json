@@ -9,7 +9,11 @@
     "test:ai-visibility-tools": "node --require ts-node/register --test src/tests/aiVisibility/*.test.ts",
     "test:ai-visibility-agent": "node --require ts-node/register --test src/tests/aiVisibility/graph.test.ts",
     "test:ai-visibility-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/live/aiVisibilityAgent.live.test.ts",
+    "test:ai-visibility-advisor": "node --require ts-node/register --test src/tests/aiVisibility/advisor/*.test.ts",
+    "test:ai-visibility-advisor-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/advisor/live/advisor.live.test.ts",
     "audit:ai-visibility": "node --require ts-node/register src/agents/aiVisibility/standalone.ts",
+    "advise:ai-visibility": "node --require ts-node/register src/agents/aiVisibility/advisor/standalone.ts",
+    "export:ai-visibility-research": "node --require ts-node/register src/agents/aiVisibility/advisor/exportResearch.ts",
     "test:gemini-connection": "node --require dotenv/config --require ts-node/register src/tests/geminiConnection.ts",
     "typecheck": "tsc --noEmit"
   },

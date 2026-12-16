@@ -35,10 +35,24 @@ export async function runStoreContract(store: VisibilityStore): Promise<void> {
     await store.saveRawResponses("run_b", [raw({ response_id: "r1", run_id: "run_b", response_text: "hello" })]);
     await store.saveRawResponses("run_b", [raw({ response_id: "r1", run_id: "run_b", response_text: "hello" })]);
     await store.saveParsedResults("run_b", [{ ...parsed({ response_id: "r1" }) }]);
+    // Read-back of raw responses, used by the advisor's progress report to compare model versions between runs.
+    assert.deepEqual(await store.getRawResponses("run_b"), [raw({ response_id: "r1", run_id: "run_b", response_text: "hello" })], "raw responses read back as saved, once");
+    assert.equal(await store.getRawResponses("run_missing"), null, "no raw responses stored for the run");
 
     const queries: VisibilityQuery[] = [{ query_id: "cat_01", template_id: "cat_01", query_type: "category", text: "best tool?", template_text: "best tool?", paraphrased: false }];
     assert.equal(await store.getQuerySet("ledgerly", "k1"), null);
     await store.saveQuerySet("ledgerly", "k1", queries);
     assert.deepEqual(await store.getQuerySet("ledgerly", "k1"), queries);
     assert.equal(await store.getQuerySet("ledgerly", "k2"), null, "query sets are keyed by inputs");
+
+    // Read-back by run id, used by the advisor to load a specific audit rather than only the latest one.
+    assert.equal((await store.getRun("run_a"))?.run_id, "run_a");
+    assert.equal((await store.getRun("run_a"))?.startup_id, "ledgerly");
+    assert.equal(await store.getRun("run_missing"), null, "an unknown run id resolves to null");
+
+    const parsedRow = parsed({ response_id: "r2", query_id: "cat_01" });
+    assert.equal(await store.getParsedResults("run_c"), null, "no parsed results stored for the run yet");
+    await store.saveParsedResults("run_c", [parsedRow]);
+    await store.saveParsedResults("run_c", [parsedRow]);
+    assert.deepEqual(await store.getParsedResults("run_c"), [parsedRow], "parsed results read back as saved, once");
 }

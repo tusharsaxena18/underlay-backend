@@ -1,7 +1,8 @@
 // src\agents\aiVisibility\tools\accuracy.ts
 // Structured, field-by-field diff of what a model claimed against the ground truth. Structured fields (year, stage,
 // pricing) are compared exactly; free-text fields (description, differentiators) by word overlap with configurable
-// thresholds. No LLM is involved in any verdict.
+// thresholds. Overlap can confirm a free-text claim but never refute it, so low overlap is `unverified`, not
+// `incorrect`. No LLM is involved in any verdict.
 import type {
     AccuracyDiffEntry,
     GroundTruthField,
@@ -102,7 +103,7 @@ function diffPricing(parsed: ParsedResponse, ctx: AccuracyContext): FieldDiff {
 
 function lexicalVerdict(score: number, correct: number, partial: number): Verdict {
     if (score >= correct) return "correct";
-    return score >= partial ? "partially_correct" : "incorrect";
+    return score >= partial ? "partially_correct" : "unverified";
 }
 
 function diffDescription(parsed: ParsedResponse, ctx: AccuracyContext): FieldDiff {
@@ -131,7 +132,7 @@ function diffDifferentiators(parsed: ParsedResponse, ctx: AccuracyContext): Fiel
 
     const claimedText = claim.value.join(" ");
     const matched = truth.filter((item) => recall(claimedText, item) >= ctx.config.accuracy.differentiator_match).length;
-    const verdict: Verdict = matched === truth.length ? "correct" : matched > 0 ? "partially_correct" : "incorrect";
+    const verdict: Verdict = matched === truth.length ? "correct" : matched > 0 ? "partially_correct" : "unverified";
     return { verdict, claimed: claim.value.join("; "), truth: truth.join("; "), quote: claim.quote, method: "lexical" };
 }
 

@@ -14,7 +14,11 @@ export const FACT_QUERY_TYPES: readonly QueryType[] = ["direct", "comparison"];
 export const FRAMINGS = ["recommended", "neutral_listing", "caveated", "negative", "misattributed"] as const;
 export type Framing = (typeof FRAMINGS)[number];
 
-export const VERDICTS = ["correct", "incorrect", "outdated", "partially_correct", "not_stated"] as const;
+/**
+ * `unverified`: the model made a free-text claim that word overlap could not confirm. Overlap can show agreement but not
+ * contradiction (correct paraphrases score low), so such a claim is reported but neither counted right nor wrong.
+ */
+export const VERDICTS = ["correct", "incorrect", "outdated", "partially_correct", "not_stated", "unverified"] as const;
 export type Verdict = (typeof VERDICTS)[number];
 
 export const GROUND_TRUTH_FIELDS = [

@@ -42,13 +42,13 @@ function sentimentScore(responses: ParsedResponse[], config: VisibilityConfig): 
     return mean(framed.map((r) => config.sentiment_map[r.framing as keyof typeof config.sentiment_map]));
 }
 
-/** Weighted share of correct fields; `not_stated` is excluded, and a field with no evidence at all is not evaluable. */
+/** Weighted share of correct fields; `not_stated` and `unverified` are excluded, and a field with no evidence is not evaluable. */
 export function accuracyScore(entries: AccuracyDiffEntry[], groundTruth: NormalizedGroundTruth, config: VisibilityConfig): number | null {
     let weighted = 0;
     let totalWeight = 0;
     for (const field of GROUND_TRUTH_FIELDS) {
         if (groundTruth[field] === undefined) continue;
-        const stated = entries.filter((e) => e.field === field && e.verdict !== "not_stated");
+        const stated = entries.filter((e) => e.field === field && e.verdict !== "not_stated" && e.verdict !== "unverified");
         if (stated.length === 0) continue;
         const values = stated.map((e) => config.verdict_values[e.verdict as keyof typeof config.verdict_values]);
         const weight = config.accuracy_field_weights[field];

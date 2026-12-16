@@ -108,6 +108,12 @@ test("accuracy is the weighted share of correct fields; partial counts half; not
     assert.ok(Math.abs((accuracyScore(entries, GROUND_TRUTH, cfg) as number) - expected) < 1e-12);
 });
 
+test("unverified claims are left out of accuracy, like not_stated: they are neither right nor wrong", () => {
+    const withUnverified = [entry("pricing_model", "correct"), entry("product_description", "unverified"), entry("key_differentiators", "unverified")];
+    assert.equal(accuracyScore(withUnverified, GROUND_TRUTH, cfg), 1, "only the verified pricing counts");
+    assert.equal(accuracyScore([entry("product_description", "unverified")], GROUND_TRUTH, cfg), null, "nothing verifiable means not evaluable");
+});
+
 test("accuracy is not evaluable when every field is not_stated or the ground truth is missing", () => {
     assert.equal(accuracyScore([entry("pricing_model", "not_stated")], GROUND_TRUTH, cfg), null);
     assert.equal(accuracyScore([entry("pricing_model", "correct")], groundTruthWithout("pricing_model"), cfg), null);

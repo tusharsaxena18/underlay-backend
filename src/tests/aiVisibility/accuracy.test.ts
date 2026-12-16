@@ -39,15 +39,27 @@ test("description and differentiators are compared by word overlap with configur
     const good = { product_description: { value: "An AI bookkeeping assistant that categorizes expenses for freelancers", quote: "q" } };
     assert.equal(diffOf(good, "product_description").verdict, "correct");
     assert.equal(diffOf(good, "product_description").method, "lexical");
+    // Changed after the Canva run: low word overlap cannot show a description is wrong (correct paraphrases scored 14 of
+    // 16 "incorrect"), so it is reported as unverified and left out of the accuracy score.
     const off = { product_description: { value: "A gaming keyboard marketplace", quote: "q" } };
-    assert.equal(diffOf(off, "product_description").verdict, "incorrect");
+    assert.equal(diffOf(off, "product_description").verdict, "unverified");
 
     const all = { key_differentiators: { value: ["automatic expense categorization", "automated invoice reminders", "built for solo freelancers"], quote: "q" } };
     assert.equal(diffOf(all, "key_differentiators").verdict, "correct");
     const some = { key_differentiators: { value: ["automatic expense categorization"], quote: "q" } };
     assert.equal(diffOf(some, "key_differentiators").verdict, "partially_correct");
     const none = { key_differentiators: { value: ["blockchain payroll"], quote: "q" } };
-    assert.equal(diffOf(none, "key_differentiators").verdict, "incorrect");
+    assert.equal(diffOf(none, "key_differentiators").verdict, "unverified", "no overlap is not proof of a wrong claim (changed after the Canva run)");
+});
+
+test("word overlap never produces an incorrect verdict; exact fields still do", () => {
+    const texts = ["A gaming keyboard marketplace", "Built for teams", "zzz", "The leading platform for everything"];
+    for (const value of texts) {
+        assert.notEqual(diffOf({ product_description: { value, quote: "q" } }, "product_description").verdict, "incorrect", value);
+        assert.notEqual(diffOf({ key_differentiators: { value: [value], quote: "q" } }, "key_differentiators").verdict, "incorrect", value);
+    }
+    assert.equal(diffOf({ founding_year: { value: 2019, quote: "q" } }, "founding_year").verdict, "incorrect", "structured checks are unchanged");
+    assert.equal(diffOf({ product_description: { value: "A gaming keyboard marketplace", quote: "q" } }, "product_description").method, "lexical");
 });
 
 test("thresholds come from config, not code", () => {

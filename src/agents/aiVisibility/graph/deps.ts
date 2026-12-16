@@ -54,7 +54,7 @@ export interface AuditOptions extends Partial<Omit<AuditDeps, "config">> {
     model?: BaseChatModel;
 }
 
-const hasGeminiKeys = (): boolean => Object.keys(process.env).some((key) => /^GEMINI_KEY_\d+$/.test(key) && process.env[key]);
+export const hasGeminiKeys = (): boolean => Object.keys(process.env).some((key) => /^GEMINI_KEY_\d+$/.test(key) && process.env[key]);
 
 export const consoleLogger: Logger = {
     info: () => undefined,
@@ -62,13 +62,26 @@ export const consoleLogger: Logger = {
     error: (message, detail) => console.error(`[ai-visibility] ${message}`, detail ?? ""),
 };
 
+/**
+ * Plain Gemini always; grounded Gemini (Google Search) only when AI_VISIBILITY_GROUNDED=true, since it spends a separate,
+ * smaller free-tier quota. It uses the same model unless AI_VISIBILITY_GROUNDED_MODEL is set, so the two differ only in grounding.
+ */
+function defaultGeminiProviders(): ProviderClient[] {
+    const providers = [createGeminiProviderClient()];
+    if (process.env.AI_VISIBILITY_GROUNDED === "true") {
+        const model = process.env.AI_VISIBILITY_GROUNDED_MODEL || process.env.AI_VISIBILITY_MODEL || undefined;
+        providers.push(createGeminiProviderClient(model, { grounded: true }));
+    }
+    return providers;
+}
+
 export function createAuditDeps(options: AuditOptions = {}): AuditDeps {
     const config = resolveConfig(options.config);
     const geminiAvailable = hasGeminiKeys();
     const model = options.model ?? (geminiAvailable ? createGeminiModel(process.env.AI_VISIBILITY_MODEL) : undefined);
 
     return {
-        providers: options.providers ?? (geminiAvailable ? [createGeminiProviderClient()] : []),
+        providers: options.providers ?? (geminiAvailable ? defaultGeminiProviders() : []),
         config,
         store: options.store ?? new FileVisibilityStore(),
         serp: options.serp === undefined ? serpSearchFromEnv(config) : options.serp,

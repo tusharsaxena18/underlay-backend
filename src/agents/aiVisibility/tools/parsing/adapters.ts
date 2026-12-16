@@ -64,6 +64,7 @@ const genericAdapter: ModelAdapter = {
     },
 };
 
-const ADAPTERS: Record<string, ModelAdapter> = { gemini: geminiAdapter };
+// Grounded Gemini formats answers the same way; its citations are already resolved by the provider.
+const ADAPTERS: Record<string, ModelAdapter> = { gemini: geminiAdapter, gemini_grounded: geminiAdapter };
 
 export const getAdapter = (provider: string): ModelAdapter => ADAPTERS[provider] ?? genericAdapter;

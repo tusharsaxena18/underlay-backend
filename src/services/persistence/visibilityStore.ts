@@ -29,6 +29,12 @@ export interface VisibilityStore {
     getTrace(runId: string): Promise<CallLogEntry[] | null>;
     /** The most recent stored run for the startup, ignoring `excludeRunId` (the run being written). */
     getLatestRun(startupId: string, excludeRunId?: string): Promise<StoredRun | null>;
+    /** One stored run by its id, or null when it is unknown. */
+    getRun(runId: string): Promise<StoredRun | null>;
+    /** The raw responses saved for a run, or null when none were saved. */
+    getRawResponses(runId: string): Promise<RawResponse[] | null>;
+    /** The parsed results saved for a run, or null when none were saved. */
+    getParsedResults(runId: string): Promise<ParsedResponse[] | null>;
     getQuerySet(startupId: string, inputsHash: string): Promise<VisibilityQuery[] | null>;
     saveQuerySet(startupId: string, inputsHash: string, queries: VisibilityQuery[]): Promise<void>;
 }
@@ -63,6 +69,9 @@ export class InMemoryVisibilityStore implements VisibilityStore {
     async getLatestRun(startupId: string, excludeRunId?: string): Promise<StoredRun | null> {
         return latest(this.runs.filter((r) => r.startup_id === startupId), excludeRunId);
     }
+    async getRun(runId: string): Promise<StoredRun | null> { return this.runs.find((r) => r.run_id === runId) ?? null; }
+    async getRawResponses(runId: string): Promise<RawResponse[] | null> { return this.raw.get(runId) ?? null; }
+    async getParsedResults(runId: string): Promise<ParsedResponse[] | null> { return this.parsed.get(runId) ?? null; }
     async getQuerySet(startupId: string, inputsHash: string): Promise<VisibilityQuery[] | null> {
         return this.querySets.get(`${startupId}|${inputsHash}`) ?? null;
     }
@@ -73,9 +82,9 @@ export class InMemoryVisibilityStore implements VisibilityStore {
 
 // ==================== Files ====================
 
-const safeName = (value: string): string => value.replace(/[^a-zA-Z0-9_.-]+/g, "_").replace(/^\.+/, "_");
+export const safeName = (value: string): string => value.replace(/[^a-zA-Z0-9_.-]+/g, "_").replace(/^\.+/, "_");
 
-async function readJson<T>(file: string): Promise<T | null> {
+export async function readJson<T>(file: string): Promise<T | null> {
     try {
         return JSON.parse(await fs.readFile(file, "utf-8")) as T;
     } catch (error) {
@@ -117,6 +126,35 @@ export class FileVisibilityStore implements VisibilityStore {
             if (run) runs.push(run);
         }
         return latest(runs, excludeRunId);
+    }
+
+    /** Runs are filed by startup, so a lookup by id scans the startup folders for the file ending in that id. */
+    async getRun(runId: string): Promise<StoredRun | null> {
+        const root = path.join(this.dir, "runs");
+        let folders: string[];
+        try {
+            folders = await fs.readdir(root);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+            throw error;
+        }
+        const suffix = `_${safeName(runId)}.json`;
+        for (const folder of folders) {
+            const names = await fs.readdir(path.join(root, folder));
+            for (const name of names.filter((n) => n.endsWith(suffix))) {
+                const run = await readJson<StoredRun>(path.join(root, folder, name));
+                if (run?.run_id === runId) return run;
+            }
+        }
+        return null;
+    }
+
+    async getRawResponses(runId: string): Promise<RawResponse[] | null> {
+        return readJson<RawResponse[]>(path.join(this.dir, "raw", `${safeName(runId)}.json`));
+    }
+
+    async getParsedResults(runId: string): Promise<ParsedResponse[] | null> {
+        return readJson<ParsedResponse[]>(path.join(this.dir, "parsed", `${safeName(runId)}.json`));
     }
 
     async getQuerySet(startupId: string, inputsHash: string): Promise<VisibilityQuery[] | null> {
@@ -193,6 +231,24 @@ export class MongoVisibilityStore implements VisibilityStore {
         const docs = await this.db.collection(this.names.runs).find({ startup_id: startupId }).toArray();
         const runs = docs.map(({ _id, ...rest }) => rest as unknown as StoredRun);
         return latest(runs, excludeRunId);
+    }
+
+    async getRun(runId: string): Promise<StoredRun | null> {
+        const doc = await this.db.collection(this.names.runs).findOne({ run_id: runId });
+        if (!doc) return null;
+        const { _id, ...rest } = doc;
+        return rest as unknown as StoredRun;
+    }
+
+    async getRawResponses(runId: string): Promise<RawResponse[] | null> {
+        const docs = await this.db.collection(this.names.raw).find({ run_id: runId }).toArray();
+        return docs.length === 0 ? null : docs.map(({ _id, ...rest }) => rest as unknown as RawResponse);
+    }
+
+    async getParsedResults(runId: string): Promise<ParsedResponse[] | null> {
+        const docs = await this.db.collection(this.names.parsed).find({ run_id: runId }).toArray();
+        // run_id is added on save for the index; it is not part of a ParsedResponse.
+        return docs.length === 0 ? null : docs.map(({ _id, run_id: _runId, ...rest }) => rest as unknown as ParsedResponse);
     }
 
     async getQuerySet(startupId: string, inputsHash: string): Promise<VisibilityQuery[] | null> {

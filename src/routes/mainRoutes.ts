@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { createAiVisibilityRouter } from "./aiVisibilityRoutes";
 
 const mainRouter = Router();
 
@@ -7,5 +8,7 @@ mainRouter.get("/health", () => {
         message: "API is running",
     };
 });
+
+mainRouter.use("/ai-visibility", createAiVisibilityRouter());
 
 export default mainRouter;

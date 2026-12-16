@@ -306,3 +306,27 @@ test("a heading's section stops at the next heading, so another entry's wording 
     const result = parseResponse(raw({ response_text: text }), parseCtx());
     assert.equal(result.framing, "neutral_listing");
 });
+
+// ---- description extraction: only sentences that describe the product (real Canva answers, 2026-12-16) ----
+
+const occurrencesOf = (text: string, name: string) =>
+    [...text.matchAll(new RegExp(name, "g"))].map((m) => ({ index: m.index ?? 0, length: name.length, text: name, corroborated: true }));
+
+test("pricing, founding and funding sentences and 'Name:' labels are never taken as the product description", () => {
+    const text = [
+        "Canva offers a tiered pricing structure that ranges from a free version to paid subscriptions for individuals and teams.",
+        "Canva was founded in 2013 by Melanie Perkins, Cliff Obrecht, and Cameron Adams.",
+        "Canva has raised funding at a high valuation.",
+        'Canva: The "All-in-One" Content Machine',
+        "Canva is a graphic design platform that helps non-designers create visual content.",
+    ].join("\n");
+    const claims = extractClaims(text, occurrencesOf(text, "Canva"), "direct", nameVariants("Canva", []));
+    assert.equal(claims.product_description?.value, "Canva is a graphic design platform that helps non-designers create visual content.");
+    assert.equal(claims.founding_year?.value, 2013, "the founding sentence still feeds its own field");
+});
+
+test("when every sentence about the product is pricing or history, no description is claimed", () => {
+    const text = "Canva offers a free plan and a Pro plan at $15 per month. Canva was founded in 2013.";
+    const claims = extractClaims(text, occurrencesOf(text, "Canva"), "direct", nameVariants("Canva", []));
+    assert.equal(claims.product_description, undefined);
+});

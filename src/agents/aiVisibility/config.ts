@@ -46,7 +46,8 @@ export interface VisibilityConfig {
     };
     weights: Record<Dimension, number>;
     accuracy_field_weights: Record<GroundTruthField, number>;
-    verdict_values: Record<Exclude<Verdict, "not_stated">, number>;
+    /** Scores of the verdicts that count toward accuracy; not_stated and unverified are left out of it. */
+    verdict_values: Record<Exclude<Verdict, "not_stated" | "unverified">, number>;
     sentiment_map: Record<Framing, number>;
     parse: {
         escalation_threshold: number;
@@ -138,7 +139,12 @@ export const DEFAULT_CONFIG: VisibilityConfig = {
     scoring: { fairness_benchmark_blend: 0.5, model_success_threshold: 0.5 },
     budget: { cost_cap_usd: 5, max_calls: 1_600 },
     cache: { ttl_ms: 24 * 60 * 60 * 1000 },
-    providers: { gemini: FREE_TIER_PROVIDER },
+    providers: {
+        gemini: FREE_TIER_PROVIDER,
+        // Only used when AI_VISIBILITY_GROUNDED=true. Free-tier search grounding has its own, smaller quota (and is
+        // not offered for every model), so it is spaced out further and runs one call at a time.
+        gemini_grounded: { ...FREE_TIER_PROVIDER, requests_per_minute: 6, concurrency: 1 },
+    },
     serpapi: { max_queries: 10, results_per_query: 10, timeout_ms: 15_000 },
     surfaces: {
         fetch_timeout_ms: 10_000,
@@ -191,7 +197,7 @@ export type DeepPartial<T> = { [K in keyof T]?: T[K] extends Record<string, unkn
 const isPlainObject = (v: unknown): v is Record<string, unknown> =>
     typeof v === "object" && v !== null && !Array.isArray(v);
 
-function mergeDeep<T>(base: T, overrides: unknown): T {
+export function mergeDeep<T>(base: T, overrides: unknown): T {
     if (!isPlainObject(base) || !isPlainObject(overrides)) return (overrides === undefined ? base : overrides) as T;
     const out: Record<string, unknown> = { ...base };
     for (const [key, value] of Object.entries(overrides)) {
