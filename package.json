@@ -6,6 +6,8 @@
   "scripts": {
     "test:business-model": "node --require dotenv/config --require ts-node/register src/tests/test_agent.ts",
     "test:business-model-unit": "node --require ts-node/register --test src/tests/businessModel/*.test.ts",
+    "test:traction-unit": "node --require dotenv/config --require ts-node/register --test src/tests/traction/*.test.ts",
+    "test:traction-integration": "node --require dotenv/config --require ts-node/register --test src/tests/traction/*.integration.test.ts",
     "test:ai-visibility-tools": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.test.ts src/tests/aiVisibility/tools/generateQueries.test.ts src/tests/aiVisibility/tools/calculateVisibilityScore.test.ts src/tests/aiVisibility/tools/assembleReport.test.ts src/tests/aiVisibility/tools/benchmarkCompetitors.test.ts src/tests/aiVisibility/tools/compareLongitudinalRuns.test.ts src/tests/aiVisibility/tools/executeAIQueries.test.ts src/tests/aiVisibility/tools/parseAIResponse.test.ts src/tests/aiVisibility/tools/persistVisibilityRun.test.ts src/services/persistence/visibilityRunRepository.test.ts",
     "test:ai-visibility-agent": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.test.ts",
     "test:ai-visibility-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/aiVisibilityAgent.live.test.ts",
@@ -32,6 +34,7 @@
     "@typegoose/typegoose": "^13.1.0",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "google-play-scraper": "^10.1.4",
     "langchain": "^1.6.11",
     "mongoose": "^9.1.6",
     "pdf-parse-fork": "^1.2.0",
