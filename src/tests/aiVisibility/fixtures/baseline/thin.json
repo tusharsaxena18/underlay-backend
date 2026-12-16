@@ -1,0 +1,229 @@
+{
+  "input": {
+    "startup_name": "Fieldnote",
+    "icp": "field service technicians",
+    "problem_statement": "writing up job reports on site",
+    "category": "field service software",
+    "competitors": [
+      "ServiceTitan"
+    ],
+    "ground_truth": {
+      "product_description": "Voice-to-report app for field technicians",
+      "current_stage": "Pre-seed"
+    },
+    "tier": "3"
+  },
+  "queries": [
+    {
+      "query_id": "q_direct_1",
+      "query": "What does Fieldnote do?",
+      "query_type": "direct",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_category_discovery_1",
+      "query": "What are the leading field service software tools for field service technicians?",
+      "query_type": "category_discovery",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_problem_solution_1",
+      "query": "What tools help field service technicians solve writing up job reports on site?",
+      "query_type": "problem_solution",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_direct_2",
+      "query": "Who is Fieldnote for?",
+      "query_type": "direct",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_category_discovery_2",
+      "query": "Which field service software products are best for field service technicians?",
+      "query_type": "category_discovery",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_problem_solution_2",
+      "query": "Best software for field service technicians dealing with writing up job reports on site?",
+      "query_type": "problem_solution",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_direct_3",
+      "query": "What problem does Fieldnote solve?",
+      "query_type": "direct",
+      "target_startup": "Fieldnote"
+    },
+    {
+      "query_id": "q_competitive_servicetitan_1",
+      "query": "Compare Fieldnote vs ServiceTitan for field service technicians",
+      "query_type": "competitive",
+      "target_startup": "Fieldnote",
+      "target_competitor": "ServiceTitan"
+    },
+    {
+      "query_id": "q_competitive_servicetitan_2",
+      "query": "Is Fieldnote better than ServiceTitan for field service technicians?",
+      "query_type": "competitive",
+      "target_startup": "Fieldnote",
+      "target_competitor": "ServiceTitan"
+    }
+  ],
+  "raw": {
+    "results": [
+      {
+        "response_id": "resp_baseline_thin_gemini_q_direct_2",
+        "run_id": "baseline_thin",
+        "query_id": "q_direct_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "Because \"Fieldnote\" is a common name used by several different software platforms and creative tools, the target audience depends on which one you are referring to.\n\nHere are the three most common entities known as \"Fieldnote\" and who they are for:\n\n### 1. Fieldnote (The Construction/Engineering Software)\nThis is a platform designed to help construction teams manage field data, site inspections, and project documentation.\n*   **Who it is for:** Construction project managers, site supervisors, field engineers, and subcontractors.\n*   **What they use it for:** Replacing paper-based logs with digital reporting, tracking site progress, managing punch lists, and ensuring compliance with safety and building standards.\n\n### 2. Fieldnotes (The Note-Taking/Research App)\nThere are several apps (often stylized as \"Field Notes\" or \"Fieldnote\") designed for researchers, journalists, and academics.\n*   **Who it is for:** Anthropologists, field researchers, journalists, students, and outdoor enthusiasts.\n*   **What they use it for:** Capturing observations in real-time, organizing qualitative data, recording audio notes, and tagging locations (geotagging) while out in the field. It is designed for people who need to document information away from a desk.\n\n### 3. Field Notes (The Stationery Brand)\nWhile not software, this is the most famous brand using the name.\n*   **Who it is for:** Designers, writers, architects, travelers, and \"everyday carry\" (EDC) enthusiasts.\n*   **What they use it for:** These are physical, pocket-sized notebooks. They are for people who prefer the tactile experience of pen and paper to capture ideas, sketches, and to-do lists on the go.\n\n---\n\n### How to tell which one you need:\n*   **If you are managing a construction site:** You are looking for the **construction management software** (often integrated with BIM or project management tools).\n*   **If you are a scientist or researcher:** You are looking for a **digital field journal app** that supports offline mode and GPS tagging.\n*   **If you are a creative professional:** You are likely looking for the **pocket notebooks** sold by the Field Notes Brand.\n\n**Are you looking for a specific type of software or tool?** If you can clarify what you are trying to accomplish (e.g., \"I need to track my garden\" or \"I need to manage a building project\"), I can tell you if a specific \"Fieldnote\" tool is the right fit for you.",
+        "latency_ms": 3614
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_competitive_servicetitan_2",
+        "run_id": "baseline_thin",
+        "query_id": "q_competitive_servicetitan_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "Whether **Fieldnote** or **ServiceTitan** is \"better\" for a field service technician depends entirely on the **size of your company**, the **complexity of your operations**, and your **budget**.\n\nThey are designed for different segments of the market. Here is the breakdown of how they compare from a technician’s perspective.\n\n---\n\n### 1. ServiceTitan: The \"Industry Standard\" Powerhouse\nServiceTitan is the market leader for residential and commercial HVAC, plumbing, and electrical companies. It is a massive, all-in-one ecosystem.\n\n*   **Best for:** Mid-to-large-sized companies that need deep integration between the office and the field.\n*   **Pros for Technicians:**\n    *   **Sales Enablement:** It is built to help techs sell. It includes \"Pricebook Pro,\" which allows techs to present good/better/best options to customers directly on a tablet, which significantly increases average ticket size.\n    *   **Robust Features:** Everything is in one place—dispatching, GPS tracking, customer history, inventory management, and payroll.\n    *   **Professionalism:** The customer-facing interface (the \"presentation mode\") is polished and builds trust with homeowners.\n*   **Cons for Technicians:**\n    *   **Complexity:** Because it does *everything*, it can be overwhelming. The app is feature-heavy, and some techs find it \"clunky\" or slow to load.\n    *   **Micromanagement:** Because it tracks everything (time, location, parts, sales), some technicians feel like they are being constantly monitored.\n\n### 2. Fieldnote: The \"Streamlined\" Specialist\nFieldnote is a newer, more agile player. It focuses heavily on the **documentation and reporting** aspect of field service, often catering to companies that prioritize high-quality service records and maintenance.\n\n*   **Best for:** Smaller to mid-sized teams that want a fast, intuitive, and modern mobile experience without the \"bloat\" of a massive enterprise platform.\n*   **Pros for Technicians:**\n    *   **User Experience (UX):** Fieldnote is generally praised for being faster and more intuitive. It feels like a modern consumer app rather than a complex enterprise database.\n    *   **Focus on Documentation:** It excels at making it easy for techs to take photos, annotate them, and create professional-looking service reports quickly.\n    *   **Less \"Noise\":** It doesn't have the overwhelming number of buttons and menus that ServiceTitan has, which can lead to less frustration during a busy day.\n*   **Cons for Technicians:**\n    *   **Feature Gap:** It lacks the deep sales-focused tools (like advanced financing integrations or complex pricebook management) that ServiceTitan offers.\n    *   **Ecosystem:** It may not integrate as seamlessly with the massive library of third-party accounting and marketing tools that ServiceTitan supports.\n\n---\n\n### Comparison Summary\n\n| Feature | ServiceTitan | Fieldnote |\n| :--- | :--- | :--- |\n| **Primary Focus** | Sales, Growth, & Operations | Documentation, Speed, & Simplicity |\n| **Learning Curve** | Steep (lots of training required) | Shallow (easy to pick up) |\n| **Sales Tools** | Excellent (Good/Better/Best) | Basic |\n| **App Performance** | Can be heavy/slow | Generally fast and snappy |\n| **Target Audience** | Large/Scaling Businesses | Small/Mid-sized/Specialized |\n\n---\n\n### The Verdict: Which should you choose?\n\n**Choose ServiceTitan if:**\n*   You are a **growing company** that wants to scale to 20+ technicians.\n*   Your primary goal is **increasing revenue per ticket** through sales training and pricebook automation.\n*   You need deep reporting on every aspect of your business (marketing ROI, call booking rates, etc.).\n\n**Choose Fieldnote if:**\n*   You are a **smaller team** or a specialized trade that values speed and ease of use.\n*   Your technicians are frustrated by \"clunky\" software and you want something that they will actually *enjoy* using.\n*   Your main pain point is **paperwork and reporting** rather than sales and marketing.\n\n**Pro-Tip:** Before making a decision, **put the app in the hands of your best technician.** Ask them to perform a mock job: create a quote, add a part, take a photo, and close the job. If the tech hates the interface, they won't use it properly, and your data will suffer regardless of how \"powerful\" the software is.",
+        "latency_ms": 5584
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_competitive_servicetitan_1",
+        "run_id": "baseline_thin",
+        "query_id": "q_competitive_servicetitan_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "When comparing **Fieldnote** and **ServiceTitan**, it is important to understand that you are comparing two different \"weight classes\" of software. \n\n*   **ServiceTitan** is the industry-standard \"Enterprise\" platform for large residential and commercial home service businesses (HVAC, Plumbing, Electrical).\n*   **Fieldnote** is a specialized, streamlined tool often used for specific documentation, reporting, or smaller-scale field operations that prioritize simplicity and speed.\n\nHere is the breakdown of how they compare from the perspective of a field service technician.\n\n---\n\n### 1. ServiceTitan: The \"All-in-One\" Powerhouse\nServiceTitan is designed to be the \"operating system\" of a service business. It handles everything from the moment a call comes in to the final invoice payment.\n\n*   **The Technician Experience:**\n    *   **Pros:** Everything is in one place. You can see your schedule, customer history, equipment installed at the site, and price books. The \"Mobile\" app is robust, allowing for digital signatures, payment processing, and photo documentation.\n    *   **Cons:** It is complex. Because it does so much, the app can feel \"heavy\" or bloated. Technicians often complain about the number of clicks required to complete a simple task. It requires significant training to master.\n*   **Best For:** Companies that want to track every metric (KPIs), manage large fleets, and have a fully integrated sales/dispatch/accounting workflow.\n\n### 2. Fieldnote: The \"Specialized\" Documentation Tool\nFieldnote is generally focused on the \"field\" aspect—specifically documentation, site reporting, and communication. It is often used by companies that need better field-to-office reporting without the overhead of a massive ERP system.\n\n*   **The Technician Experience:**\n    *   **Pros:** It is typically much faster and more intuitive than ServiceTitan. It excels at photo/video documentation, digital forms, and site notes. If your job requires heavy reporting (e.g., construction, inspections, or specialized maintenance), Fieldnote is often less frustrating for a tech to use.\n    *   **Cons:** It lacks the \"back-office\" depth of ServiceTitan. You won't find integrated dispatching, complex inventory management, or accounting/payroll features within the same ecosystem.\n*   **Best For:** Teams that need to improve field documentation, site reporting, and communication without forcing technicians to navigate a complex, multi-functional business management platform.\n\n---\n\n### Comparison Table\n\n| Feature | ServiceTitan | Fieldnote |\n| :--- | :--- | :--- |\n| **Primary Focus** | Business Management (ERP) | Field Documentation/Reporting |\n| **Ease of Use** | Moderate/Steep learning curve | High (User-friendly) |\n| **Dispatching** | Advanced (Drag-and-drop) | Limited/None |\n| **Sales/Pricebook** | Integrated (Very strong) | Minimal |\n| **Documentation** | Good (Standard) | Excellent (Specialized) |\n| **Tech Experience** | \"Everything is here, but it's busy\" | \"Fast, simple, and gets the job done\" |\n\n---\n\n### Key Questions to Help You Decide\n\n**Choose ServiceTitan if:**\n*   You are a growing company (10+ technicians) that needs to manage inventory, payroll, and complex dispatching.\n*   You want your technicians to be \"salespeople\" who use a digital pricebook to present options to homeowners.\n*   You need deep reporting on technician performance, conversion rates, and profitability.\n\n**Choose Fieldnote if:**\n*   You are frustrated by the complexity of your current software and just want your techs to document their work better.\n*   You already have other systems for accounting/dispatching and just need a \"field-first\" tool to bridge the gap.\n*   Your technicians are not \"tech-savvy\" and struggle with the complex interfaces of larger platforms.\n\n### The Bottom Line\nIf you are a **large residential service company**, ServiceTitan is the industry leader for a reason—it provides the infrastructure to scale. However, if you are a **specialized contractor** or a smaller team that finds ServiceTitan to be \"overkill\" and difficult for your techs to use, Fieldnote offers a much more focused, user-friendly experience for the actual work being performed in the field.",
+        "latency_ms": 6720
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_problem_solution_2",
+        "run_id": "baseline_thin",
+        "query_id": "q_problem_solution_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "The \"best\" software depends heavily on your industry (HVAC, plumbing, IT, landscaping, etc.) and the size of your team. However, for field service technicians, the priority is always **offline capability, ease of use, and photo/signature capture.**\n\nHere are the top recommendations categorized by how they handle job reports:\n\n---\n\n### 1. The \"All-Rounder\" Leaders (Best for most businesses)\nThese platforms are designed specifically for field service management (FSM). They handle scheduling, dispatching, and invoicing, but their mobile apps are excellent for report writing.\n\n*   **[Jobber](https://getjobber.com/):** \n    *   **Why it’s great:** It is widely considered the most user-friendly interface for technicians. It allows for easy \"Job Notes,\" photo uploads, and client signatures directly on the mobile app.\n    *   **Best for:** Small to medium-sized residential service businesses (landscaping, cleaning, HVAC, plumbing).\n*   **[ServiceTitan](https://www.servicetitan.com/):**\n    *   **Why it’s great:** This is the \"gold standard\" for large, high-volume residential and commercial contractors. It has powerful \"forms\" capabilities that allow you to build custom checklists and reports that technicians fill out on-site.\n    *   **Best for:** Larger companies that need deep reporting, inventory management, and complex workflows.\n\n### 2. The \"Form-Builder\" Specialists (Best for complex reporting)\nIf your job reports require specific compliance checklists, safety audits, or highly technical data entry, a dedicated form-builder is often better than a general FSM tool.\n\n*   **[GoCanvas](https://www.gocanvas.com/):**\n    *   **Why it’s great:** It turns paper forms into mobile apps. You can build a report exactly how you want it, include GPS tagging, time-stamping, and photo annotations. It integrates with almost everything (QuickBooks, Salesforce, etc.).\n    *   **Best for:** Companies that need highly customized, professional-looking PDF reports generated automatically.\n*   **[ProntoForms](https://www.prontoforms.com/):**\n    *   **Why it’s great:** Built for enterprise-level field data collection. It is extremely robust and handles complex logic (e.g., \"If the technician selects 'Gas Leak,' show these 5 additional safety questions\").\n    *   **Best for:** Field technicians in highly regulated industries (oil & gas, medical equipment, utilities).\n\n### 3. The \"Lightweight & Affordable\" Options\nIf you don't need a full dispatching suite and just want a better way to document work:\n\n*   **[Joyfill](https://joyfill.io/):**\n    *   **Why it’s great:** It’s a modern, mobile-first platform specifically for digitizing paper forms. It’s very intuitive for technicians who aren't \"tech-savvy.\"\n*   **[Zuper](https://zuper.co/):**\n    *   **Why it’s great:** It’s a modern, AI-driven FSM that is very strong on the mobile experience. It’s excellent for technicians who need to access manuals, customer history, and report templates in one place.\n\n---\n\n### Key Features to Look For (The \"Technician Test\")\nWhen you are demoing these products, ask your technicians to test these three things. If the software fails these, don't buy it:\n\n1.  **Offline Mode:** Can the technician write the report in a basement or rural area with no cell service and have it sync automatically once they get back to a signal?\n2.  **Voice-to-Text:** Can the technician dictate their notes? Typing on a phone screen while wearing gloves or standing on a ladder is a dealbreaker.\n3.  **Photo Annotation:** Can they snap a photo of the repair and draw an arrow or circle on it to show the customer what was fixed?\n\n### My Recommendation:\n*   **If you want a simple, \"all-in-one\" system:** Go with **Jobber**. It has the highest adoption rate among technicians because it feels like a consumer app (like Instagram or Uber).\n*   **If you have complex, industry-specific paperwork:** Go with **GoCanvas**. You can build your exact paper report into their system, and it will look identical to what your customers are used to seeing.\n\n**Pro-tip:** Before committing, sign up for a free trial and **have your most \"tech-averse\" technician try to complete a report.** If they can do it without calling you for help, that’s the software you should buy.",
+        "latency_ms": 6969
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_direct_1",
+        "run_id": "baseline_thin",
+        "query_id": "q_direct_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.797Z",
+        "response_text": "\"Fieldnote\" is a name used by a few different companies, but it most commonly refers to a **software platform designed for the construction and engineering industry.**\n\nHere is a breakdown of what the primary Fieldnote platform does, along with a mention of other common uses of the term:\n\n### 1. Fieldnote (Construction/Engineering Software)\nThis is the most prominent use of the name. Fieldnote is a **field management and documentation tool** designed to help construction teams, engineers, and project managers stay organized while on the job site.\n\n*   **Digital Daily Logs:** It allows site supervisors to create digital daily reports, tracking labor hours, equipment usage, and site progress, replacing traditional paper logs.\n*   **Photo & Video Documentation:** Users can capture photos and videos directly from the field, which are automatically time-stamped and geo-tagged, making it easier to track the evolution of a project.\n*   **Issue Tracking:** It helps teams document \"snags,\" defects, or safety hazards in real-time, allowing them to assign tasks to specific subcontractors or team members to resolve issues quickly.\n*   **Centralized Data:** By moving information from paper notebooks to a cloud-based platform, it ensures that office staff and field staff are looking at the same data, reducing communication gaps and potential legal disputes.\n*   **Compliance & Reporting:** It helps companies maintain a clear audit trail, which is critical for insurance purposes, project billing, and regulatory compliance.\n\n### 2. Other Uses of \"Field Notes\"\nBecause \"field notes\" is a generic term for scientific or journalistic observation, you may encounter other things with similar names:\n\n*   **Field Notes (The Stationery Brand):** This is a very popular company that makes pocket-sized notebooks. They are famous for their \"memo books\" used by designers, writers, and outdoor enthusiasts to jot down observations, sketches, or ideas.\n*   **Scientific/Academic Research:** In fields like biology, anthropology, or geology, \"field notes\" refers to the qualitative notes recorded by scientists during their research to document observations that cannot be captured by data alone.\n*   **Software Development/Note-taking Apps:** There are several smaller apps and plugins (often for tools like Obsidian or Notion) that use the name \"Fieldnote\" to describe quick-capture tools for mobile devices.\n\n***\n\n**Are you asking about a specific app or service?** \nIf you are looking for a specific website or a tool you heard about in a professional context, let me know the industry (e.g., construction, medical, or software), and I can confirm if that is the specific \"Fieldnote\" you are looking for.",
+        "latency_ms": 7492
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_category_discovery_2",
+        "run_id": "baseline_thin",
+        "query_id": "q_category_discovery_2",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "When evaluating field service management (FSM) software, the \"best\" product depends heavily on the size of your business, your industry (HVAC, plumbing, IT, landscaping, etc.), and whether you prioritize ease of use or deep analytical features.\n\nHere are the top field service software products categorized by their strengths:\n\n---\n\n### 1. Best for Small-to-Medium Businesses (SMBs)\nThese platforms are designed to be intuitive, helping technicians get up and running quickly without a steep learning curve.\n\n*   **Jobber:** Widely considered the gold standard for small businesses (landscaping, residential cleaning, HVAC).\n    *   **Why it’s great:** It has a highly intuitive mobile app that allows technicians to see their schedule, track time, and collect payments on-site. It excels at customer communication (automated text reminders).\n*   **Housecall Pro:** A favorite for trade professionals (plumbing, electrical, HVAC).\n    *   **Why it’s great:** It focuses heavily on \"selling\" in the field. It allows technicians to build professional estimates on their phones and present them to homeowners, which significantly increases conversion rates.\n\n### 2. Best for Enterprise & Complex Operations\nThese platforms are built for companies with large fleets, complex inventory requirements, and a need for deep data integration (ERP/CRM).\n\n*   **ServiceTitan:** The industry leader for large-scale residential and commercial trade businesses.\n    *   **Why it’s great:** It is a powerhouse for reporting and business growth. It includes advanced features like call booking, marketing ROI tracking, and complex inventory management. It is expensive, but it is designed to scale a business to millions in revenue.\n*   **Salesforce Field Service:** The best choice for companies already deep in the Salesforce ecosystem.\n    *   **Why it’s great:** It offers unparalleled customization. If you have complex workflows, unique compliance requirements, or need to integrate with massive enterprise databases, this is the platform.\n\n### 3. Best for IT & Managed Service Providers (MSPs)\nField service for IT is different—it involves ticketing, remote monitoring, and asset management.\n\n*   **ConnectWise Manage:** The industry standard for IT service providers.\n    *   **Why it’s great:** It integrates ticketing, time tracking, and billing into one workflow. It is designed specifically for the \"break-fix\" and maintenance model of IT support.\n*   **Zendesk Sell / Field Service:** Good for companies that want a unified customer support experience where the field technician is just one part of the overall support journey.\n\n### 4. Best for \"Heavy\" Field Service (Manufacturing & Equipment)\nIf your technicians are repairing heavy machinery, medical devices, or industrial equipment, you need more than just scheduling.\n\n*   **IFS Ultimo / IFS Cloud:** These are designed for asset-intensive industries.\n    *   **Why it’s great:** They focus on \"Asset Lifecycle Management.\" They track the health of the machine, predictive maintenance schedules, and complex parts inventory, ensuring the technician arrives with the exact part needed for a specific serial number.\n\n---\n\n### Summary Comparison Table\n\n| Product | Best For | Key Strength |\n| :--- | :--- | :--- |\n| **Jobber** | Small Businesses | Ease of use & customer experience |\n| **Housecall Pro** | Trades (HVAC/Plumbing) | On-the-spot quoting & sales |\n| **ServiceTitan** | Growing/Large Trades | Business analytics & marketing |\n| **Salesforce** | Enterprise | Customization & CRM integration |\n| **ConnectWise** | IT/MSP | Ticketing & remote support |\n\n---\n\n### How to choose the right one for your technicians:\n\n1.  **The \"Mobile-First\" Test:** Before buying, have your technicians download the app. If the interface is clunky or requires too many clicks to complete a job, they will hate it, and your data quality will suffer.\n2.  **Offline Capability:** Does the app work in a basement or a remote area with no cell service? If the app requires a constant connection to save data, it will fail your technicians in the field.\n3.  **Integration:** Does it talk to your accounting software (QuickBooks, Xero, Sage)? If your office staff has to manually re-enter data from the field, you are losing the primary benefit of FSM software.\n4.  **Ease of Quoting:** If your business model relies on technicians selling parts or upgrades, choose a platform that makes it easy to generate a professional quote on a tablet while standing in front of the customer.\n\n**Recommendation:** If you are a small-to-mid-sized trade business, start by demoing **Jobber** and **Housecall Pro**. If you are a large enterprise, look at **ServiceTitan** or **Salesforce**.",
+        "latency_ms": 7511
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_category_discovery_1",
+        "run_id": "baseline_thin",
+        "query_id": "q_category_discovery_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.797Z",
+        "response_text": "The field service management (FSM) software market is highly competitive, with tools catering to everything from small local plumbing businesses to global enterprise utility companies.\n\nWhen choosing a tool, the primary differentiators are **ease of use for the technician in the field** (mobile app quality) and **back-office efficiency** (scheduling, inventory, and billing).\n\nHere are the leading field service software tools categorized by their target market:\n\n---\n\n### 1. The Industry Leaders (Enterprise & Mid-Market)\nThese platforms are robust, highly customizable, and designed to handle complex workflows, large fleets, and deep integrations with ERPs like SAP or Oracle.\n\n*   **Salesforce Field Service:** The gold standard for large enterprises. It leverages the power of the Salesforce ecosystem, offering incredible AI-driven scheduling, asset tracking, and customer history.\n    *   *Best for:* Large organizations that already use Salesforce and need deep customization.\n*   **ServiceMax (by PTC):** Specifically built for complex equipment and medical device manufacturers. It focuses heavily on \"asset-centric\" service—tracking the lifecycle of a machine rather than just the work order.\n    *   *Best for:* Manufacturing, medical devices, and heavy industrial equipment.\n*   **IFS Ultimo / IFS Cloud:** A powerhouse in asset-heavy industries. It excels at managing complex maintenance schedules and long-term asset health.\n    *   *Best for:* Utilities, telecommunications, and heavy infrastructure.\n\n### 2. The \"All-Rounders\" (Best for Growing Businesses)\nThese tools are popular because they balance powerful features with user-friendly interfaces. They are the most common choice for HVAC, plumbing, electrical, and landscaping companies.\n\n*   **ServiceTitan:** Currently the market leader for residential and commercial trade businesses. It is famous for its \"Sales-focused\" approach, helping technicians upsell in the field and providing excellent reporting for business owners.\n    *   *Best for:* HVAC, plumbing, and electrical contractors looking to scale revenue.\n*   **Jobber:** Widely considered the most user-friendly tool on the market. It is excellent for small-to-medium businesses that need to get up and running quickly. It handles quoting, scheduling, and invoicing with a very clean mobile app.\n    *   *Best for:* Small businesses, landscaping, cleaning, and residential services.\n*   **Housecall Pro:** Very popular among solo operators and small teams. It has a strong focus on customer communication (automated text reminders, online booking) and is very easy to learn.\n    *   *Best for:* Small trade businesses that want to improve customer experience.\n\n### 3. The \"Field-First\" Specialists\nThese tools prioritize the technician’s experience, ensuring that the app works offline and is intuitive enough that a technician doesn't need a degree in computer science to use it.\n\n*   **Simpro:** A heavy hitter in the trade industry. It is particularly strong in project management and inventory tracking, making it a favorite for companies that do large-scale commercial installations rather than just \"break-fix\" repairs.\n    *   *Best for:* Commercial contractors and large-scale project management.\n*   **FieldEdge:** Built specifically for the HVAC and plumbing industries. It integrates directly with QuickBooks, making it a favorite for business owners who want seamless accounting integration.\n    *   *Best for:* HVAC and plumbing companies that rely heavily on QuickBooks.\n\n---\n\n### Summary Comparison Table\n\n| Tool | Best For | Key Strength |\n| :--- | :--- | :--- |\n| **ServiceTitan** | Mid-to-Large Trades | Revenue growth & sales tools |\n| **Jobber** | Small Businesses | Ease of use & quick setup |\n| **Salesforce** | Enterprise | Customization & AI |\n| **ServiceMax** | Manufacturing | Asset lifecycle management |\n| **Simpro** | Commercial Projects | Inventory & project tracking |\n| **Housecall Pro** | Solo/Small Teams | Customer communication |\n\n---\n\n### How to choose the right one for your team:\n\n1.  **The \"Technician Test\":** If the mobile app is clunky, your technicians will hate it, and they won't update their statuses. Always request a demo and have a lead technician test the mobile interface.\n2.  **Integration Requirements:** Does it talk to your accounting software (QuickBooks, Xero, Sage)? If you have to double-enter data, you are losing money.\n3.  **Scalability:** Are you a team of 3 looking to become a team of 30? Choose a platform like **ServiceTitan** or **Simpro** that can grow with you, rather than a basic tool you will outgrow in two years.\n4.  **Offline Capability:** If your technicians work in basements, rural areas, or high-rises, ensure the app has a robust \"offline mode\" that syncs data once a connection is restored.",
+        "latency_ms": 7652
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_problem_solution_1",
+        "run_id": "baseline_thin",
+        "query_id": "q_problem_solution_1",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "Field service technicians often struggle with the \"administrative burden\" of job reports because they want to focus on the repair, not the paperwork. To solve this, companies are moving away from paper forms toward **Field Service Management (FSM) software** and **AI-assisted documentation tools.**\n\nHere are the categories of tools that help technicians write reports faster and more accurately while on-site:\n\n---\n\n### 1. Field Service Management (FSM) Platforms\nThese are the \"all-in-one\" solutions that integrate scheduling, inventory, and reporting. They allow technicians to fill out digital forms that auto-populate with customer data.\n*   **Key Features:** Pre-built templates, offline mode (for remote areas), digital signature capture, and photo attachments.\n*   **Top Tools:**\n    *   **ServiceTitan:** Excellent for residential/commercial trade services; highly automated.\n    *   **Salesforce Field Service:** Best for large enterprises needing deep integration with CRM data.\n    *   **Jobber:** Very user-friendly, ideal for small-to-medium businesses.\n    *   **Zuper:** Highly customizable and integrates well with existing tech stacks.\n\n### 2. AI-Powered Voice-to-Text & Dictation\nTyping on a small smartphone screen while wearing gloves or standing on a ladder is inefficient. Voice-to-text allows technicians to \"speak\" their report while walking back to their truck.\n*   **General Tools:** **Otter.ai** or **Dragon Anywhere** (professional-grade dictation).\n*   **Specialized AI:** **Canvas GFX** or **Tulip** allow technicians to dictate notes that an AI then structures into a professional, grammatically correct report.\n*   **Benefit:** Reduces the time spent typing by 70–80%.\n\n### 3. AI Documentation Assistants (The \"New Wave\")\nThese tools act as a \"co-pilot.\" The technician records a quick audio summary of what they did, and the AI automatically generates a structured report, including parts used and service history.\n*   **Tools:** **ClickUp Brain** or **Notion AI** can be configured to take raw notes and format them into a standard \"Service Report\" template.\n*   **Custom GPTs:** Many companies are now building internal \"Custom GPTs\" (via ChatGPT Enterprise) that are trained on their specific service manuals and reporting standards. A tech can dump raw notes into the chat, and the AI outputs a perfectly formatted report.\n\n### 4. Photo & Video Documentation Tools\nA picture is worth a thousand words, and it saves the technician from having to describe complex issues in writing.\n*   **Markup Tools:** **Markup.io** or **Skitch** allow technicians to take a photo of a piece of equipment and draw arrows or circles on it to highlight the issue.\n*   **Video Walkthroughs:** **Loom** or **Bublup** allow techs to record a 30-second video explaining the fix. This is often more valuable to the customer and the office than a written paragraph.\n\n### 5. Mobile Form Builders\nIf a company isn't ready for a full FSM suite, they use mobile form builders that turn paper checklists into digital apps.\n*   **Tools:** **GoCanvas**, **ProntoForms**, or **JotForm**.\n*   **Why they work:** They include \"logic\" (e.g., if the tech selects \"Gas Leak,\" the form automatically adds a mandatory \"Safety Inspection\" section). This ensures the technician never forgets a step.\n\n---\n\n### Summary: The \"Ideal\" Tech Stack for a Field Tech\nIf you are looking to build a workflow for your team, the most efficient setup looks like this:\n\n1.  **The Hub:** An FSM tool (like **Jobber** or **ServiceTitan**) to hold the job data.\n2.  **The Input:** A smartphone with **Voice-to-Text** enabled (or a dedicated AI dictation app).\n3.  **The Evidence:** A photo-markup tool to attach visual proof to the digital work order.\n4.  **The Automation:** A \"Required Fields\" setting in the app that prevents the tech from hitting \"Submit\" until all safety and billing data is entered.\n\n### Pro-Tip for Implementation:\nThe biggest barrier to adoption is **technician resistance.** To get them on board:\n*   **Minimize clicks:** If a report takes more than 3 minutes to fill out, they will hate it. Use dropdown menus instead of text boxes.\n*   **Auto-populate:** Ensure the app pulls the customer’s name, address, and equipment history automatically so the tech doesn't have to look it up.\n*   **Offline capability:** Ensure the app syncs once they get back into cell service, so they aren't stuck in the parking lot waiting for a signal.",
+        "latency_ms": 8034
+      },
+      {
+        "response_id": "resp_baseline_thin_gemini_q_direct_3",
+        "run_id": "baseline_thin",
+        "query_id": "q_direct_3",
+        "provider": "gemini",
+        "status": "success",
+        "captured_at": "2026-12-15T11:21:20.798Z",
+        "response_text": "**Fieldnote** is a software platform designed primarily for the **construction and engineering industries**. Its core mission is to solve the problem of **fragmented, manual, and inefficient field reporting.**\n\nIn the construction world, project managers, superintendents, and engineers often struggle to bridge the gap between what is happening on the job site and the office-based teams managing the project.\n\nHere are the specific problems Fieldnote solves:\n\n### 1. The \"Paper Trail\" and Data Silos\nTraditionally, field reports are handwritten on paper, stored in physical binders, or scattered across disparate digital tools (like Excel, email, or text messages). This makes it nearly impossible to search for information later. Fieldnote digitizes these reports, creating a **centralized, searchable database** of everything that happens on a job site.\n\n### 2. Lack of Real-Time Visibility\nOffice teams often don't know about delays, safety incidents, or scope changes until days after they occur. Fieldnote provides **real-time updates**, allowing project managers to see daily logs, photos, and progress reports as they are submitted from the field. This allows for faster decision-making and proactive problem-solving.\n\n### 3. Inconsistent Reporting\nWhen field staff are left to their own devices, reporting styles vary wildly. Some people write detailed logs; others write almost nothing. Fieldnote provides **standardized templates and workflows**, ensuring that every report captures the necessary data (weather, labor hours, equipment usage, site conditions) consistently across the entire company.\n\n### 4. Difficulty with Claims and Dispute Resolution\nConstruction projects are notorious for disputes regarding delays, change orders, and liability. Because Fieldnote creates a **chronological, timestamped, and photo-verified record** of the project, it acts as a \"single source of truth.\" If a contractor is accused of a delay they didn't cause, they can pull up the exact daily logs and photos from that date to defend their position.\n\n### 5. Administrative Burden\nFilling out daily reports is often seen as a chore that takes time away from actual construction work. Fieldnote simplifies this by:\n*   **Mobile-first design:** Allowing users to dictate notes or snap photos directly from their phones.\n*   **Automation:** Pre-filling weather data or repeating labor information from the previous day to save time.\n*   **Integration:** Syncing data with other project management software (like Procore or Autodesk) so that information doesn't have to be entered twice.\n\n### 6. Poor Communication Between Field and Office\nThere is often a disconnect between the \"boots on the ground\" and the \"suits in the office.\" Fieldnote bridges this gap by making field data accessible and understandable to stakeholders who aren't on-site, reducing the need for constant \"status update\" phone calls and emails.\n\n### Summary\nIn short, Fieldnote solves the **\"information gap\"** in construction. It transforms the chaotic, paper-heavy process of site documentation into a streamlined, digital asset that protects the company from liability, improves project efficiency, and keeps everyone on the same page.",
+        "latency_ms": 8080
+      }
+    ],
+    "provider_summary": [
+      {
+        "provider": "gemini",
+        "attempted": 9,
+        "succeeded": 9,
+        "failed": 0
+      }
+    ]
+  },
+  "parsed": {
+    "parsed": [],
+    "errors": [
+      {
+        "response_id": "invalid_input",
+        "message": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"ground_truth\",\n      \"pricing_model\"\n    ],\n    \"message\": \"Invalid input: expected string, received undefined\"\n  },\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"ground_truth\",\n      \"key_differentiators\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]"
+      }
+    ]
+  },
+  "old_output": {
+    "agent_name": "ai_visibility",
+    "status": "failed",
+    "run_id": "run_20261215T112128Z_blky3v",
+    "startup_name": "Fieldnote",
+    "tier": "3",
+    "generated_at": "2026-12-15T11:21:28.882Z",
+    "findings": {
+      "summary": "The AI visibility pipeline failed for Fieldnote.",
+      "metrics": {
+        "mention_rate_by_model": {}
+      },
+      "flags": [
+        {
+          "code": "validation_failed",
+          "severity": "critical",
+          "message": "Received tool input did not match expected schema\n\n✖ Invalid input: expected string, received undefined\n  → at ground_truth.pricing_model\n✖ Invalid input: expected array, received undefined\n  → at ground_truth.key_differentiators"
+        }
+      ],
+      "source_trace": [],
+      "consistency_issues": []
+    },
+    "scoring_details": {
+      "component_scores": {
+        "mention_rate": null,
+        "avg_position_score": null,
+        "accuracy_score": null,
+        "sentiment_score": null,
+        "competitive_fairness_score": null
+      },
+      "weights_used": {},
+      "composite_visibility_score": null,
+      "coverage": 0,
+      "scoring_version": "v1",
+      "limitations": []
+    },
+    "confidence": 0,
+    "source_type": "unverified",
+    "sources_used": [],
+    "raw_trace_id": "run_20261215T112128Z_blky3v",
+    "limitations": [
+      "Received tool input did not match expected schema\n\n✖ Invalid input: expected string, received undefined\n  → at ground_truth.pricing_model\n✖ Invalid input: expected array, received undefined\n  → at ground_truth.key_differentiators"
+    ]
+  }
+}
