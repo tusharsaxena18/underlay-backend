@@ -112,6 +112,8 @@ export interface CachedResponse {
     model: string;
     model_version: string;
     latency_ms: number;
+    /** A cut-off answer stays marked when it is reused. */
+    truncated?: boolean;
 }
 
 /** Cross-run cache for neutral (category / problem) answers, shared between startups in the same vertical. */

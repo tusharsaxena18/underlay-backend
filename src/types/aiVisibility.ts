@@ -33,8 +33,11 @@ export type GroundTruthField = (typeof GROUND_TRUTH_FIELDS)[number];
 export const DIMENSIONS = ["mention_rate", "position", "accuracy", "sentiment", "competitive_fairness"] as const;
 export type Dimension = (typeof DIMENSIONS)[number];
 
-/** The five models the product reports on. A model that was not queried is reported as null, never as 0. */
-export const KNOWN_MODELS = ["chatgpt", "claude", "gemini", "perplexity", "grok"] as const;
+/**
+ * The models the product reports on: five commercial assistants plus two open-weights families audited for free through Groq
+ * (gpt-oss by default, Qwen as an option). A model that was not queried is reported as null, never as 0.
+ */
+export const KNOWN_MODELS = ["chatgpt", "claude", "gemini", "perplexity", "grok", "gpt_oss", "qwen"] as const;
 
 export const SURFACES = ["website", "g2", "linkedin", "product_hunt", "press"] as const;
 export type Surface = (typeof SURFACES)[number];
@@ -93,6 +96,8 @@ export interface RawResponse {
     latency_ms: number;
     cost_usd: number;
     cached: boolean;
+    /** Present (true) only when the answer was cut off at the provider's length cap. */
+    truncated?: boolean;
     error_code?: string;
     error_message?: string;
 }

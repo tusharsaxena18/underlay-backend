@@ -3,10 +3,12 @@
 // providers, storage and optional integrations can be swapped without touching the pipeline.
 import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import type { BaseCheckpointSaver } from "@langchain/langgraph";
-import { createGeminiModel } from "../../../services/gemini";
+import { DEFAULT_GROQ_AUDIT_MODEL, DEFAULT_GROQ_HELPER_MODEL, hasGroqKey } from "../../../services/groq";
+import { createHelperModel, groqHelperModelName, helperModelWanted } from "../../../services/llm";
 import { FileVisibilityStore, type VisibilityStore } from "../../../services/persistence/visibilityStore";
 import { resolveConfig, type DeepPartial, type VisibilityConfig } from "../config";
 import { createGeminiProviderClient } from "../providers/gemini";
+import { createGroqProviderClient } from "../providers/groq";
 import { realSleep, type ResponseCache, type Sleep } from "../providers/runtime";
 import type { ProviderClient } from "../providers/types";
 import type { BenchmarkInput, BenchmarkOutput } from "../tools/benchmarkCompetitors";
@@ -75,13 +77,38 @@ function defaultGeminiProviders(): ProviderClient[] {
     return providers;
 }
 
+const auditsOpenModel = (): boolean => process.env.AI_VISIBILITY_OPEN_MODEL === "true" && hasGroqKey();
+
+/** Gemini when its keys are set; Qwen (via Groq) as well when AI_VISIBILITY_OPEN_MODEL=true and a Groq key is set. */
+function defaultProviders(): ProviderClient[] {
+    const providers = hasGeminiKeys() ? defaultGeminiProviders() : [];
+    if (auditsOpenModel()) providers.push(createGroqProviderClient());
+    return providers;
+}
+
+/**
+ * Helper calls and measured calls are rate-limited separately (the helper throttle and the audit's dispatcher), each sized to
+ * one model's free quota. On the same model they would together exceed it, so that setup is refused before any call is made.
+ */
+function assertSeparateGroqModels(): void {
+    const helper = groqHelperModelName();
+    if (helper === null || !auditsOpenModel()) return;
+    const audited = process.env.GROQ_AUDIT_MODEL || DEFAULT_GROQ_AUDIT_MODEL;
+    const same = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase();
+    if (same(helper, audited)) {
+        throw new Error(`GROQ_HELPER_MODEL and GROQ_AUDIT_MODEL are the same model ("${audited}"): they would share one free quota and fail each other's calls. Use a different helper model (default ${DEFAULT_GROQ_HELPER_MODEL}).`);
+    }
+}
+
 export function createAuditDeps(options: AuditOptions = {}): AuditDeps {
     const config = resolveConfig(options.config);
-    const geminiAvailable = hasGeminiKeys();
-    const model = options.model ?? (geminiAvailable ? createGeminiModel(process.env.AI_VISIBILITY_MODEL) : undefined);
+    // Only when both the helper and the audited model come from the environment; an injected one cannot collide.
+    if (options.providers === undefined && options.model === undefined) assertSeparateGroqModels();
+    // Re-reads and paraphrases are helper work: LLM_HELPER_PROVIDER can move them off the Gemini quota the audit measures with.
+    const model = options.model ?? (helperModelWanted(hasGeminiKeys()) ? createHelperModel(process.env.AI_VISIBILITY_MODEL) : undefined);
 
     return {
-        providers: options.providers ?? (geminiAvailable ? defaultGeminiProviders() : []),
+        providers: options.providers ?? defaultProviders(),
         config,
         store: options.store ?? new FileVisibilityStore(),
         serp: options.serp === undefined ? serpSearchFromEnv(config) : options.serp,

@@ -144,6 +144,13 @@ export const DEFAULT_CONFIG: VisibilityConfig = {
         // Only used when AI_VISIBILITY_GROUNDED=true. Free-tier search grounding has its own, smaller quota (and is
         // not offered for every model), so it is spaced out further and runs one call at a time.
         gemini_grounded: { ...FREE_TIER_PROVIDER, requests_per_minute: 6, concurrency: 1 },
+        // Only used when AI_VISIBILITY_OPEN_MODEL=true. Qwen's free tier caps output at 1,000 tokens a minute, and answers are
+        // capped at 900 (GROQ_AUDIT_MAX_TOKENS), so one answer a minute. Retries wait out the per-minute window rather than
+        // failing again at once and tripping the circuit breaker.
+        qwen: { ...FREE_TIER_PROVIDER, requests_per_minute: 1, concurrency: 1, backoff_base_ms: 20_000 },
+        // The default open model (AI_VISIBILITY_OPEN_MODEL=true). No output cap, but 8K tokens a minute: a live answer used
+        // ~2,360 tokens, so 3 a minute. An audit's 42 questions then take ~14 minutes, alongside Gemini's.
+        gpt_oss: { ...FREE_TIER_PROVIDER, requests_per_minute: 3, concurrency: 1, backoff_base_ms: 20_000 },
     },
     serpapi: { max_queries: 10, results_per_query: 10, timeout_ms: 15_000 },
     surfaces: {
@@ -178,6 +185,16 @@ export const DEFAULT_CONFIG: VisibilityConfig = {
         },
         claude: { label: "Claude", focus: "the sources observed in the source trace", actions: [] },
         grok: { label: "Grok", focus: "the sources observed in the source trace", actions: [] },
+        gpt_oss: {
+            label: "gpt-oss (OpenAI open weights)",
+            focus: "widely mirrored public web text from before its training cutoff",
+            actions: ["Open models learn from large public crawls: keep consistent descriptions on pages that are widely copied and archived (your site, directories, Wikipedia-style references)."],
+        },
+        qwen: {
+            label: "Qwen (open weights)",
+            focus: "widely mirrored public web text from before its training cutoff",
+            actions: ["Open models learn from large public crawls: keep consistent descriptions on pages that are widely copied and archived (your site, directories, Wikipedia-style references)."],
+        },
     },
     listing_advice: {
         "g2.com": "Create or claim a vendor profile on G2 and collect customer reviews.",

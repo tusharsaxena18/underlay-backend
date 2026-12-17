@@ -43,7 +43,8 @@ test("end to end: a real offline audit with a wrong price and no discovery menti
     assert.equal(plan.headline.match(/category and problem answers/g)?.length, 1, `the mention rate is stated once: ${plan.headline}`);
 
     assert.deepEqual(plan.baseline.models_measured, ["gemini"]);
-    assert.deepEqual(plan.not_measured.map((n) => n.model).sort(), ["chatgpt", "claude", "grok", "perplexity"]);
+    // The free open-weights models (gpt-oss, Qwen) joined KNOWN_MODELS, so a Gemini-only audit lists them as unmeasured too.
+    assert.deepEqual(plan.not_measured.map((n) => n.model).sort(), ["chatgpt", "claude", "gpt_oss", "grok", "perplexity", "qwen"]);
     assert.ok(plan.next_check.after_days >= 60, "ungrounded measurement: wait for retraining");
 
     assert.deepEqual(await advisorStore.getPlan(plan.plan_id), plan, "the plan is stored as returned");

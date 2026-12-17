@@ -1,5 +1,5 @@
 // What the advisor graph needs from outside, injected so tests run offline and storage can be swapped.
-import { createGeminiModel } from "../../../../services/gemini";
+import { createHelperModel, helperModelWanted } from "../../../../services/llm";
 import { FileAdvisorStore, type AdvisorStore } from "../../../../services/persistence/advisorStore";
 import type { DraftFn } from "../../../../types/aiVisibilityAdvisor";
 import { FileVisibilityStore, type VisibilityStore } from "../../../../services/persistence/visibilityStore";
@@ -27,9 +27,9 @@ export interface AdvisorOptions extends Partial<Omit<AdvisorDeps, "config">> {
 
 export function createAdvisorDeps(options: AdvisorOptions = {}): AdvisorDeps {
     const config = resolveAdvisorConfig(options.config);
-    const defaultDraft = (): DraftFn | null => (hasGeminiKeys()
-        // A separate model setting, so drafting quota can be tuned apart from the audit's.
-        ? createDrafter(createGeminiModel(process.env.AI_VISIBILITY_ADVISOR_MODEL || undefined), { timeoutMs: config.drafts.timeout_ms, attempts: config.drafts.attempts })
+    const defaultDraft = (): DraftFn | null => (helperModelWanted(hasGeminiKeys())
+        // A separate model setting, so drafting quota can be tuned apart from the audit's (Gemini only; Groq uses GROQ_HELPER_MODEL).
+        ? createDrafter(createHelperModel(process.env.AI_VISIBILITY_ADVISOR_MODEL), { timeoutMs: config.drafts.timeout_ms, attempts: config.drafts.attempts })
         : null);
     return {
         visibilityStore: options.visibilityStore ?? new FileVisibilityStore(),

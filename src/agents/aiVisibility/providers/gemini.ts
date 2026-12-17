@@ -1,15 +1,11 @@
 // src\agents\aiVisibility\providers\gemini.ts
 import type { BindToolsInput } from "@langchain/core/language_models/chat_models";
 import { createGeminiModel, DEFAULT_GEMINI_MODEL } from "../../../services/gemini";
-import { ProviderCallError, TIMEOUT_CODE, toProviderError, type ProviderCallOptions, type ProviderCallResult, type ProviderClient } from "./types";
+import { answerWithin, servedVersion, textOf, usageOf, type ChatAnswer } from "./chat";
+import { toProviderError, type ProviderCallOptions, type ProviderCallResult, type ProviderClient } from "./types";
 
 /** Provider id of Gemini answering with Google Search, measured next to the plain (training-data) Gemini. */
 export const GROUNDED_PROVIDER_ID = "gemini_grounded";
-
-interface ChatAnswer {
-    content: unknown;
-    response_metadata?: Record<string, unknown>;
-}
 
 /** The slice of a chat model this provider uses, so tests can stand in for Gemini. */
 export interface GeminiChat {
@@ -22,22 +18,6 @@ export interface GeminiProviderOptions {
     grounded?: boolean;
     /** Defaults to the shared rotating-key Gemini model. */
     model?: GeminiChat;
-}
-
-function textOf(content: unknown): string {
-    if (typeof content === "string") return content;
-    if (Array.isArray(content)) {
-        return content.map((part) => (typeof part === "string" ? part : typeof (part as { text?: unknown }).text === "string" ? (part as { text: string }).text : "")).join("");
-    }
-    return "";
-}
-
-function usageOf(message: unknown): { input?: number; output?: number } {
-    const usage = (message as { usage_metadata?: { input_tokens?: unknown; output_tokens?: unknown } }).usage_metadata;
-    return {
-        ...(typeof usage?.input_tokens === "number" ? { input: usage.input_tokens } : {}),
-        ...(typeof usage?.output_tokens === "number" ? { output: usage.output_tokens } : {}),
-    };
 }
 
 type GroundingChunk = { web?: { uri?: unknown; title?: unknown } };
@@ -90,32 +70,21 @@ export function createGeminiProviderClient(
         id: grounded ? GROUNDED_PROVIDER_ID : "gemini",
         async call(query: string, callOptions: ProviderCallOptions): Promise<ProviderCallResult> {
             const started = Date.now();
-            let timer: ReturnType<typeof setTimeout> | undefined;
             try {
-                // The shared model does not forward abort signals, so the timeout is enforced by racing it.
-                const message = await Promise.race([
-                    answerer.invoke(query),
-                    new Promise<never>((_, reject) => {
-                        timer = setTimeout(() => reject(new ProviderCallError(`gemini call timed out after ${callOptions.timeoutMs}ms`, TIMEOUT_CODE, true)), callOptions.timeoutMs);
-                    }),
-                ]);
+                const message = await answerWithin(answerer.invoke(query), callOptions.timeoutMs, "gemini");
                 const metadata = message.response_metadata;
                 const usage = usageOf(message);
-                const reported: unknown = metadata?.model_version ?? metadata?.modelVersion ?? metadata?.model_name;
-                const version = typeof reported === "string" ? reported : undefined;
                 return {
                     text: textOf(message.content),
                     citations: grounded ? groundedCitationsOf(metadata) : citationsOf(metadata),
                     model: modelName,
-                    model_version: version ?? modelName,
+                    model_version: servedVersion(metadata, modelName),
                     latency_ms: Date.now() - started,
                     input_tokens: usage.input,
                     output_tokens: usage.output,
                 };
             } catch (error) {
                 throw toProviderError(error);
-            } finally {
-                clearTimeout(timer);
             }
         },
     };

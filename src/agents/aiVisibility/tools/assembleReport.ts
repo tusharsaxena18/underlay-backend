@@ -62,7 +62,16 @@ const SOURCE_NAMES: Record<string, string> = {
     claude: "Anthropic API",
     perplexity: "Perplexity API",
     grok: "xAI API",
+    gpt_oss: "Groq API (gpt-oss open weights)",
+    qwen: "Groq API (Qwen open weights)",
 };
+
+/** Answers cut off at a provider's length cap may omit mentions the model would have made later, so they are disclosed per model. */
+function truncationNotes(raw: RawResponse[]): string[] {
+    const byProvider = new Map<string, number>();
+    for (const r of raw) if (r.truncated) byProvider.set(r.provider, (byProvider.get(r.provider) ?? 0) + 1);
+    return [...byProvider].map(([provider, n]) => `${n} answer(s) from ${provider} were cut off at the provider's length cap; mentions later in those answers would be missed.`);
+}
 
 const pct = (value: number | null): string => (value === null ? "n/a" : `${Math.round(value * 100)}%`);
 const round4 = (value: number | null): number | null => (value === null ? null : Number(value.toFixed(4)));
@@ -190,6 +199,7 @@ export function assembleReport(i: AssembleInput): AIVisibilityOutput {
     const unqueried = KNOWN_MODELS.filter((m) => !models.includes(m));
     const limitations = [
         ...(unqueried.length ? [`Models not queried in this run: ${unqueried.join(", ")}.`] : []),
+        ...truncationNotes(i.raw),
         ...score.limitations,
         ...i.limitations,
     ];

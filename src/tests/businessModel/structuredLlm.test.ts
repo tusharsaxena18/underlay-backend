@@ -69,3 +69,47 @@ test("each model gets its own timeout, so a slow primary still leaves time for t
     const result = await invokeStructured([slowPrimary, fallback], MoatClassifierResponseSchema, "moat", "doc", { attempts: 1, timeoutMs: 300 });
     assert.equal(result.thin_wrapper_risk, "medium");
 });
+
+/** A fake model reporting the given _llmType that records how structured output was requested. */
+function recordingModel(responses: string[], llmType: string) {
+    const model = new FakeListChatModel({ responses });
+    const requests: { schema: unknown; config: unknown }[] = [];
+    const original = model.withStructuredOutput.bind(model);
+    model._llmType = () => llmType;
+    // Assigned rather than overridden: withStructuredOutput is overloaded, which a subclass override cannot type.
+    Object.assign(model, {
+        withStructuredOutput(schema: Record<string, unknown>, config?: { name?: string }) {
+            requests.push({ schema, config });
+            // The fake cannot call tools, so it answers through the plain JSON path whatever the method asked for.
+            return original(schema, { name: config?.name ?? "output" });
+        },
+    });
+    return { model, requests };
+}
+
+const MOAT_OK = JSON.stringify({ moats: [], thin_wrapper_risk: "low" });
+
+test("Gemini models get the Gemini-converted JSON schema, as before", async () => {
+    const { model, requests } = recordingModel([MOAT_OK], "rotating-gemini");
+    await invokeStructured(model, MoatClassifierResponseSchema, "moat", "doc", { attempts: 1 });
+    const [request] = requests;
+    assert.deepEqual(request?.schema, toGeminiSchema(toJsonSchema(MoatClassifierResponseSchema)));
+    assert.deepEqual(request?.config, { name: "moat" });
+});
+
+test("other models (Groq's OpenAI-compatible API) get the zod schema through tool calling, not Gemini's dialect", async () => {
+    const { model, requests } = recordingModel([MOAT_OK], "openai");
+    const result = await invokeStructured(model, MoatClassifierResponseSchema, "moat", "doc", { attempts: 1 });
+    assert.deepEqual(result, { moats: [], thin_wrapper_risk: "low" });
+    const [request] = requests;
+    assert.equal(request?.schema, MoatClassifierResponseSchema);
+    assert.deepEqual(request?.config, { name: "moat", method: "functionCalling" });
+});
+
+test("output that fails the zod schema is rejected on the non-Gemini path too, and retried", async () => {
+    const bad = JSON.stringify({ moats: [{ type: "vibes" }], thin_wrapper_risk: "low" });
+    const { model } = recordingModel([bad, MOAT_OK], "openai");
+    const result = await invokeStructured(model, MoatClassifierResponseSchema, "moat", "doc", { attempts: 2 });
+    assert.equal(result.thin_wrapper_risk, "low", "the second attempt's valid answer is used");
+    await assert.rejects(invokeStructured(recordingModel([bad], "openai").model, MoatClassifierResponseSchema, "moat", "doc", { attempts: 1 }));
+});

@@ -44,6 +44,10 @@ export function toGeminiSchema(node: unknown): unknown {
     return out;
 }
 
+// _llmType of the shared rotating-key wrapper and of LangChain's own Gemini class.
+const GEMINI_LLM_TYPES = new Set(["rotating-gemini", "googlegenerativeai"]);
+export const isGeminiModel = (model: BaseChatModel): boolean => GEMINI_LLM_TYPES.has(model._llmType());
+
 /**
  * One LLM call with structured output, validated with zod. Schema failures are retried along with
  * transport errors, and the shared Gemini model rotates keys per call, so a retry also tries another key.
@@ -59,8 +63,12 @@ export async function invokeStructured<S extends z.ZodType>(
 ): Promise<z.infer<S>> {
     const { timeoutMs, attempts } = { ...DEFAULTS, ...options };
     const geminiSchema = toGeminiSchema(toJsonSchema(schema)) as Record<string, unknown>;
-    const chainFor = (model: BaseChatModel) => model
-        .withStructuredOutput(geminiSchema, { name })
+    // Gemini's response_schema needs its own JSON Schema dialect; OpenAI-compatible APIs (Groq) take the zod schema as a
+    // tool definition, which open models follow more reliably than JSON mode.
+    const structured = (model: BaseChatModel) => isGeminiModel(model)
+        ? model.withStructuredOutput(geminiSchema, { name })
+        : model.withStructuredOutput(schema, { name, method: "functionCalling" });
+    const chainFor = (model: BaseChatModel) => structured(model)
         // The provider only parses JSON for a plain schema, so validation against the zod schema happens here.
         .pipe(RunnableLambda.from((raw: unknown): z.infer<S> => schema.parse(raw)))
         .withRetry({ stopAfterAttempt: attempts });

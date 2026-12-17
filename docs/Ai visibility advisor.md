@@ -580,7 +580,7 @@ Built on branch `yuvika/ai-visibility-advisor`, with tests written before the co
 5. **Discovery diagnoses are exclusive:** `recognized_not_recommended` replaces `invisible_in_discovery` when it applies.
 6. **The `draft_content` and `validate_drafts` nodes are not built.** They are Phase 2, so the graph in §6.2 has no LLM step yet.
 
-**Not built yet:** the grounded provider and research export (Phase 4). Phases 2 and 3 are described in §14 and §15.
+Phases 2–4 are described in §14–§16. Later changes: the Canva check and rule fixes (§17), the free-text accuracy fix (§18), and open-weights models through Groq (§19).
 
 ---
 
@@ -849,3 +849,56 @@ Two existing expectations in `accuracy.test.ts` changed on purpose and are comme
 A full re-audit (about 70 calls) would confirm the number with the re-reads included.
 
 **Limitation to state in the paper:** the check can no longer catch a wrong description by word overlap alone. A truly wrong in-category description ("a bookkeeping app" when the product is payroll) is reported as `unverified`, not `incorrect`. Catching it needs a semantic comparison (an embedding or an LLM judge), which this check deliberately avoids so that every verdict stays deterministic.
+
+---
+
+## 19. Open-weights models through Groq (after the free-tier limits)
+
+**Why:** the Gemini free tier is the only paid-provider-free LLM in use, and most of an audit's calls are helper work rather than measurement. A Canva audit made about 42 measured calls but also about 29 re-reads, plus paraphrases and drafts. Moving the helper work elsewhere leaves Gemini's quota for the measured calls, and a second free model adds a second measured model to the study.
+
+**Model choice:** the plan was Meta's Llama on Groq. Groq's deprecations page shows its Llama models shut down in 2026 (Llama 3.1 8B and 3.3 70B on 16 Aug 2026; Llama 4 Scout and Maverick earlier), so Groq's current open-weights models are used instead:
+- **Audited:** `qwen/qwen3.8-27b` (Alibaba's Qwen, open weights), reported as model `qwen`.
+- **Helper:** `openai/gpt-oss-20b` (OpenAI's open-weights model). Groq's free limits are per model (the docs list about 10 requests a minute and 100 a day), so using a different model keeps helper work from eating into the audited model's quota.
+
+Both are settings. The account's limits page confirms 10 requests a minute, 100 a day, 8K tokens a minute and 200K tokens a day for each of the two models.
+
+**What was built:**
+- `src/services/groq.ts`: `createGroqModel` (LangChain's `ChatOpenAI` pointed at Groq's OpenAI-compatible API; new dependency `@langchain/openai`). Retries are off inside the client because `invokeStructured` and the audit's rate limiter already retry. Qwen gets `reasoning_format: "hidden"` so its thinking never reaches answers or JSON; gpt-oss rejects that parameter, so it is not sent there.
+- `src/services/llm.ts`: `createHelperModel` picks Gemini (default) or Groq from `LLM_HELPER_PROVIDER`. Choosing Groq without `GROQ_API_KEY` is an error, never a silent fallback to Gemini.
+- `structuredLlm.ts`: Gemini models keep the Gemini schema dialect; other models get the zod schema through tool calling (`method: "functionCalling"`). Validation and retries are shared.
+- The audit's re-reads and paraphrases and the advisor's drafts now use `createHelperModel`.
+- `providers/groq.ts`: the `qwen` provider. It answers from training data only (no search tool, no citations), strips any `<think>` block that leaks into the content, and refuses a non-Qwen model name so other answers are never reported as `qwen`. Shared answer-reading and timeout code moved to `providers/chat.ts`, which the Gemini provider also uses now.
+- Config: `providers.qwen` (spacing set by the first live audit; see below) and guidance for Qwen in `model_heuristics`.
+
+**Contract:** `KNOWN_MODELS` gains `qwen`. Reports now have a `mention_rate_by_model.qwen` key (`null` when Qwen was not audited), and a Gemini-only plan lists Qwen under `not_measured`. One advisor test expectation changed on purpose for that, with a comment.
+
+**Settings** (all off by default; behaviour without them is unchanged): `GROQ_API_KEY`, `LLM_HELPER_PROVIDER=gemini|groq`, `GROQ_HELPER_MODEL`, `AI_VISIBILITY_OPEN_MODEL=true` to audit Qwen, `GROQ_AUDIT_MODEL`. An audit can run on Groq alone (no Gemini keys).
+
+**Tests first:** 17 new tests (`openModels.test.ts`, three more in `structuredLlm.test.ts`), each seen failing first. Four deliberate breaks were each caught by the intended test: Qwen enabled without the flag, `<think>` not stripped, Gemini's schema sent to every model, and a silent Gemini fallback. Suites: tools 182, audit graph 22, advisor 124, Business Model 91; typecheck clean.
+
+**Live check (2026-12-17, two calls):**
+- **Structured helper on gpt-oss-20b:** correct, schema-valid output through tool calling in 0.5 s.
+- **Qwen answer to a discovery query:** 4,116 characters in 2 s, no `<think>` text, served version `qwen/qwen3.8-27b`. It used 24 input and 1,018 output tokens.
+
+**First live Canva audit with Groq (run `run_20261217T070207Z_bbd28f`, invalid):**
+- Gemini: 42 of 42 calls succeeded.
+- Qwen: 2 of 42. Groq's free tier also caps Qwen's **output at 1,000 tokens a minute** (not shown in the account's limits table), and refuses outright a request whose expected output is above it ("Request too large… Limit 1000, Requested 1019"). That error was classed as a retryable rate limit, so its retries counted toward the circuit breaker, which opened; the other 39 calls then failed without being sent.
+- Helper re-reads: 31 of 34 failed with 429 on gpt-oss-20b's 8K tokens a minute. Three ran at once, unthrottled, at ~1,750 tokens each. Their answers became `undetermined`, so the run's Gemini metrics rest on 10 answers.
+
+**Fixes (tests first; five deliberate breaks each caught):**
+- **Helper throttle** (`services/groq.ts`): Groq helper models go through one rate limiter per model for the whole process, at 4 requests a minute (4 × 1,750 < 8,000). On a 429 that names a short wait ("try again in 12.8s"), the call waits that long and tries again, at most twice; a wait over a minute means the daily quota is gone, so it fails at once.
+- **Answer cap for audited Qwen:** `max_tokens` 900, one call a minute, and retries spaced from 20 s so they wait for the next window.
+- **Truncation is recorded:** an answer that stops at the cap (`finish_reason: "length"`) is stored with `truncated: true` in the raw response (and in the cross-run cache), and the report lists per model how many answers were cut off. Mentions late in a cut-off answer are missed, so state this in the paper.
+- **"Request too large" is permanent** (`request_too_large`, not retried), so it can no longer trip the circuit breaker.
+- **One model in both roles is refused:** helper calls and measured calls are rate-limited separately, each sized to one model's quota. So an audit with Groq helpers and Qwen audited won't start if `GROQ_HELPER_MODEL` and `GROQ_AUDIT_MODEL` name the same model (ignoring case and spaces). It stops with an error before any call is made.
+
+The invalid run was deleted from the local store, so later Canva reports compare against `run_20261216T194154Z_f857e9`.
+
+**Audited model switched to gpt-oss-120b.** Even with the fixes, Qwen's 1,000 output tokens a minute made an audit take ~45 minutes. The account's limits table lists gpt-oss-120b at 10 requests a minute, 100 a day, 8K tokens a minute and 200K a day. It shows no output limit, and a live call wrote 2,276 tokens without being refused. Its answers are long (~2,360 tokens with reasoning), so it is spaced at 3 calls a minute: **~14 minutes for 42 questions**, running alongside Gemini, with no answer cap.
+- The provider id follows the model family: `gpt_oss` (default) or `qwen` (still available through `GROQ_AUDIT_MODEL`, with its cap). An unknown family is refused.
+- `KNOWN_MODELS` gains `gpt_oss`.
+- The helper (`gpt-oss-20b`) comes from the same family as the audited model, but they are separate models with separate quotas. The paper should say that the helper model only re-reads ambiguous answers; it never produces the answers being measured.
+
+**Time and budget per audit:** about 42 Qwen calls at one a minute, so **about 45 minutes**. Helper re-reads at 4 a minute add up to about 10 minutes, running alongside. With 100 requests a day per model, that allows about two audits a day.
+
+**For the paper:** Qwen is a free open-weights model, not one of the assistants people use day to day, so its results show how the open web is absorbed into a model's training data, not what users of a commercial assistant see. Report it separately from Gemini, and record the served model version with each run, since Groq retires models on short notice.

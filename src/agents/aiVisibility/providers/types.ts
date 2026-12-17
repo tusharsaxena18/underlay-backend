@@ -9,6 +9,8 @@ export interface ProviderCallResult {
     latency_ms: number;
     input_tokens?: number | undefined;
     output_tokens?: number | undefined;
+    /** The answer was cut off at a length cap, so it may be missing content the model would have written. */
+    truncated?: boolean;
 }
 
 export interface ProviderCallOptions {
@@ -41,6 +43,8 @@ export function toProviderError(error: unknown): ProviderCallError {
     const message = error instanceof Error ? error.message : String(error);
     const status = message.match(/\b(4\d{2}|5\d{2})\b/)?.[1];
     if (/timed? ?out|timeout|aborted/i.test(message)) return new ProviderCallError(message, TIMEOUT_CODE, true);
+    // Groq answers 429 when one request asks for more tokens than the per-minute limit allows; it can never succeed as sent.
+    if (status === "429" && /request too large/i.test(message)) return new ProviderCallError(message, "request_too_large", false);
     if (status === "429") return new ProviderCallError(message, "rate_limited", true);
     if (status?.startsWith("5")) return new ProviderCallError(message, "provider_unavailable", true);
     if (status) return new ProviderCallError(message, `http_${status}`, false);

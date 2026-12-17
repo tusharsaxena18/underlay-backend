@@ -130,6 +130,7 @@ function toResponse(query: VisibilityQuery, client: ProviderClient, outcome: Dis
             latency_ms: outcome.result.latency_ms,
             cost_usd: cached ? 0 : outcome.cost_usd,
             cached,
+            ...(outcome.result.truncated ? { truncated: true } : {}),
         };
     }
     return {
@@ -188,6 +189,7 @@ export async function dispatchProvider(client: ProviderClient, queries: Visibili
                 model: outcome.result.model,
                 model_version: outcome.result.model_version,
                 latency_ms: outcome.result.latency_ms,
+                ...(outcome.result.truncated ? { truncated: true } : {}),
             });
         }
         return toResponse(query, client, outcome, existing !== undefined, deps);
