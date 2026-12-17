@@ -1,6 +1,6 @@
 # Plan: Founder DNA Agent
 
-Status: **plan only, no code yet.** It touches far more than about five files, so per `docs/claude.md` it needs an OK before implementation starts.
+Status: **phases 0–6 implemented** on branch `yuvika/founderDNA` (`src/agents/founderDna/`, `src/types/founderDna.ts`, tests in `src/tests/founderDna/`). Phase 7 (HTTP route and orchestrator wiring) is not built. Where the build differs from the plan below, §15 says so.
 
 Source spec: `founder-dna-agent-architecture.md (1).pdf` (9 pages, sections 1 to 7, including the pipeline diagram on pages 3 to 5). Copy it to `docs/founder-dna-agent-architecture.pdf` so this plan's references resolve.
 
@@ -506,6 +506,9 @@ Each phase ends with its tests passing and `npm run typecheck` clean.
 - Up to 2 claimed prior companies are used in disambiguation queries.
 - The summary is LLM-written from the structured findings only. If the call fails, a deterministic template is used.
 
+**Decided**
+- Q1: LinkedIn comes from **Apify**, through the same `apify-client` the Traction agent uses (`src/agents/traction/tools/linkedin.ts`). RapidAPI is not built.
+
 **Out of scope (follow-ups)**
 - A generic SearXNG client shared with Traction (Traction's `checkSearXng` stays as is).
 - Moving shared helpers (`runtime.ts`, `trace.ts`, the page fetcher, text helpers) into `src/services/`.
@@ -513,3 +516,28 @@ Each phase ends with its tests passing and `npm run typecheck` clean.
 - GitHub profiles as an identity and technical signal for technical founders.
 - The shared claim-verification tool from the roadmap, which `crossReference.ts` is shaped to become.
 - A MongoDB-backed `TraceStore` with TTL-based deletion.
+
+---
+
+## 15. As built: differences from this plan
+
+| Area | Plan | Built | Why |
+|---|---|---|---|
+| LinkedIn source | Apify or RapidAPI | Apify only (`connectors/apifyProfile.ts`). Actor from `APIFY_LINKEDIN_PROFILE_ACTOR`, default `futurizerush/linkedin-profile-scraper` (input `{ profileUrls }`). The mapper also accepts the `atomus/linkedin-profile-scraper` row shape (`profile.position_groups`), so the actor can be swapped without code changes. | Decision Q1. |
+| Claims vs. identity | In parallel, identity waits up to `claims.wait_ms` | `extractClaims` runs first, then `resolveIdentity` | Identity needs the claimed prior companies as anchors; one LLM call of latency is simpler than a timed wait. |
+| X | API adapter when `X_BEARER_TOKEN` is set | SearXNG `site:x.com` query only, inside disambiguation; X pages join the "web mentions" evidence | No X API key; nothing in the output uses X activity. |
+| PitchBook, RapidAPI | Key-gated adapters | Not built | Unlicensed; building against an undocumented API would be a stub. |
+| Page fetch | AI Visibility's `createPageFetcher` | `connectors/pageFetcher.ts`, reusing `isFetchableUrl` | `createPageFetcher` takes the whole `VisibilityConfig`. |
+| Connector wrapper | `metered.ts` | `connectors/sourceGuard.ts` | Same job: budget → breaker → limiter → retry per source; never throws; redacts the Apify token. |
+| Record from snippets | Always merged with profile | Snippets are read by the LLM when no profile was fetched, or when the profile omits a company the founder claims | Saves an LLM call when the profile already has the history. Founders often leave earlier ventures off LinkedIn (John Collison's profile lists only Stripe). |
+| Timeline | Education counts as covered time | Education counts only when both its start and end years are known. Year-only job dates are ignored, and no gap is reported after a role with an unknown end. | Coarse or open dates would invent or hide gaps. |
+| Input | `website_url`, `location`, `x_handle` | Also `startup_description` (optional; the site's meta description is the fallback) | `domain_expert` needs to know the startup's industry. |
+| Identity score | Weighted sum | Weighted share of the *applicable* signals (location only counts when given, and so on), plus the anchor rule: with no anchor besides name and role, the score is capped at 0.3 | Without renormalizing, founders with no website or location could never resolve. |
+| Direct URL | Score against the threshold | Resolves when the name matches and at least one anchor is on the profile; confidence is the higher of the threshold and the score | The founder supplied the URL; it still needs the name and an anchor, but not every signal. |
+| Trace | Retention open | Written to `TRACE_DIR/founder-dna/<runId>.json` with candidate URLs and scores, the derived record (company, title, dates, source) and short quotes. Raw profiles and article bodies are never written. | Retention (Q4) is still open. |
+| Profile adoption | Only a profile that passes the gate on its own is fetched | When the web pages resolve the person, the single LinkedIn profile that matches both the name and the startup is adopted for the Apify fetch. If two profiles match both, none is attached. Search results without a real host (engine redirect stubs) are dropped. | Found in a live run on Patrick Collison: LinkedIn snippets rarely list past employers, so the right profile scored 0.6 alone and was never fetched. |
+| Exit search | News category | News first; when it returns nothing, the same query runs once on the general web | SearXNG's news engines (Google News, DuckDuckGo News, Bing News) were blocked or unreachable in live runs, while general search found the coverage. |
+| Education match | Company matcher | `institutionsMatch`: also matches without generic words ("Harvard" = "Harvard University") and single-word acronyms ("MIT") | Profiles give full institution names; claims usually give short ones. |
+| File layout | §2 | Fewer, larger modules: `graph/{state,deps,founderGraph,teamGraph}.ts`; `connectors/{types,sourceGuard,searxng,apifyProfile,pageFetcher}.ts`; `tools/{matching,identity,claims,record,timeline,adverseNews,archetype,confidence,llmSteps,wording}.ts`. Tests are `tools.test.ts` (deterministic units), `graph.test.ts` (end to end with fakes) and `live/founderDna.live.test.ts`. | Each piece of §2 is still a separate function; splitting further would add files without adding clarity. |
+
+Run it: `npm run test:founder-dna` (offline), `npm run test:founder-dna-live` (needs `SEARXNG_URL` and a Gemini key), `npm run founder:dna -- input.json`.

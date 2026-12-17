@@ -6,3 +6,10 @@ search:
   formats:
     - html
     - json                # JSON is off by default
+# DuckDuckGo and Google get blocked or rate-limited after repeated agent runs; more general engines keep web
+# search answering when one is suspended.
+engines:
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false

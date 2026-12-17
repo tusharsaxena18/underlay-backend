@@ -65,7 +65,7 @@ The recommended lineup is six specialist agents plus one agent that combines the
 1. Business Model (built)
 2. Traction & Financials
 3. Market Intelligence, including competitor discovery
-4. Founder DNA (Founder Background)
+4. Founder DNA (Founder Background) (built)
 5. Technical Due Diligence, run only when there's evidence
 6. AI Visibility (built), with the founder-advice mode
 

@@ -13,6 +13,9 @@
     "test:ai-visibility-live": "node --require dotenv/config --require ts-node/register --test src/tests/aiVisibility/live/aiVisibilityAgent.live.test.ts",
     "audit:ai-visibility": "node --require ts-node/register src/agents/aiVisibility/standalone.ts",
     "test:gemini-connection": "node --require dotenv/config --require ts-node/register src/tests/geminiConnection.ts",
+    "test:founder-dna": "node --require ts-node/register --test src/tests/founderDna/*.test.ts",
+    "test:founder-dna-live": "node --require dotenv/config --require ts-node/register --test src/tests/founderDna/live/founderDna.live.test.ts",
+    "founder:dna": "node --require dotenv/config --require ts-node/register src/agents/founderDna/standalone.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
