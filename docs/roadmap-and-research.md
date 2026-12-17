@@ -19,7 +19,7 @@ Each should follow the Business Model agent's pattern: every finding tagged extr
 | Traction | Users, revenue, growth rate and retention from the pitch deck. Checks the deck's claims against public signals. | Deck, GitHub stars, app store reviews and rank, Product Hunt, website traffic estimates |
 | Financial Analysis | Burn, runway and revenue quality. The Business Model agent already hands cash and burn to this agent. | Deck, uploaded financials |
 | Market Intelligence | Market size (top-down and bottom-up), competitor list, market timing | Public reports, news, a competitor discovery tool |
-| Founder Background | Prior startups, how well each founder's background fits the problem, how complete the team is | LinkedIn and GitHub text the founder provides, news |
+| Founder DNA (Founder Background) | Prior startups, how well each founder's background fits the problem, how complete the team is. Plan: [founderDNA.md](founderDNA.md) | LinkedIn and GitHub text the founder provides, news |
 | Technical Due Diligence | Code quality, tech stack, how defensible the technology is, security posture | Public GitHub repo, the website's tech stack, patents |
 | Risk Assessment | Regulatory, concentration, key-person and market risk. Runs last and uses the other agents' outputs. | Other agents' outputs, a fixed list of risk types |
 
@@ -45,7 +45,7 @@ The recommended lineup is six specialist agents plus one agent that combines the
 | Traction | **Merge** with Financial Analysis | Both read the same deck slides and the same numbers, such as revenue and growth. As two agents they would extract revenue twice and could disagree. Early-stage decks rarely have enough financial data to justify two agents. |
 | Financial Analysis | **Merge** into "Traction & Financials" | Same reason. Keep it separate only if UnderLay targets later-stage startups with real financial statements. |
 | Market Intelligence | **Keep** | It takes over competitor discovery |
-| Founder Background | **Keep, with limits** | Use only information the founder provides plus public professional records. Never infer age, gender or background, both for fairness and because investors will check this. |
+| Founder DNA (Founder Background) | **Keep, with limits** | Use only information the founder provides plus public professional records. Never infer age, gender or background, both for fairness and because investors will check this. Identity resolution gates every check, so a namesake's record is never used, and "unverifiable" stays separate from "mismatch". See [founderDNA.md](founderDNA.md). |
 | Technical Due Diligence | **Keep, run only when there's evidence** | Many startups have no public repo. Run it only when there's a repo or the technology is the moat, and otherwise return "insufficient evidence". |
 | Risk Assessment | **Merge** with the consistency checker | It already runs last and reads every other agent's output. Finding contradictions across agents belongs in that same step. |
 | AI Visibility | **Keep** | Already built, and it's the core of the research paper |
@@ -65,7 +65,7 @@ The recommended lineup is six specialist agents plus one agent that combines the
 1. Business Model (built)
 2. Traction & Financials
 3. Market Intelligence, including competitor discovery
-4. Founder Background
+4. Founder DNA (Founder Background)
 5. Technical Due Diligence, run only when there's evidence
 6. AI Visibility (built), with the founder-advice mode
 
