@@ -88,6 +88,7 @@ Each tool in `agents/<name>/tools/`:
 |-------|-------------|-------|
 | Business Model | `runBusinessModelAgent` | pitch deck analysis |
 | Traction | `runTractionAgent` | revenue, traffic, appRanking, linkedin, internetArchive, searxng |
+| Founder DNA | `runFounderDnaAgent` | identity gate, LinkedIn via Apify, SearXNG web/news, claim cross-reference, timeline gaps, adverse news, archetype |
 
 ## Scripts
 ```bash

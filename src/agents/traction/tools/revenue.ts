@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import type { RevenueResult } from "../../../types/traction";
 import { createGeminiModel, DEFAULT_GEMINI_MODEL } from "../../../services/gemini";
-import { invokeStructured } from "../../businessModel/tools/structuredLlm";
+import { invokeStructured } from "../../../services/structuredLlm";
 import { z } from "zod";
 
 const REVENUE_PROMPT = `You are analyzing a pitch deck to extract the most recent annual revenue figure.
