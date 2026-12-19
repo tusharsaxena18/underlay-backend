@@ -18,7 +18,7 @@ Each should follow the Business Model agent's pattern: every finding tagged extr
 | --- | --- | --- |
 | Traction | Users, revenue, growth rate and retention from the pitch deck. Checks the deck's claims against public signals. | Deck, GitHub stars, app store reviews and rank, Product Hunt, website traffic estimates |
 | Financial Analysis | Burn, runway and revenue quality. The Business Model agent already hands cash and burn to this agent. | Deck, uploaded financials |
-| Market Intelligence | Market size (top-down and bottom-up), competitor list, market timing | Public reports, news, a competitor discovery tool |
+| Market Intelligence | Market size (top-down and bottom-up), competitor list, market timing. Plan: [market.md](market.md) | Public reports, news, a competitor discovery tool |
 | Founder DNA (Founder Background) | Prior startups, how well each founder's background fits the problem, how complete the team is. Plan: [founderDNA.md](founderDNA.md) | LinkedIn and GitHub text the founder provides, news |
 | Technical Due Diligence | Code quality, tech stack, how defensible the technology is, security posture | Public GitHub repo, the website's tech stack, patents |
 | Risk Assessment | Regulatory, concentration, key-person and market risk. Runs last and uses the other agents' outputs. | Other agents' outputs, a fixed list of risk types |
@@ -64,7 +64,7 @@ The recommended lineup is six specialist agents plus one agent that combines the
 
 1. Business Model (built)
 2. Traction & Financials
-3. Market Intelligence, including competitor discovery
+3. Market Intelligence, including competitor discovery (plan: [market.md](market.md))
 4. Founder DNA (Founder Background) (built)
 5. Technical Due Diligence, run only when there's evidence
 6. AI Visibility (built), with the founder-advice mode
