@@ -62,6 +62,22 @@ When a feature belongs to a specific module, encapsulate that module inside its 
 
 Shared utilities are the exception: genuinely reusable functionality may be placed in an appropriate shared utility location.
 
+### Agent inputs and orchestration
+Agents get their inputs from one shared intake step and run in parallel. Chain one agent's output into another only where the data truly depends on it.
+
+- **Stage 0, intake (runs once):** builds one typed company context (deck, founder input, website, canonical name and domain). Every fact in it carries its source. Shared tools live here too, not inside an agent: cached search, page fetching, claim verification and competitor discovery.
+- **Stage 1, specialist agents (in parallel):** each agent reads the same company context and calls the shared tools. An agent never reads another Stage 1 agent's output.
+- **Stage 2, Risk & Consistency (sequential):** runs after every Stage 1 agent has finished, because it compares their outputs.
+
+Rules:
+- Default to parallel. Chaining lets one agent's guess become another agent's "fact", lets one failure block everything after it, and adds up latency.
+- When an agent genuinely needs a computed result from another, pass it as an explicit typed input marked with the agent it came from. Treat it as inferred, never as verified.
+- One agent failing or timing out makes the overall run `partial`, not `failed`. The other agents' results are kept.
+- Put reusable tools that more than one agent needs (search clients, source guards, page fetchers, claim checks) in `src/services/`, not inside an agent's folder.
+- In LangGraph: an intake node, a `Send` fan-out to the agents, a barrier edge, then the Risk node. Founder DNA's team graph uses the same fan-out and barrier.
+
+See `docs/roadmap-and-research.md` ("How agents get their inputs").
+
 ### Database
 MongoDB is accessed through Mongoose and Typegoose.
 The application establishes the MongoDB connection during startup.

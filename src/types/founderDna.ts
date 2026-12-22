@@ -1,5 +1,9 @@
 // src\types\founderDna.ts
 import { z } from "zod";
+import type { SearchResult, SourceLogEntry as SharedSourceLogEntry } from "./search";
+
+export { SOURCE_STATUSES } from "./search";
+export type { SearchResult, SourceStatus } from "./search";
 
 // ==================== Enums ====================
 
@@ -13,7 +17,6 @@ export const ADVERSE_CATEGORIES = ["litigation", "regulatory", "criminal", "fina
 export const ADVERSE_STATUSES = ["not_run", "clear", "confirmed_hits", "unconfirmed_only"] as const;
 export const PROVENANCES = ["profile", "startup_site", "news", "search_snippet"] as const;
 export const SOURCE_NAMES = ["web_search", "news_search", "x_search", "linkedin_apify", "startup_site", "article_fetch"] as const;
-export const SOURCE_STATUSES = ["ok", "empty", "failed", "skipped_no_key", "budget_exhausted", "circuit_open"] as const;
 
 export type IdentitySignal = (typeof IDENTITY_SIGNALS)[number];
 export type IdentityStatus = (typeof IDENTITY_STATUSES)[number];
@@ -24,7 +27,6 @@ export type Archetype = (typeof ARCHETYPES)[number];
 export type AdverseCategory = (typeof ADVERSE_CATEGORIES)[number];
 export type Provenance = (typeof PROVENANCES)[number];
 export type SourceName = (typeof SOURCE_NAMES)[number];
-export type SourceStatus = (typeof SOURCE_STATUSES)[number];
 
 // ==================== Input ====================
 
@@ -51,13 +53,6 @@ export type FounderDnaInput = z.infer<typeof FounderDnaInputSchema>;
 export type FounderInput = z.infer<typeof founderInputSchema>;
 
 // ==================== Evidence records ====================
-
-export interface SearchResult {
-    title: string;
-    url: string;
-    snippet: string;
-    published_at: string | null;
-}
 
 /** Month is null when a source gives only a year; such dates are too coarse for gap analysis. */
 export interface YearMonth {
@@ -107,11 +102,7 @@ export interface StartupSite {
     description: string | null;
 }
 
-export interface SourceLogEntry {
-    source: SourceName;
-    status: SourceStatus;
-    detail: string;
-}
+export type SourceLogEntry = SharedSourceLogEntry<SourceName>;
 
 // ==================== LLM step schemas ====================
 

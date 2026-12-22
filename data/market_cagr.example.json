@@ -1,0 +1,16 @@
+{
+  "notes": [
+    "Format reference only. Entries whose source starts with REPLACE are never used.",
+    "cagr is a fraction (0.12 = 12% a year). category and aliases are matched case-insensitively against the input's category.",
+    "Copy to data/market_cagr.json (or set MARKET_CAGR_FILE) and fill each entry from a cited source."
+  ],
+  "entries": [
+    {
+      "category": "help desk software",
+      "aliases": ["customer support software"],
+      "cagr": 0.01,
+      "source": "REPLACE with the publisher, the exact growth rate quoted and the URL",
+      "as_of": "2026-01-01"
+    }
+  ]
+}

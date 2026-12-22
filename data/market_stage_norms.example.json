@@ -1,0 +1,17 @@
+{
+  "notes": [
+    "Format reference only. Entries whose source starts with REPLACE are never used.",
+    "capture_rate: share of SAM a company at this stage and category type realistically captures over horizon_years (spec §5). category_type may be \"*\" to apply to every type at that stage.",
+    "Copy to data/market_stage_norms.json (or set MARKET_NORMS_FILE) and fill each entry from a cited source."
+  ],
+  "entries": [
+    {
+      "stage": "seed",
+      "category_type": "*",
+      "capture_rate": 0.01,
+      "horizon_years": 3,
+      "source": "REPLACE with the publisher, the exact figure quoted and the URL",
+      "as_of": "2026-01-01"
+    }
+  ]
+}
