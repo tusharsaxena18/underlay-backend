@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { InMemoryTraceStore } from "../../agents/businessModel/tools/trace";
 import { runMarketIntelligenceAgent } from "../../agents/marketIntelligence/marketIntelligenceAgent";
-import { MarketIntelligenceOutputSchema, type CueRead, type FigureRead, type SourceText } from "../../types/marketIntelligence";
+import { MarketIntelligenceOutputSchema, type CueRead, type FigureRead, type ScopeItem, type SourceText } from "../../types/marketIntelligence";
 import { FakeSearch, fakeInterest, fakeLlm, fakePages, fakeTraffic, figure, options, result, tables, type LlmFakes, type SearchRule } from "./harness";
 
 const INPUT = {
@@ -125,6 +125,25 @@ test("full run: bottom-up size, reconciled range, placed competitors and timing;
     assert.ok(!search.calls.some((c) => c.query.includes("bottom-up")), "no retry when two figures agree");
 });
 
+test("the trace says where the run spent its time: nodes, LLM calls and the slowest source calls", async () => {
+    const { promise, traceStore } = run();
+    const out = await promise;
+    const events = traceStore.traces.get(out.raw_trace_id)!;
+    const summary = events.find((e) => e.stage === "timings")!.data as {
+        nodes: { node: string; duration_ms: number }[];
+        llm_calls: { call: string; status: string }[];
+        slowest_source_calls: { duration_ms?: number }[];
+    };
+    const nodes = summary.nodes.map((n) => n.node);
+    for (const node of ["classifyCategory", "collectFigures", "discoverCompetitors", "reconcile", "buildMarketSize", "assembleOutput"]) {
+        assert.ok(nodes.includes(node), `${node} is timed`);
+    }
+    assert.ok(summary.nodes.every((n) => typeof n.duration_ms === "number"), "only node timings, not the market-timing event");
+    assert.ok(summary.llm_calls.some((c) => c.call === "readFigures" && c.status === "ok"));
+    assert.ok(summary.llm_calls.some((c) => c.call === "labelScope"));
+    assert.ok(summary.slowest_source_calls.length > 0 && summary.slowest_source_calls.every((c) => typeof c.duration_ms === "number"));
+});
+
 test("thin data triggers exactly one targeted re-query, then the gap is a flag", async () => {
     const { promise, search } = run({ rules: baseRules([REPORT_A]) });
     const out = await promise;
@@ -168,6 +187,18 @@ test("no claimed SOM: the agent does not make one up; SOM is null with a limitat
     assert.ok(out.findings.limitations.some((l) => l.includes("No SOM") && l.includes("does not estimate")));
     assert.ok(!out.sources_used.includes("Stage-norms table"));
     assert.equal(out.source_type, "verified");
+});
+
+test("customer counts are labelled against the ICP and market reports against the market", async () => {
+    const sent: ScopeItem[] = [];
+    const out = await run({ llm: { scopes: (items) => {
+        sent.push(...items);
+        return items.map((i) => ({ id: i.id, label: "matches" as const, same_category: true, reason: "same" }));
+    } } }).promise;
+    const population = sent.find((i) => i.definition === "mid-market e-commerce companies")!;
+    assert.equal(population.kind, "customer_count");
+    assert.ok(sent.filter((i) => i.kind === "market_size").length >= 2);
+    assert.notEqual(out.findings.tam_sam_som.tam, null);
 });
 
 test("a claimed SOM above the stage capture rate, or above the SAM, is a flag", async () => {

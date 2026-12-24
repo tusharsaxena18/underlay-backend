@@ -115,7 +115,28 @@ export async function discoverCompetitors(
     for (const competitor of competitors) {
         competitor.domain = pickDomain(competitor.name, await search(`"${competitor.name}" official site`, "general"));
     }
-    return { competitors, queries, rejectedNames: rejected };
+    return { competitors: mergeSameProduct(competitors), queries, rejectedNames: rejected };
+}
+
+/**
+ * "Busy" and "BUSY Accounting" on busy.in are one product named two ways. Entries merge only when they share a
+ * domain AND one name extends the other, so "Zoho Books" and "Zoho Desk" (both zoho.com) stay separate products.
+ * The earlier entry wins: seeds come first, then discovered names by evidence.
+ */
+export function mergeSameProduct(competitors: CompetitorRecord[]): CompetitorRecord[] {
+    const kept: CompetitorRecord[] = [];
+    for (const competitor of competitors) {
+        const key = compact(competitor.name);
+        const same = kept.find((k) => k.domain !== null && k.domain === competitor.domain
+            && (key.startsWith(compact(k.name)) || compact(k.name).startsWith(key)));
+        if (!same) {
+            kept.push({ ...competitor, evidence: [...competitor.evidence] });
+            continue;
+        }
+        same.mentions = Math.max(same.mentions, competitor.mentions);
+        same.evidence = [...same.evidence, ...competitor.evidence].slice(0, 2);
+    }
+    return kept;
 }
 
 export function dedupeByUrl(results: SearchResult[]): SearchResult[] {

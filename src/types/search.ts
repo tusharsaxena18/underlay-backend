@@ -32,6 +32,11 @@ export interface SourceLogEntry<S extends string = string> {
     source: S;
     status: SourceStatus;
     detail: string;
+    /** Wall time of the guarded call, including rate-limit waits and retries. Absent when it never ran. */
+    duration_ms?: number;
+    /** The part of duration_ms spent waiting on the rate limiter and retry backoff, not on the source. */
+    waited_ms?: number;
+    attempts?: number;
 }
 
 export interface SourceGuardOptions {
