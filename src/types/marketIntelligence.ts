@@ -20,7 +20,8 @@ export const LEVELS = ["low", "established", "unknown"] as const;
 export const TIMING_CLASSES = ["growing", "declining", "emergent", "stable", "insufficient_data"] as const;
 export const TRAFFIC_TRENDS = ["growing", "flat", "declining", "unknown"] as const;
 export const TIMING_SIGNALS = ["search_interest", "funding_velocity", "competitor_traffic"] as const;
-export const SCALES = ["thousand", "million", "billion", "trillion", "none"] as const;
+// lakh (1e5) and crore (1e7) are how Indian sources write counts and amounts ("6.3 crore MSMEs").
+export const SCALES = ["thousand", "lakh", "million", "crore", "billion", "trillion", "none"] as const;
 export const MI_SOURCES = ["web_search", "news_search", "page_fetch", "tranco", "wikipedia"] as const;
 /** Site-copy cues the positioning axes are scored from. The LLM only reports which cues a site shows. */
 export const POSITIONING_CUES = [
@@ -305,11 +306,22 @@ export type CueRead = z.infer<typeof CueReadSchema>["cues"][number];
 export const SummarySchema = z.object({ summary: z.string() });
 
 /** Every LLM step, injectable so tests run the whole graph offline. */
+/**
+ * Something to compare with the startup's market. A market-size figure is compared with the product market; a
+ * customer count with the ICP and geography, since "6.3 crore MSMEs" is a customer group, not a software market.
+ */
+export interface ScopeItem {
+    id: string;
+    kind: "market_size" | "customer_count";
+    definition: string;
+    geography: string;
+}
+
 export interface MarketLlmSteps {
     classifyCategory(input: MarketIntelInput): Promise<CategoryTypeRead>;
     readFigures(input: MarketIntelInput, sources: SourceText[]): Promise<FigureRead[]>;
     readPopulation(input: MarketIntelInput, sources: SourceText[]): Promise<PopulationRead[]>;
-    labelScope(input: MarketIntelInput, items: { id: string; definition: string; geography: string }[]): Promise<ScopeRead[]>;
+    labelScope(input: MarketIntelInput, items: ScopeItem[]): Promise<ScopeRead[]>;
     readCompetitors(input: MarketIntelInput, sources: SourceText[]): Promise<CompetitorRead[]>;
     readFunding(sources: SourceText[]): Promise<FundingRead[]>;
     readCues(sites: { site_id: string; name: string; text: string }[]): Promise<CueRead[]>;

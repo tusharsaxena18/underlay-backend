@@ -3,6 +3,7 @@
 import path from "path";
 import type { Sleep } from "../../aiVisibility/providers/runtime";
 import { FileTraceStore, type TraceStore } from "../../businessModel/tools/trace";
+import { timeAsyncMethods, type CallTiming } from "../../../services/callTimings";
 import { createPageFetcher, type PageFetcher } from "../../../services/search/pageFetcher";
 import { searXngFromEnv } from "../../../services/search/searxng";
 import { SourceGuard } from "../../../services/search/sourceGuard";
@@ -25,6 +26,8 @@ export interface MarketIntelDeps {
     tables: MarketTables;
     traceStore: TraceStore;
     guard: SourceGuard<MiSourceName>;
+    /** Every LLM step's duration and outcome for this run; deps are created per run, so this is too. */
+    llmCalls: CallTiming[];
     now: () => Date;
 }
 
@@ -46,6 +49,7 @@ export function createMarketIntelDeps(options: MarketIntelOptions = {}): MarketI
     const config = resolveConfig(options.config);
     const now = options.now ?? (() => new Date());
     const timeoutMs = config.search.timeout_ms;
+    const llmCalls: CallTiming[] = [];
     return {
         config,
         search: options.search !== undefined
@@ -54,7 +58,7 @@ export function createMarketIntelDeps(options: MarketIntelOptions = {}): MarketI
         traffic: options.traffic !== undefined ? options.traffic : createTrancoSource({ timeoutMs }),
         interest: options.interest !== undefined ? options.interest : createWikipediaSource({ timeoutMs }),
         pageFetcher: options.pageFetcher ?? createPageFetcher({ timeoutMs: config.pages.timeout_ms, maxBytes: config.pages.max_bytes, userAgent: "UnderlayMarketIntel/1.0" }),
-        llm: options.llm ?? createGeminiLlmSteps(config.model),
+        llm: timeAsyncMethods(options.llm ?? createGeminiLlmSteps(config.model), llmCalls, () => now().getTime()),
         tables: options.tables ?? loadMarketTables(config, now()),
         traceStore: options.traceStore ?? new FileTraceStore(path.join(process.env.TRACE_DIR ?? path.join(process.cwd(), ".traces"), "market-intelligence")),
         guard: new SourceGuard<MiSourceName>(
@@ -63,6 +67,7 @@ export function createMarketIntelDeps(options: MarketIntelOptions = {}): MarketI
             () => now().getTime(),
             options.sleep,
         ),
+        llmCalls,
         now,
     };
 }

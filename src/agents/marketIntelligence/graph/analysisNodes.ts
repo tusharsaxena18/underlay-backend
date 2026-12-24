@@ -3,7 +3,7 @@
 // the timing classification. All deterministic except the scope labels, which an LLM reads with a stated reason.
 import { traceEvent } from "../../businessModel/tools/trace";
 import { normalizeText } from "../../founderDna/tools/matching";
-import type { FundingDeal, ScopeRead } from "../../../types/marketIntelligence";
+import type { FundingDeal, ScopeItem, ScopeRead } from "../../../types/marketIntelligence";
 import { AXES } from "../tools/categories";
 import { dedupeDeals, latestRound } from "../tools/funding";
 import { buildMarketSize as buildSize, choosePopulation } from "../tools/marketSize";
@@ -34,8 +34,8 @@ export function createAnalysisNodes(deps: MarketIntelDeps) {
         const labelled = new Set(state.scopes.map((s) => s.id));
         // Only items not labelled in an earlier round are sent, so a retry costs one small call.
         const items = [
-            ...state.figures.filter((f) => !labelled.has(f.id)).map((f) => ({ id: f.id, definition: f.definition, geography: f.geography })),
-            ...state.populations.filter((p) => !labelled.has(p.id)).map((p) => ({ id: p.id, definition: p.description, geography: p.geography })),
+            ...state.figures.filter((f) => !labelled.has(f.id)).map((f): ScopeItem => ({ id: f.id, kind: "market_size", definition: f.definition, geography: f.geography })),
+            ...state.populations.filter((p) => !labelled.has(p.id)).map((p): ScopeItem => ({ id: p.id, kind: "customer_count", definition: p.description, geography: p.geography })),
         ];
         let newScopes: ScopeRead[] = [];
         const limitations: string[] = [];
@@ -54,6 +54,8 @@ export function createAnalysisNodes(deps: MarketIntelDeps) {
             reconciliation: result,
             limitations,
             trace: [traceEvent(`reconcile.r${state.retryRound}`, "Figures reconciled", {
+                // The labels decide which figures and customer counts are used, so they are kept for review.
+                scope_labels: newScopes,
                 figures: result.figures,
                 external_range: result.external_range,
                 bounds: result.bounds,

@@ -297,14 +297,23 @@ START → validateInput ──invalid──→ assembleFailed → END
   - the "Only 0 figures" wording
   - retry figures counted twice
 
+- **India runs (2026-12-23, a made-up GST billing startup).** These found and fixed four bugs:
+  - lakh and crore numbers and Indian digit grouping were rejected; "Rs." is now read as INR
+  - customer counts were compared with the product market instead of the ICP, so "6.3 crore MSMEs" was labelled a different market; scope items now carry a kind (`market_size` or `customer_count`)
+  - "Busy" and "BUSY Accounting" were listed twice; one product on one domain now merges
+  - scope labels were missing from the trace
+
+  Indian competitors and domains resolved well (vyaparapp.in, mybillbook.in, busy.in). Confirmed live on the fifth run (7 min): TAM = 6.3 crore MSMEs (FICCI) × ₹4,788 a year ≈ $3.46B, SAM ≈ $692M at the test 20% share, and the ₹50 crore claimed SOM ≈ $5.74M = 0.83% of SAM (`no_benchmark`, since the norms table is empty).
+
 ### Left
 1. **CAGR table (`data/market_cagr.json`).** No free per-category growth dataset exists. Narrow categories are only in paid reports (Gartner, IDC, Statista). Free, broad rows could come from Gartner press releases (worldwide SaaS) and IBEF/Zinnov (India SaaS), marked as broad. Until filled, a figure is adjusted to the current year only when its own source, or the median of ≥2 other publishers, states a CAGR.
 2. **Stage-norms table (`data/market_stage_norms.json`).** Now used only as a benchmark for the founder's claimed SOM, never to produce one. No public dataset of capture rates exists, so the values must not be invented. Until a sourced rate is added, claims get the `no_benchmark` verdict and are reported only as shares of SAM and TAM. The orchestrator must pass `claimed_som` from the deck once intake extracts it (phase 8).
 3. **Phase 7, Tier 2 Apify adapters:** Google Trends, SimilarWeb and Crunchbase actors. Verify actor IDs, input and output shapes, and credit cost. Funding needs this most: free search found 0 dated deals in the last live run.
 4. **Phase 8, HTTP route and orchestrator wiring.** Needs approval, because it changes the public API. Today the agent runs only from the CLI.
 5. **Live run after the latest fixes.** The pickDomain, wording and duplicate-figure fixes are covered by tests but have not been re-run live.
-6. **Speed.** Live runs take 3–12 minutes because of Gemini free-tier latency. In the last run, two calls hit the 90 s timeout (`market_size_figures` and `market_scope_labels`), so those figures were excluded.
-7. **Commit** the branch `yuvika/market-intel` when approved.
+6. **Unexplained 30-minute delay.** Two India runs took about 32 minutes each, while every search, page and LLM call has its own cap (20 s, 15 s and 90 s). Not reproduced on the fifth run (7 min), whose timings show page fetches spending most of their time on the shared 30-per-minute rate limit and one 90 s Gemini timeout in the retry round. Per-call timings are now in the trace (a `timings` event with node times, every LLM call, and the 10 slowest source calls; each source-log entry has `duration_ms`, `waited_ms` and `attempts`). The next slow run will show the cause.
+7. **Speed.** Live runs take 3–12 minutes because of Gemini free-tier latency. In the last run, two calls hit the 90 s timeout (`market_size_figures` and `market_scope_labels`), so those figures were excluded.
+8. **Commit** the branch `yuvika/market-intel` when approved.
 
 ## Phases
 0. Move the shared search modules to `src/services/search/`, then write the types, config, connector interfaces and fakes.

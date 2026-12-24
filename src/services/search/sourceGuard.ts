@@ -31,20 +31,25 @@ export class SourceGuard<S extends string = string> {
         if (!breaker.canRequest()) return { data: null, log: { source, status: "circuit_open", detail } };
         if (!this.budget.reserve(0)) return { data: null, log: { source, status: "budget_exhausted", detail } };
 
+        const started = this.now();
+        let waited = 0;
+        const timing = (attempts: number) => ({ duration_ms: this.now() - started, waited_ms: waited, attempts });
         let lastError: unknown;
         for (let attempt = 0; attempt < this.options.attempts; attempt++) {
+            const waitStart = this.now();
             if (attempt > 0) await this.sleep(backoffMs(attempt - 1, this.options.backoff_base_ms));
             await this.limiterFor(source).acquire();
+            waited += this.now() - waitStart;
             try {
                 const data = await fn();
                 breaker.recordSuccess();
-                return { data, log: { source, status: isEmpty(data) ? "empty" : "ok", detail } };
+                return { data, log: { source, status: isEmpty(data) ? "empty" : "ok", detail, ...timing(attempt + 1) } };
             } catch (err) {
                 lastError = err;
             }
         }
         breaker.recordFailure();
-        return { data: null, log: { source, status: "failed", detail: `${detail}: ${this.redact(errorMessage(lastError))}` } };
+        return { data: null, log: { source, status: "failed", detail: `${detail}: ${this.redact(errorMessage(lastError))}`, ...timing(this.options.attempts) } };
     }
 
     private redact(message: string): string {

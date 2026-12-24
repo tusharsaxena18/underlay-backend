@@ -15,6 +15,7 @@ import type {
     MarketTables,
     MonthlyViews,
     PopulationRead,
+    ScopeItem,
     ScopeRead,
     SourceText,
     StageNormEntry,
@@ -70,7 +71,7 @@ export interface LlmFakes {
     category?: CategoryTypeRead;
     figures?: FigureRead[] | ((sources: SourceText[]) => FigureRead[]);
     population?: PopulationRead[];
-    scopes?: (items: { id: string; definition: string }[]) => ScopeRead[];
+    scopes?: (items: ScopeItem[]) => ScopeRead[];
     competitors?: CompetitorRead[] | ((sources: SourceText[]) => CompetitorRead[]);
     funding?: (sources: SourceText[]) => FundingRead[];
     cues?: (sites: { site_id: string; name: string }[]) => CueRead[];

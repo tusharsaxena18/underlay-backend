@@ -24,6 +24,33 @@ import { MarketState, type MarketGraphState as State, type MarketUpdate as Updat
 
 const errorMessage = (err: unknown): string => (err instanceof Error ? err.message : String(err));
 
+/** How many of the slowest external calls the trace summary lists. */
+const SLOWEST_CALLS = 10;
+
+/** Records each node's wall time as a trace event, so a slow run shows which step held it up. */
+function timed(name: string, node: (state: State) => Promise<Update>, now: () => Date) {
+    return async (state: State): Promise<Update> => {
+        const started = now().getTime();
+        const update = await node(state);
+        const duration_ms = now().getTime() - started;
+        const event = traceEvent("node_timing", `${name} took ${(duration_ms / 1000).toFixed(1)}s`, { node: name, duration_ms });
+        // Nodes append to the trace; an overwrite would replace it, so the timing is left out rather than lost.
+        if (update.trace !== undefined && !Array.isArray(update.trace)) return update;
+        return { ...update, trace: [...(update.trace ?? []), event] };
+    };
+}
+
+/** One place to read where the time went: node times, every LLM call, and the slowest external calls. */
+function timingSummary(state: State, deps: MarketIntelDeps): Record<string, unknown> {
+    const nodes = state.trace.filter((e) => e.stage === "node_timing").map((e) => e.data);
+    const slowest = [...state.sourceLog]
+        .filter((e) => e.duration_ms !== undefined)
+        .sort((a, b) => (b.duration_ms ?? 0) - (a.duration_ms ?? 0))
+        .slice(0, SLOWEST_CALLS);
+    const llmTotal = deps.llmCalls.reduce((sum, c) => sum + c.duration_ms, 0);
+    return { nodes, llm_calls: deps.llmCalls, llm_total_ms: llmTotal, slowest_source_calls: slowest };
+}
+
 const SOURCE_LABELS: Record<MiSourceName, string> = {
     web_search: "SearXNG web search",
     news_search: "SearXNG news search",
@@ -222,7 +249,12 @@ export function createMarketGraph(deps: MarketIntelDeps) {
     };
 
     const persistTrace = async (state: State): Promise<Update> => {
-        const events = [...state.trace, traceEvent("sources", "Per-source availability", { log: state.sourceLog }), traceEvent("output", "Output assembled", { status: state.output?.status })];
+        const events = [
+            ...state.trace,
+            traceEvent("sources", "Per-source availability", { log: state.sourceLog }),
+            traceEvent("timings", "Where the run spent its time", timingSummary(state, deps)),
+            traceEvent("output", "Output assembled", { status: state.output?.status }),
+        ];
         try {
             await deps.traceStore.save(state.runId, events);
             return {};
@@ -234,18 +266,18 @@ export function createMarketGraph(deps: MarketIntelDeps) {
     };
 
     return new StateGraph(MarketState)
-        .addNode("validateInput", validateInput)
-        .addNode("classifyCategory", classifyCategory)
-        .addNode("collectFigures", collect.collectFigures)
-        .addNode("discoverCompetitors", collect.discover)
-        .addNode("collectCompanySignals", collect.collectCompanySignals)
-        .addNode("collectCategoryTrends", collect.collectCategoryTrends)
-        .addNode("reconcile", analysis.reconcile)
-        .addNode("targetedRequery", collect.targetedRequery)
-        .addNode("buildMarketSize", analysis.buildMarketSize)
-        .addNode("mapPositioning", analysis.mapPositioning)
-        .addNode("detectTiming", analysis.detectTiming)
-        .addNode("assembleOutput", assembleOutput)
+        .addNode("validateInput", timed("validateInput", validateInput, deps.now))
+        .addNode("classifyCategory", timed("classifyCategory", classifyCategory, deps.now))
+        .addNode("collectFigures", timed("collectFigures", collect.collectFigures, deps.now))
+        .addNode("discoverCompetitors", timed("discoverCompetitors", collect.discover, deps.now))
+        .addNode("collectCompanySignals", timed("collectCompanySignals", collect.collectCompanySignals, deps.now))
+        .addNode("collectCategoryTrends", timed("collectCategoryTrends", collect.collectCategoryTrends, deps.now))
+        .addNode("reconcile", timed("reconcile", analysis.reconcile, deps.now))
+        .addNode("targetedRequery", timed("targetedRequery", collect.targetedRequery, deps.now))
+        .addNode("buildMarketSize", timed("buildMarketSize", analysis.buildMarketSize, deps.now))
+        .addNode("mapPositioning", timed("mapPositioning", analysis.mapPositioning, deps.now))
+        .addNode("detectTiming", timed("detectTiming", analysis.detectTiming, deps.now))
+        .addNode("assembleOutput", timed("assembleOutput", assembleOutput, deps.now))
         .addNode("persistTrace", persistTrace)
         .addEdge(START, "validateInput")
         .addConditionalEdges("validateInput", (s: State) => (s.fatalError ? "assembleOutput" : "classifyCategory"), ["assembleOutput", "classifyCategory"])

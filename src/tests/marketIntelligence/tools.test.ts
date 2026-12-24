@@ -10,13 +10,13 @@ import { DEFAULT_CONFIG } from "../../agents/marketIntelligence/config";
 import { readRanks } from "../../agents/marketIntelligence/connectors/tranco";
 import { articleFits } from "../../agents/marketIntelligence/connectors/wikipedia";
 import { AXES } from "../../agents/marketIntelligence/tools/categories";
-import { amountInText, checkFigureReads, checkPopulationReads } from "../../agents/marketIntelligence/tools/figures";
+import { amountInText, checkFigureReads, checkPopulationReads, currencyCode, scaleInText, scaled } from "../../agents/marketIntelligence/tools/figures";
 import { checkFundingReads } from "../../agents/marketIntelligence/tools/funding";
 import { annualPrice, buildMarketSize, checkClaimedSom, choosePopulation } from "../../agents/marketIntelligence/tools/marketSize";
 import { checkCueReads, placeOnAxes } from "../../agents/marketIntelligence/tools/positioning";
 import { reconcile } from "../../agents/marketIntelligence/tools/reconcile";
 import { classifyTiming, fundingSignal, searchInterestSignal, trafficSignal } from "../../agents/marketIntelligence/tools/timing";
-import { pickDomain, rankNames } from "../../services/competitors/discovery";
+import { mergeSameProduct, pickDomain, rankNames } from "../../services/competitors/discovery";
 import { loadVersionedTable } from "../../services/data/versionedTable";
 import {
     StageNormsFileSchema,
@@ -316,6 +316,20 @@ test("claimed SOM check: currency conversion, missing benchmark, horizon mismatc
     assert.equal(noSam.check!.verdict, "not_comparable");
 });
 
+test("competitors: one product named two ways merges; two products of one company stay separate", () => {
+    const record = (name: string, domain: string | null, mentions: number) => ({ name, domain, from_seed: false, mentions, evidence: [`${name} quote`] });
+    const merged = mergeSameProduct([
+        record("Busy", "busy.in", 1),
+        record("Zoho Books", "zoho.com", 2),
+        record("BUSY Accounting", "busy.in", 3),
+        record("Zoho Desk", "zoho.com", 1),
+        record("Busy Bee", null, 1),
+    ]);
+    assert.deepEqual(merged.map((c) => c.name), ["Busy", "Zoho Books", "Zoho Desk", "Busy Bee"]);
+    assert.equal(merged[0]!.mentions, 3);
+    assert.deepEqual(merged[0]!.evidence, ["Busy quote", "BUSY Accounting quote"]);
+});
+
 test("versioned tables: REPLACE placeholders are never used and a missing file is a warning, not a crash", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mi-tables-"));
     const file = path.join(dir, "norms.json");
@@ -327,6 +341,22 @@ test("versioned tables: REPLACE placeholders are never used and a missing file i
     assert.match(loaded.warning!, /placeholder/);
     assert.match(loadVersionedTable(path.join(dir, "missing.json"), StageNormsFileSchema, "X").warning!, /not found/);
     fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("Indian numbers: lakh and crore scales, Indian digit grouping and the Rs prefix", () => {
+    assert.ok(amountInText(857_700, "Rs. 8,57,700 crore by 2035"));
+    assert.ok(amountInText(45_000, "about 45,000 companies"), "Western grouping still works");
+    assert.ok(scaleInText("crore", "6.3 crore MSMEs") && scaleInText("crore", "₹1,200 cr"));
+    assert.ok(scaleInText("lakh", "45 lakh units") && !scaleInText("lakh", "6.3 crore MSMEs"));
+    assert.equal(scaled(6.3, "crore"), 63_000_000);
+    assert.equal(currencyCode(null, "Rs. 1,200 crore"), "INR");
+    assert.equal(currencyCode(null, "users grew 20%"), null, "\"rs\" inside a word is not a currency");
+
+    const sources = [source(0, "https://msme.gov.in/r", "India has about 6.3 crore MSMEs, according to the Ministry of MSME annual report.")];
+    const { counts } = checkPopulationReads([
+        { source_index: 0, amount: 6.3, scale: "crore", description: "MSMEs in India", geography: "India", year: 2025, quote: "about 6.3 crore MSMEs" },
+    ], sources);
+    assert.equal(counts[0]!.count, 63_000_000);
 });
 
 test("population: counts must quote the number", () => {
