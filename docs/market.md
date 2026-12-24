@@ -3,7 +3,7 @@
 ## Context
 UnderLay's orchestrator coordinates the specialist agents. This plan covers the **Market Intelligence Agent** (spec: `market-intelligence-agent-architecture.pdf`). Other agents check what the startup says about itself; this one builds its own outside view of the market. That means judging its own sources. When one report says the market is $50B and competitors' revenue implies $12B, the agent must not pick one and drop the other: the disagreement is often the finding, because it usually means the category is contested or new. **Reconciling the figures is the core of this agent.** Collecting them is the easy part.
 
-Status: **plan only, no code yet.** It needs your OK before the build starts.
+Status: **phases 0–6 built** on `yuvika/market-intel`, not yet committed. Phase 7 (Tier 2 Apify adapters) and phase 8 (route and orchestrator) are not started. See "Build status" below for what is done and what is left, and "As built" for where the build differs from this plan.
 
 What exists on master and gets reused:
 - **LLM calls:** `invokeStructured` (`src/services/structuredLlm.ts`) and `createGeminiModel` (`src/services/gemini.ts`). This is the only Gemini entry point, and only free-tier models are used.
@@ -80,7 +80,13 @@ Versions (node_modules): `@langchain/langgraph` 1.8, `langchain` 1.6, `zod` 4. N
      - The population is a quoted count matching the ICP and geography, such as "~45,000 mid-market e-commerce companies in the US". It is not a share of some generic industry figure.
      - The price is `target_price_point` annualized using `pricing_model`.
    - **SAM** = TAM narrowed by real constraints: geography, language, pricing tier, platform requirements. Each share must be sourced (a quote) or come from the input. An unsourced constraint isn't applied; it is listed as a limitation.
-   - **SOM** = SAM × a capture rate over a horizon (3–5 years) from `data/market_stage_norms.json`, keyed by stage × category type. If there's no entry, SOM is `null` with a limitation. No number is invented.
+   - **SOM is checked, not estimated** (decided 2026-12-23). The share a startup will capture is a forecast, not a sourced fact, so the agent never produces its own SOM. The founder's claim comes in as `claimed_som` (`{value, currency, horizon_years, source}`, e.g. from the pitch deck). The agent reports it as a share of SAM and TAM and gives a verdict:
+     - `exceeds_sam`: the claim is larger than the SAM (flagged).
+     - `above_benchmark` / `within_benchmark`: compared with the `data/market_stage_norms.json` capture rate for the stage × category type, only when that rate is sourced and covers the same horizon. `above_benchmark` is flagged.
+     - `no_benchmark`: no sourced rate, or a different horizon. A rate is never stretched to another horizon.
+     - `not_comparable`: no SAM was built, or the claim's currency is not in the FX table.
+
+     With no claim, SOM is `null` with a limitation saying the agent does not estimate it.
    - **Sanity check:** say whether the bottom-up TAM falls inside, above or below the reconciled outside range, and by how much.
 9. **Positioning grid (spec §7).** Axes come from a template per category type:
 
@@ -140,7 +146,7 @@ Versions (node_modules): `@langchain/langgraph` 1.8, `langchain` 1.6, `zod` 4. N
   "findings": {
     "summary": "2-3 sentence plain-language verdict",
     "tam_sam_som": {
-      "tam": 0, "sam": 0, "som": 0, "currency": "USD",
+      "tam": 0, "sam": 0, "som": 0, "som_check": { "claimed_value": 0, "share_of_sam": 0, "verdict": "within_benchmark | above_benchmark | exceeds_sam | no_benchmark | not_comparable", "...": "" }, "currency": "USD",
       "methodology": "bottom_up",
       "external_range": [0, 0],
       "variance_flag": "low | moderate | high",
@@ -248,8 +254,8 @@ START → validateInput ──invalid──→ assembleFailed → END
   - Figures within 2–3× give a consensus range.
   - Currencies without an FX entry are excluded.
 - `marketSize.test.ts`:
-  - The spec §5 worked example: 45,000 × $12,000 gives TAM $540M; × 60% gives SAM $324M; × 2% gives SOM ≈ $6.5M (from a test norms fixture).
-  - A missing norm gives a null SOM.
+  - The spec §5 worked example: 45,000 × $12,000 gives TAM $540M; × 60% gives SAM $324M; a claimed SOM of $6.48M is 2% of SAM, within the test fixture's capture rate.
+  - No claimed SOM gives a null SOM, even when a norm exists. INR claims convert through the FX table; an unknown currency, a missing SAM, a missing norm or a different horizon each give their own verdict.
   - A missing price gives a null TAM and `partial` status.
   - An unsourced constraint isn't applied.
 - `positioning.test.ts`: the axis template for each category type, and cues mapped to positions deterministically.
@@ -264,6 +270,41 @@ START → validateInput ──invalid──→ assembleFailed → END
   - Every path produces output that passes the schema.
   - The trace is written.
 - `live/marketIntel.live.test.ts`: skipped unless `SEARXNG_URL` and a Gemini key are set.
+
+## Build status (2026-12-23)
+
+### Done
+- **Phases 0–6.** The whole Tier 1 (free) pipeline:
+  - shared search modules moved to `src/services/`
+  - figure collection with the metadata checks
+  - reconciliation with one retry
+  - TAM/SAM/SOM
+  - competitor discovery and the positioning grid
+  - the timing detector
+  - confidence, output assembly, trace and the CLI (`npm run market:intel -- input.json`)
+- **SOM check.** The agent checks the founder's `claimed_som` against SAM, TAM and any sourced capture rate, and flags a claim above the benchmark or above the SAM. It never estimates SOM itself.
+- **FX table.** `data/fx_rates.json` holds official 2025 World Bank rates for 30 currencies including INR. Refresh it with `npm run market:update-fx`.
+- **Tests.** `npm run test:market-intel`: 25 pass, 0 fail, all offline. `npm run test:founder-dna` still passes (28/28) after the shared-module move, and `npx tsc --noEmit` is clean.
+- **Three live runs** (help desk software, US SMBs, $49 per agent per month). Fixed from the second run:
+  - status was `success` with no external range
+  - the drift flag fired on same-category reports
+  - TAM silently assumed one seat per customer
+  - wrong competitor domains (computerhope.com)
+  - funding was empty when news engines were blocked
+
+  Fixed from the third run:
+  - Help Scout matched to help.com
+  - the "Only 0 figures" wording
+  - retry figures counted twice
+
+### Left
+1. **CAGR table (`data/market_cagr.json`).** No free per-category growth dataset exists. Narrow categories are only in paid reports (Gartner, IDC, Statista). Free, broad rows could come from Gartner press releases (worldwide SaaS) and IBEF/Zinnov (India SaaS), marked as broad. Until filled, a figure is adjusted to the current year only when its own source, or the median of ≥2 other publishers, states a CAGR.
+2. **Stage-norms table (`data/market_stage_norms.json`).** Now used only as a benchmark for the founder's claimed SOM, never to produce one. No public dataset of capture rates exists, so the values must not be invented. Until a sourced rate is added, claims get the `no_benchmark` verdict and are reported only as shares of SAM and TAM. The orchestrator must pass `claimed_som` from the deck once intake extracts it (phase 8).
+3. **Phase 7, Tier 2 Apify adapters:** Google Trends, SimilarWeb and Crunchbase actors. Verify actor IDs, input and output shapes, and credit cost. Funding needs this most: free search found 0 dated deals in the last live run.
+4. **Phase 8, HTTP route and orchestrator wiring.** Needs approval, because it changes the public API. Today the agent runs only from the CLI.
+5. **Live run after the latest fixes.** The pickDomain, wording and duplicate-figure fixes are covered by tests but have not been re-run live.
+6. **Speed.** Live runs take 3–12 minutes because of Gemini free-tier latency. In the last run, two calls hit the 90 s timeout (`market_size_figures` and `market_scope_labels`), so those figures were excluded.
+7. **Commit** the branch `yuvika/market-intel` when approved.
 
 ## Phases
 0. Move the shared search modules to `src/services/search/`, then write the types, config, connector interfaces and fakes.
@@ -282,17 +323,31 @@ START → validateInput ──invalid──→ assembleFailed → END
 3. `npm run test:founder-dna`: still passes after the shared modules move.
 4. With SearXNG running (`docker compose up -d searxng`): run `npm run market:intel -- input.json` on a real category. Check that every number traces to a quote, that the variance verdict makes sense, and that the trace shows the queries, discards and whether the retry ran.
 
+## As built (differences from the plan)
+- **Orchestration:** the agent is one Stage 1 specialist. Inside it, figure collection, competitor discovery → company signals, and category trends run in parallel and meet at a barrier before `reconcile`. Competitor signals depend on discovery, so that pair is the only chain. Positioning and timing then run in parallel.
+- **Shared modules:** the search client, source guard, page fetcher, domain helpers, source-text helpers, versioned-table loader and competitor discovery live in `src/services/` (`search/`, `data/`, `competitors/`). Founder DNA re-exports them.
+- **Validation is a graph node,** so invalid input still returns schema-valid `failed` output.
+- **Extra input fields:** `company_name` and `website_url` (to place the subject on the grid), `unit_economics.currency`, and `sam_constraints` (`{description, share, source_url?}`). SAM applies only these sourced shares. `claimed_som` (`{value, currency, horizon_years, source}`) is the founder's SOM, which the agent checks.
+- **Scope labels carry `same_category`.** The category-drift flag fires only when no assessed figure is about the startup's category, so a broader global report on the same category no longer counts as drift.
+- **Per-seat prices:** when the price is per agent or seat, TAM assumes one seat per customer and a limitation says it's a lower estimate.
+- **Traffic:** Tranco's API returns only about 36 days of ranks, so the traffic signal is a ~30-day trend, not 24 months.
+- **Funding:** when a news search returns nothing (news engines are often blocked), it falls back to a general web search.
+- **Timing classes:** the build adds `stable` next to emergent, growing, declining and `insufficient_data`.
+- **Status:** `success` requires a TAM, a variance verdict other than `insufficient_data`, at least one placed competitor, and known timing. Anything less is `partial`. `source_type` is `verified` when the run is complete. The SOM is the founder's claim, labelled in `som_check` with its source, so it does not make the output inferred.
+- **FX table is generated, not hand-filled:** `npm run market:update-fx` rewrites `data/fx_rates.json` from the World Bank's official annual rates (indicator `PA.NUS.FCRF`, IMF data, CC BY 4.0, no key) for 30 currencies including INR. Each currency keeps its latest published year, dated at year end, so the entries are flagged stale about a year later until the next year is published. The fetcher lives in `src/services/data/worldBankFx.ts` for reuse by other agents.
+- **Gemini schemas:** Gemini rejects `exclusiveMinimum`, so LLM schemas use `.min(0)` and the code rejects zero amounts.
+
 ## Known limits to report
 - **Free sources are thinner than Crunchbase and SimilarWeb.** Funding read from news misses unannounced rounds.
 - **Tranco covers only the top 1M domains.** Early competitors will often show `no data`.
 - **Wikipedia pageviews is only a proxy for search interest,** and some categories have no matching article. The Google Trends actor is the better source when it's configured.
 - **Market-size figures are usually behind paywalls.** Snippets often carry the number without the methodology, so many figures are discarded. That is intended, but it means thin data is common.
-- **The norms, CAGR and FX tables need real sourced values.** Until then, SOM is null and normalization relies on CAGRs the sources state themselves.
+- **The norms and CAGR tables need real sourced values.** Until then, a claimed SOM has no capture-rate benchmark, and normalization relies on CAGRs the sources state themselves. The FX table is filled from the World Bank and uses one rate (the latest year) per currency.
 - **Free-tier search engines get rate-limited.** After repeated runs, `docker compose restart searxng` clears the suspensions.
 
 ## Open questions
 1. Approve the new env vars and data files?
-2. Who sources the stage-norms (capture rates), CAGR and FX values, and from where?
+2. Who sources the stage-norms (capture rates) and CAGR values, and from where? (FX is solved: World Bank `PA.NUS.FCRF`. SOM is decided: check the founder's claim, never estimate.)
 3. Are the variance thresholds right at 2× (low) and 3× (moderate)?
 4. Accept the output extensions listed under the output contract?
 5. What Apify credit budget per run is acceptable (`max_actor_calls`)?

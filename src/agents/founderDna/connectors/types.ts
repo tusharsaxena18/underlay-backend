@@ -1,11 +1,7 @@
 // src\agents\founderDna\connectors\types.ts
-import type { ProfileData, SearchResult } from "../../../types/founderDna";
+import type { ProfileData } from "../../../types/founderDna";
 
-export type SearchCategory = "general" | "news";
-
-export interface SearchConnector {
-    search(query: string, category: SearchCategory): Promise<SearchResult[]>;
-}
+export type { SearchCategory, SearchConnector } from "../../../types/search";
 
 export interface ProfileConnector {
     /** Null when the source has no profile at that URL. Throws on transport or actor failure. */

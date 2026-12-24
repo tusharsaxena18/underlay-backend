@@ -65,6 +65,14 @@ Ensure all agent implementations follow the existing project architecture and Ty
 - **Handle errors properly.** Don't swallow exceptions or add empty `catch` blocks.
 - **Types:** no `any` / type-ignores / lint-disables to make errors go away. Fix the cause, or ask.
 
+## Reusable components and agent orchestration
+- **Build reusable components wherever more than one agent can use them.** Search clients, source guards (rate limit, breaker, budget), page fetchers, claim verification, competitor discovery, trace stores and data-table loaders go in `src/services/`, not inside one agent's folder. Before writing a helper, check `src/services/` and the other agents for one that already does the job, and reuse or move it there instead of copying it.
+- **Decide parallel or sequential for each new agent or step, and write the reason down** in the agent's plan doc:
+  - **Parallel is the default.** Agents read the shared intake context and the shared tools, never another agent's output.
+  - **Sequential only when the data truly depends on another result.** Example: Risk & Consistency compares other agents' outputs, so it runs last. Pass that result as an explicit typed input marked with the agent it came from, and treat it as inferred, never verified.
+  - One agent failing makes the run `partial`, not `failed`.
+- The full approach is in `AGENTS.MD` ("Agent inputs and orchestration") and `docs/roadmap-and-research.md` ("How agents get their inputs").
+
 ## Tests
 - Run the relevant tests after every change, and run the full suite before saying a task is done.
 - Add or update tests for any behavior you change or add.

@@ -77,6 +77,38 @@ The ML prediction layer stays separate. It's a model trained on past startup out
 
 **Open decision:** merging Traction with Financial Analysis departs from the seven-agent architecture in [CLAUDE.md](CLAUDE.md). The Business Model docs also already name a "Financial Forensics" agent as the one that takes over cash and burn. If the team or the paper treats the seven agents as fixed, keep them separate and give each a strict boundary over which numbers it owns.
 
+**How agents get their inputs: parallel from shared intake, sequential only where needed**
+
+There are two ways to feed the agents. A shared intake step can give every agent the same inputs so they run in parallel, or one agent's output can become the next agent's input so they run in sequence. Use parallel as the default and chain only where the data truly depends on it.
+
+```
+Stage 0: intake (runs once)
+  deck + founder input → one typed company context, every fact carrying its source
+  shared tools: cached search, page fetch, claim verification, competitor discovery
+        │
+Stage 1: in parallel, each agent reads the same context
+  Business Model ‖ Traction & Financials ‖ Market Intelligence ‖ Founder DNA ‖ Tech DD ‖ AI Visibility
+        │  barrier: wait for all
+Stage 2: sequential, needs every agent's output
+  Risk & Consistency → orchestrator combines the results
+```
+
+Why parallel from shared inputs:
+
+- **Errors don't snowball.** In a chain, a guess by one agent becomes a "fact" for the next. For example, a benchmarked CAC from Business Model would look like a stated number to Financials. When every agent works from the original inputs, each claim traces to a source, not to another agent's conclusion.
+- **Failures stay contained.** If one agent times out, the others still finish and the run is `partial`. In a chain, everything after the failure is lost.
+- **Speed.** Total time is about the slowest agent, not the sum of all of them.
+- **No duplicate work.** The deck is parsed once, and there is one canonical company name and domain and one search cache. This keeps the free-tier search and Gemini limits from being spent several times over.
+- **Loose coupling.** Each agent depends only on the company context schema, not on other agents' output formats.
+
+Where sequential is right:
+
+- **Risk & Consistency** compares agents against each other, so it runs last.
+- **Competitor discovery** feeds AI Visibility's comparison queries. Run it as a shared tool in Stage 0 so AI Visibility doesn't have to wait for Market Intelligence.
+- When one agent must use another's computed result, pass it as an explicit typed input marked with the agent it came from, and treat it as inferred, not verified.
+
+In LangGraph: an intake node, a `Send` fan-out to the agents, a barrier edge, then the Risk node. Founder DNA's team graph already uses this pattern. The rules for code are in [AGENTS.MD](../AGENTS.MD).
+
 **Suggested build order:**
 
 1. Orchestrator and company profile intake, so agents share one input and can be combined

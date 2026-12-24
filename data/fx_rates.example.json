@@ -1,0 +1,15 @@
+{
+  "notes": [
+    "Format reference only. Entries whose source starts with REPLACE are never used.",
+    "usd_per_unit: US dollars for one unit of the currency. USD itself needs no entry.",
+    "Copy to data/fx_rates.json (or set MARKET_FX_FILE) and fill each rate from a cited source and date."
+  ],
+  "entries": [
+    {
+      "currency": "EUR",
+      "usd_per_unit": 1,
+      "source": "REPLACE with the rate source and URL",
+      "as_of": "2026-01-01"
+    }
+  ]
+}
